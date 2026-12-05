@@ -219,6 +219,18 @@ AS.copy = {
     captionNotes: 'Each banknote grows out of a biological strategy.',
     flip: 'Flip',
     close: 'Close',
+    layers: {
+      toggle: 'Explore layers',
+      assemble: 'Reassemble',
+      listLabel: 'Banknote feature layers',
+      items: [
+        { id: 'substrate', title: 'Paper substrate', detail: 'The base material that carries the note.' },
+        { id: 'thread', title: 'Embedded security', detail: 'A security thread integrated into the paper.' },
+        { id: 'light', title: 'Light-revealed features', detail: 'Watermark and register appear in transmitted light.' },
+        { id: 'print', title: 'Printed artwork', detail: 'The visible image, denomination and fine linework.' },
+        { id: 'relief', title: 'Tactile surface', detail: 'Raised details add a layer that can be felt.' },
+      ],
+    },
   },
 
   family: {

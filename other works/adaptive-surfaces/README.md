@@ -22,7 +22,7 @@ For a local server: `python3 -m http.server 8000`, then visit `http://localhost:
 | Back to the beginning | "Adaptive Surfaces" (bottom left) · Home · Esc |
 | Last stop | End |
 | Full screen | F (in full screen, the browser uses the first Esc to exit full screen) |
-| Look closely at a banknote | click a column once it has become a note, or a note in the family. FLIP turns it. Esc, an arrow or a click outside closes it |
+| Look closely at a banknote | click a column once it has become a note, or a note in the family. FLIP turns it; Explore layers separates its feature layers. Esc, an arrow or a click outside closes it |
 | Security demo modes | 1 Touch · 2 Tilt · 3 Light · 4 Flip (press again to clear) |
 | Start at a stop for rehearsal | add `#4` to the URL |
 
@@ -107,6 +107,10 @@ All of these are in `js/content.js`:
   entry as `[position, opacity]` to make that thread fainter.
 
 The family composition is in `FAMILY` at the top of `js/columns.js`.
+
+The focused view's layer separation is a conceptual feature breakdown, not a
+literal manufacturing cross-section: for example, the security thread is
+embedded in the substrate, while watermarks are formed by paper density.
 
 ## Replacing artwork
 

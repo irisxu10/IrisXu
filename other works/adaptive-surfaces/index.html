@@ -206,19 +206,21 @@
   </main>
 
   <!-- Optional focused view of one banknote (click a note in Zones 04–05) -->
-  <div class="focus" id="focus" aria-hidden="true">
+  <div class="focus" id="focus" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="focus-value" tabindex="-1">
     <div class="focus__veil" data-focus-close></div>
     <div class="focus__note">
       <div class="focus__card" id="focus-card">
         <div class="focus__face focus__front" id="focus-front"></div>
         <div class="focus__face focus__back" id="focus-back"></div>
       </div>
+      <ol class="focus__layers" id="focus-layers" aria-hidden="true"></ol>
     </div>
     <div class="focus__bar">
       <span class="focus__value" id="focus-value"></span>
       <span class="caps focus__names" id="focus-names"></span>
       <span class="focus__actions">
         <button class="caps focus__btn" id="focus-flip" type="button" data-copy="columns.flip"></button>
+        <button class="caps focus__btn" id="focus-layers-toggle" type="button" aria-pressed="false" data-copy="columns.layers.toggle"></button>
         <button class="caps focus__btn" type="button" data-focus-close data-copy="columns.close"></button>
       </span>
     </div>
