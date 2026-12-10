@@ -1,0 +1,13 @@
+# Jekyll configuration for GitHub Pages.
+# In Jekyll 3.x a custom `exclude` list replaces the built-in defaults,
+# so the defaults are repeated here to keep them in effect.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  # Internal document; contains Liquid-like syntax that breaks the Pages build.
+  - REPOSITORY_CLEANUP_PLAN.md
