@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090e13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Unknown Materials — an interactive material archive. Iris Xu, MFA Media Design Practices, ArtCenter College of Design, 2026.">
+<title>Unknown Materials — Material Archive</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ Screen 1 — Material Archive ============ -->
+<main id="view-home" class="view home">
+  <header class="masthead">
+    <span class="wordmark">Unknown Materials</span>
+    <span class="vol">Vol. 01 / 2026</span>
+  </header>
+
+  <div class="home-intro">
+    <h1 class="home-title" tabindex="-1" data-focus>Material Archive</h1>
+    <p class="subtitle">Five unfamiliar substances.<br>Multiple possible interpretations.</p>
+  </div>
+
+  <ul class="grid" role="list">
+    <li><a class="card" href="#/specimen/01" aria-label="Specimen 01">
+      <span class="card-media"><img src="assets/specimens/01.png" alt="" decoding="async"></span>
+      <span class="card-meta"><span class="card-num">01</span><span class="card-arrow" aria-hidden="true">&rarr;</span></span>
+    </a></li>
+    <li><a class="card" href="#/specimen/02" aria-label="Specimen 02">
+      <span class="card-media"><img src="assets/specimens/02.png" alt="" decoding="async"></span>
+      <span class="card-meta"><span class="card-num">02</span><span class="card-arrow" aria-hidden="true">&rarr;</span></span>
+    </a></li>
+    <li><a class="card" href="#/specimen/03" aria-label="Specimen 03">
+      <span class="card-media"><img src="assets/specimens/03.png" alt="" decoding="async"></span>
+      <span class="card-meta"><span class="card-num">03</span><span class="card-arrow" aria-hidden="true">&rarr;</span></span>
+    </a></li>
+    <li><a class="card" href="#/specimen/04" aria-label="Specimen 04">
+      <span class="card-media"><img src="assets/specimens/04.png" alt="" decoding="async"></span>
+      <span class="card-meta"><span class="card-num">04</span><span class="card-arrow" aria-hidden="true">&rarr;</span></span>
+    </a></li>
+    <li><a class="card" href="#/specimen/05" aria-label="Specimen 05">
+      <span class="card-media"><img src="assets/specimens/05.png" alt="" decoding="async"></span>
+      <span class="card-meta"><span class="card-num">05</span><span class="card-arrow" aria-hidden="true">&rarr;</span></span>
+    </a></li>
+    <li><a class="card card-research" href="#/research" aria-label="Research and Process: Before We Name Things">
+      <span class="card-media research-body" aria-hidden="true">
+        <span class="eyebrow">Research &amp; Process</span>
+        <span class="research-main">
+          <span class="research-title">Before We<br>Name Things</span>
+          <span class="research-desc">From sensory exploration to unfamiliar material encounters.</span>
+        </span>
+      </span>
+      <span class="card-meta"><span class="card-num">Explore</span><span class="card-arrow" aria-hidden="true">&rarr;</span></span>
+    </a></li>
+  </ul>
+</main>
+
+<!-- ============ Screen 2 — Specimen encounter ============ -->
+<main id="view-specimen" class="view specimen" hidden>
+  <header class="bar bar-top">
+    <a class="btn-pill" href="#/">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span>Archive</span>
+    </a>
+    <span class="wordmark bar-wordmark">Unknown Materials</span>
+    <nav class="stepper" aria-label="Specimens">
+      <a class="btn-round" id="spec-prev" href="#/specimen/05" aria-label="Previous specimen">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a>
+      <span class="index"><b id="spec-index">01</b> / 05</span>
+      <a class="btn-round" id="spec-next" href="#/specimen/02" aria-label="Next specimen">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <div class="stage" id="stage">
+    <canvas id="stage-canvas" role="img" aria-label="Interactive material study. Touch and drag on the material."></canvas>
+    <div class="stage-fallback" id="stage-fallback" hidden>
+      <img alt="Specimen preview from the TouchDesigner study">
+      <p>The live study could not start in this browser. Showing the archive preview instead.</p>
+    </div>
+  </div>
+
+  <footer class="bar bar-bottom">
+    <h1 class="spec-title" id="spec-title" tabindex="-1" data-focus>Specimen 01</h1>
+    <ol class="dots" id="spec-dots" aria-label="All specimens">
+      <li><a href="#/specimen/01" aria-label="Specimen 01">01</a></li>
+      <li><a href="#/specimen/02" aria-label="Specimen 02">02</a></li>
+      <li><a href="#/specimen/03" aria-label="Specimen 03">03</a></li>
+      <li><a href="#/specimen/04" aria-label="Specimen 04">04</a></li>
+      <li><a href="#/specimen/05" aria-label="Specimen 05">05</a></li>
+    </ol>
+    <p class="instruction">Touch &middot; Move &middot; Observe</p>
+  </footer>
+</main>
+
+<!-- ============ Screen 3 — Research & Process ============ -->
+<main id="view-research" class="view research" hidden>
+  <header class="bar bar-top research-bar">
+    <a class="btn-pill" href="#/">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span>Archive</span>
+    </a>
+    <span class="wordmark bar-wordmark">Unknown Materials</span>
+    <span class="vol">Research &amp; Process</span>
+  </header>
+
+  <article class="r-wrap">
+    <section class="r-hero">
+      <div>
+        <p class="eyebrow">Research &amp; Process</p>
+        <h1 class="r-title" tabindex="-1" data-focus>Before We<br>Name Things</h1>
+      </div>
+      <div>
+        <p class="r-question">How do humans form interpretations and expectations when encountering unfamiliar materials?</p>
+        <p class="r-intro">Unknown Materials explores how we make sense of something before we know what it is. When an unfamiliar substance resists, changes, or responds to us, we begin to form expectations about its behavior. What we perceive may reveal not only something about the material, but also how we relate to the unfamiliar.</p>
+      </div>
+    </section>
+
+    <ol class="r-steps">
+      <li>
+        <span class="r-num">01</span>
+        <h2><span class="r-label">01 / Early exploration</span>One Object, Many Encounters</h2>
+        <div class="r-body">
+          <p>An early interactive study exploring how different material behaviors can shape our interpretations of visually similar objects. By presenting four objects with similar appearances but distinct responses, the study investigates how expectations and interpretations emerge through interaction.</p>
+          <a class="btn-pill r-link" href="https://irisxu10.github.io/IrisXu/iris_workz/mdp/one-object/index.html" target="_blank" rel="noopener noreferrer">
+            <span>Explore the Early Study</span><span class="r-link-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </li>
+      <li>
+        <span class="r-num">02</span>
+        <h2>Digital material studies</h2>
+        <p>Five speculative materials were developed in TouchDesigner, each with a distinct behavior within a shared visual language.</p>
+      </li>
+      <li>
+        <span class="r-num">03</span>
+        <h2>Physical encounters</h2>
+        <p>Five transparent containers allow visitors to hold, rotate, and observe physical specimens. NFC identity tags connect each specimen to its corresponding digital study.</p>
+      </li>
+      <li>
+        <span class="r-num">04</span>
+        <h2>Hybrid experience</h2>
+        <p>The main installation offers contactless hand interaction; this archive offers direct touch on a digital surface. The browser studies are interpretations of the five material behaviors, not identical reproductions of the TouchDesigner simulations. Differences in media and simulation are part of the exploratory setup; this is not a controlled comparison.</p>
+      </li>
+    </ol>
+
+    <section class="r-figs" aria-label="Documentation">
+      <figure>
+        <img src="reference/approved-standby.jpg" alt="Main installation standby screen: five transparent spheres, numbered 01 to 05, each containing a digital material." loading="lazy" decoding="async">
+        <figcaption><span>Fig. 1</span> Main installation, standby screen. The five digital material studies in TouchDesigner. Screen capture.</figcaption>
+      </figure>
+      <figure>
+        <img src="reference/approved-encounter-01.jpg" alt="Main installation encounter view showing Specimen 01 as a translucent membrane with internal filaments." loading="lazy" decoding="async">
+        <figcaption><span>Fig. 2</span> Main installation, encounter view of Specimen 01 in TouchDesigner. Screen capture.</figcaption>
+      </figure>
+    </section>
+
+    <footer class="r-credit">
+      <span>Iris Xu &middot; MFA Media Design Practices &middot; ArtCenter College of Design &middot; 2026</span>
+      <a class="btn-pill" href="#/">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span>Back to Archive</span>
+      </a>
+    </footer>
+  </article>
+</main>
+
+<noscript><p class="noscript">This archive needs JavaScript to show the interactive studies.</p></noscript>
+
+<script src="js/materials.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
