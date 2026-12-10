@@ -1,0 +1,4 @@
+# Private development documents: keep local, never publish.
+/BUILD_INSTRUCTIONS.md
+/DESIGN_ARCHIVE.md
+/README.md
