@@ -11,3 +11,17 @@ exclude:
   - vendor/ruby/
   # Internal document; contains Liquid-like syntax that breaks the Pages build.
   - REPOSITORY_CLEANUP_PLAN.md
+  # One Object: internal development documents and research material stay in
+  # Git but are not published. Runtime files (index.html, src/ — including
+  # src/research/, which the app imports) remain published.
+  - iris_workz/mdp/one-object/PROJECT_HANDOFF.md
+  - iris_workz/mdp/one-object/CHANGELOG.md
+  - iris_workz/mdp/one-object/README.md
+  - iris_workz/mdp/one-object/RESEARCH_PROTOCOL.md
+  - iris_workz/mdp/one-object/package.json
+  - iris_workz/mdp/one-object/tests
+  - iris_workz/mdp/one-object/examples
+  - iris_workz/mdp/one-object/research
+  # Adaptive Surfaces (sponsored, confidential final work): the current
+  # interactive pitch is not published until a curated case study replaces it.
+  - "other works/adaptive-surfaces"

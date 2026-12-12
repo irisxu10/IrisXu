@@ -131,7 +131,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       alt: "A Letter from Your Cat"
     },
     destination: {
-      href: "mdp.html#catletter",
+      href: "mdp/catletter.html",
       external: false
     },
     secondaryLinks: [],

@@ -22,7 +22,8 @@ function getFooterPathPrefix() {
 // values already used consistently across the repository before this
 // phase — do not duplicate these elsewhere.
 const SITE_CONTACT = {
-  email: 'iris000414@gmail.com',
+  email: 'iris.xxu414@gmail.com',
+  academicEmail: 'xxu10@inside.artcenter.edu',
   instagram: {
     href: 'https://www.instagram.com/irisxu_workz?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr',
     label: 'Instagram'
@@ -44,7 +45,7 @@ function renderFooter() {
   const navItems = window.SITE_NAVIGATION;
   let navHtml = '';
   if (Array.isArray(navItems)) {
-    navHtml = navItems.map(function (item) {
+    navHtml = navItems.filter(function (item) { return !item.hiddenFromNavigation; }).map(function (item) {
       return '<a class="site-footer-nav-link" href="' + prefix + item.path + '">' + item.label + '</a>';
     }).join('\n        ');
   } else {
@@ -64,6 +65,7 @@ function renderFooter() {
 
       <div class="site-footer-contact">
         <a class="site-footer-contact-link" href="mailto:${SITE_CONTACT.email}">${SITE_CONTACT.email}</a>
+        <a class="site-footer-contact-link" href="mailto:${SITE_CONTACT.academicEmail}">${SITE_CONTACT.academicEmail} (ArtCenter)</a>
         <a class="site-footer-contact-link" href="${SITE_CONTACT.instagram.href}" target="_blank" rel="noopener noreferrer">${SITE_CONTACT.instagram.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
 

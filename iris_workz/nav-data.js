@@ -24,7 +24,13 @@ window.SITE_NAVIGATION = Object.freeze([
   Object.freeze({
     id: "writings",
     label: "Writings",
-    path: "writings.html"
+    path: "writings.html",
+    // Temporarily hidden from every rendered navigation (header.js,
+    // footer.js, home.js) while writings.html is a placeholder. The item
+    // stays in this array on purpose: sketch.js initMenuData() builds one
+    // static Matter.js collider per item, so removing it would change the
+    // protected homepage ball physics.
+    hiddenFromNavigation: true
   })
 ]);
 

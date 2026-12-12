@@ -55,7 +55,7 @@ function renderHeader() {
   }
 
   const currentNav = getCurrentNav();
-  const linksHtml = navItems.map(function (item) {
+  const linksHtml = navItems.filter(function (item) { return !item.hiddenFromNavigation; }).map(function (item) {
     const colorClass = NAV_ITEM_COLOR_CLASS[item.id] || '';
     const isCurrent = !!currentNav && item.id === currentNav.id;
     const isPageCurrent = isCurrent && currentNav.kind === 'page';

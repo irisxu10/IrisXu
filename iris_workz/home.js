@@ -238,6 +238,7 @@
     }
 
     items.forEach(function (item) {
+      if (item.hiddenFromNavigation) return;
       var link = document.createElement("a");
       link.className = "home-nav-bubble home-nav-bubble--" + item.id;
       link.href = item.path;
@@ -270,6 +271,7 @@
     list.className = "archive-site-navigation-list";
 
     items.forEach(function (item) {
+      if (item.hiddenFromNavigation) return;
       var li = document.createElement("li");
       var link = document.createElement("a");
       link.className = "archive-site-navigation-link";
