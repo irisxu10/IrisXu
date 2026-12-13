@@ -1,0 +1,424 @@
+{
+ "project": "Freeway Frequencies",
+ "slug": "freeway-frequencies",
+ "built": "2026-12-13",
+ "generator": "scripts/build_routes.py, scripts/make-artwork.mjs, scripts/build_docs.py",
+ "sources": [
+  {
+   "id": "shn_postmiles",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/SHN_Postmiles/FeatureServer/0"
+  },
+  {
+   "id": "aadt_2024",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0"
+  },
+  {
+   "id": "county",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip"
+  }
+ ],
+ "source_vintages": {
+  "shn_postmiles": "TSN extraction 10 October 2022 (per service description)",
+  "aadt": "2024 Traffic Volumes",
+  "tiger": "TIGER/Line 2026"
+ },
+ "licences": {
+  "caltrans": "Caltrans open data, (c) State of California, Caltrans; attributed",
+  "tiger": "public domain",
+  "fonts": "SIL OFL 1.1"
+ },
+ "projection": "EPSG:3310 NAD83 / California Albers (computed on GRS80); units km",
+ "resample_step_m": 100.0,
+ "routes": [
+  {
+   "route": 5,
+   "designations": [
+    {
+     "label": "I-5",
+     "type": "Interstate",
+     "from_pm": "0",
+     "to_pm": "R88.605",
+     "from_odo": 116.418,
+     "to_odo": 204.907
+    }
+   ],
+   "length_mi": 88.48,
+   "odometer_span_mi": 88.489,
+   "gaps": [
+    {
+     "after_odometer_mi": 133.324,
+     "next_odometer_mi": 133.324,
+     "straight_gap_m": 51.1
+    }
+   ],
+   "aadt_locations": 136
+  },
+  {
+   "route": 10,
+   "designations": [
+    {
+     "label": "I-10",
+     "type": "Interstate",
+     "from_pm": "R2.155",
+     "to_pm": "48.265",
+     "from_odo": 0,
+     "to_odo": 46.765
+    }
+   ],
+   "length_mi": 46.73,
+   "odometer_span_mi": 46.765,
+   "gaps": [
+    {
+     "after_odometer_mi": 16.239,
+     "next_odometer_mi": 16.239,
+     "straight_gap_m": 2103.3
+    }
+   ],
+   "aadt_locations": 140
+  },
+  {
+   "route": 110,
+   "designations": [
+    {
+     "label": "I-110",
+     "type": "Interstate",
+     "from_pm": "0.744",
+     "to_pm": "21.444",
+     "from_odo": 0,
+     "to_odo": 20.63
+    },
+    {
+     "label": "SR-110",
+     "type": "State",
+     "from_pm": "21.444",
+     "to_pm": "31.913",
+     "from_odo": 20.63,
+     "to_odo": 31.099
+    }
+   ],
+   "length_mi": 31.06,
+   "odometer_span_mi": 31.099,
+   "gaps": [],
+   "aadt_locations": 98
+  },
+  {
+   "route": 210,
+   "designations": [
+    {
+     "label": "I-210",
+     "type": "Interstate",
+     "from_pm": "R0",
+     "to_pm": "R44.096",
+     "from_odo": 0,
+     "to_odo": 44.385
+    },
+    {
+     "label": "SR-210",
+     "type": "State",
+     "from_pm": "R44.096",
+     "to_pm": "R52.15",
+     "from_odo": 44.385,
+     "to_odo": 52.439
+    }
+   ],
+   "length_mi": 52.43,
+   "odometer_span_mi": 52.439,
+   "gaps": [],
+   "aadt_locations": 100
+  },
+  {
+   "route": 405,
+   "designations": [
+    {
+     "label": "I-405",
+     "type": "Interstate",
+     "from_pm": "0",
+     "to_pm": "48.643",
+     "from_odo": 23.948,
+     "to_odo": 72.415
+    }
+   ],
+   "length_mi": 48.47,
+   "odometer_span_mi": 48.467,
+   "gaps": [],
+   "aadt_locations": 100
+  },
+  {
+   "route": 605,
+   "designations": [
+    {
+     "label": "I-605",
+     "type": "Interstate",
+     "from_pm": "H0.879",
+     "to_pm": "26",
+     "from_odo": 1.288,
+     "to_odo": 28.052
+    }
+   ],
+   "length_mi": 25.99,
+   "odometer_span_mi": 26.076,
+   "gaps": [
+    {
+     "after_odometer_mi": 1.364,
+     "next_odometer_mi": 2.052,
+     "straight_gap_m": 1154.9
+    }
+   ],
+   "aadt_locations": 56
+  }
+ ],
+ "excluded_records_count": 10,
+ "not_data": [
+  "strand flow animation and tempo are artistic",
+  "no personal trip, speed or congestion data",
+  "civic perspective makes no historical claims"
+ ],
+ "ai_assistance": "Code and documentation drafted with Claude Code (AI-assisted), directed and reviewed by the designer",
+ "files": [
+  {
+   "path": "data/routes.json",
+   "sha256": "39572a2e545c140ba42ca5038a928a9c6f6c484257a76778f85ed1e45b59442d",
+   "bytes": 277621
+  },
+  {
+   "path": "data/routes-data.js",
+   "sha256": "f84e4c4aa11beaf64a01778ca884901b114e636dda80feadfab65137bac8d690",
+   "bytes": 277737
+  },
+  {
+   "path": "interactive/app.js",
+   "sha256": "6a80db4fea52da97f16cd28800b8f37717a7e4508fc90adad5da88c10735a7f4",
+   "bytes": 13118
+  },
+  {
+   "path": "interactive/glyphs.js",
+   "sha256": "91b37bc9d42d03ada6102c23235cf1d50970f1796d79be5cbc48bd35ec7011e7",
+   "bytes": 200151
+  },
+  {
+   "path": "interactive/poster.js",
+   "sha256": "da02e0ff131690670d0c5d86dcbc7133b742f44e0cfff86dd42a388dafb23f15",
+   "bytes": 15797
+  },
+  {
+   "path": "interactive/style.css",
+   "sha256": "018ac7d84a94c5cdcd0b258aa093d2790f4eb2cb16048b9d8beb6811fcf8cf44",
+   "bytes": 9303
+  },
+  {
+   "path": "interactive/index.html",
+   "sha256": "250aa0c8434fa4e3291939fcd05fa6615bad873e4d6c0a6c42b9a43620bc2151",
+   "bytes": 5337
+  },
+  {
+   "path": "01-route-study.jpg",
+   "sha256": "03b436140368c0ce9565fe336435c5c0e79649fee76574d5df73fd53cb5cfb25",
+   "bytes": 235877
+  },
+  {
+   "path": "02-map-to-score.jpg",
+   "sha256": "0287af4cd83ad36fd360658873f6d9e508e012d9f52748be26a282046fa82646",
+   "bytes": 229550
+  },
+  {
+   "path": "03-poster-collection.jpg",
+   "sha256": "f7dd9f92914a8af1ce88e8e556f17aa098e226d0f035b139549905ca8ea95f2a",
+   "bytes": 410367
+  },
+  {
+   "path": "04-poster-110.jpg",
+   "sha256": "7f6b0ec747117690c0cbeb0b7a1a3e7738c886a499af259236cb119afb9ec1d6",
+   "bytes": 162648
+  },
+  {
+   "path": "04-poster-210.jpg",
+   "sha256": "cdd77ed4bd8be3df0ae1df30aa43c3a866526023a54c821a17de0fb54869b3fc",
+   "bytes": 163498
+  },
+  {
+   "path": "hero.jpg",
+   "sha256": "6a3eb04e87441ea851346510fe28b75445773e6fa476ae76f0dd28b2f74f9bba",
+   "bytes": 393371
+  },
+  {
+   "path": "thumb.jpg",
+   "sha256": "f3d7e86646fc81e0a516a2b291b278d7a22f62b494fffdfeba493c3664f8344c",
+   "bytes": 98578
+  },
+  {
+   "path": "research/DESIGN-SYSTEM.md",
+   "sha256": "0350042a760151317f06d6f009e367f3713f8773cde1d151fe7ea6309d7be680",
+   "bytes": 200
+  },
+  {
+   "path": "research/METHODOLOGY.md",
+   "sha256": "046cd21b9f471a27609cb8d4e56ae59c4b00b15f4cf0d03dcb9d4ece7689b381",
+   "bytes": 6063
+  },
+  {
+   "path": "research/RESEARCH.md",
+   "sha256": "a4a4bca863e7ee4246ac9023d1ad35621313c4ed6328a088a1d0c7e96511e4d6",
+   "bytes": 4257
+  },
+  {
+   "path": "research/SOURCES.md",
+   "sha256": "8fe78893444d455a83ef60e3b93313f59fc4eb6d894da7e9722493253934bdf6",
+   "bytes": 3147
+  },
+  {
+   "path": "research/method-and-sources.html",
+   "sha256": "1a2075d9963adc7d037c7cf4f877b007433dc33338c195d488f7a36c4c3d41fe",
+   "bytes": 19291
+  },
+  {
+   "path": "scripts/build_docs.py",
+   "sha256": "bf016c65e30a01b8ea15bb902fa6e4a294ed7b6e173d2ba23797222104c5f618",
+   "bytes": 6061
+  },
+  {
+   "path": "scripts/build_routes.py",
+   "sha256": "45219c15e6d4bd45d1e247a6b15d036b590e640b682046932ec405984e45698a",
+   "bytes": 17836
+  },
+  {
+   "path": "scripts/env.mjs",
+   "sha256": "df61cfca91b7dfcc9096da50e6289bfd0cc1e344f0ae52cb526c6b4fad309237",
+   "bytes": 709
+  },
+  {
+   "path": "scripts/make-artwork.mjs",
+   "sha256": "6cab73ab2ff13748e890dc19b2fb3531793ab370e71ebc8ce3f7feb2a941b5d3",
+   "bytes": 7618
+  },
+  {
+   "path": "scripts/shp.py",
+   "sha256": "5f231b9b2eb5a2f88cf5215735cb6cc7cbf5b8e11c74231d2ad92c80b40e86b6",
+   "bytes": 3386
+  },
+  {
+   "path": "scripts/ttf_glyphs.py",
+   "sha256": "13d821658204866d3c40bfe05e454a56eeb66aa40e872c98e41dc4734e40fbea",
+   "bytes": 8174
+  },
+  {
+   "path": "fonts/Barlow-Medium.ttf",
+   "sha256": "f8906f762cb73dca441da034bc363b2d8e2e68bc10d5c05e58717646c20cc4b4",
+   "bytes": 103536
+  },
+  {
+   "path": "fonts/Barlow-OFL.txt",
+   "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+   "bytes": 4377
+  },
+  {
+   "path": "fonts/Barlow-Regular.ttf",
+   "sha256": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea",
+   "bytes": 104068
+  },
+  {
+   "path": "fonts/BarlowCondensed-Medium.ttf",
+   "sha256": "262bd143292ce479ee0cd09a42b47ab173fca8e9c6eb5ed0b5c8a845bc371d17",
+   "bytes": 103360
+  },
+  {
+   "path": "fonts/BarlowCondensed-SemiBold.ttf",
+   "sha256": "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9",
+   "bytes": 109428
+  },
+  {
+   "path": "fonts/IBMPlexMono-OFL.txt",
+   "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+   "bytes": 4456
+  },
+  {
+   "path": "fonts/IBMPlexMono-Regular.ttf",
+   "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+   "bytes": 135580
+  },
+  {
+   "path": "exports/freeway-frequencies-six-posters.svg",
+   "sha256": "c80e1ea79642d3a058731a315a6f3896161c9c61f74fea0dc7ee36415ccb7c29",
+   "bytes": 2625520
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-10-poster.png",
+   "sha256": "15b161f5ff5a7526a58d20764ba86c70293910a6aa876938f6f244d8c14b5ae0",
+   "bytes": 196319
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-10-poster.svg",
+   "sha256": "37fe24997097466a458c2479b1225dc5b874a1cda6b79f6cf58c408706b508f6",
+   "bytes": 442742
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-110-poster.png",
+   "sha256": "331e40c9f35c3d7f4dc8de8b5c8b3447447f87a1a6c43e59b62d9665e4e00339",
+   "bytes": 180234
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-110-poster.svg",
+   "sha256": "ea96b627b6f7d46fbe586e943a122a0e1eb964ca1d6720d06414ae56a3eaa96b",
+   "bytes": 381179
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-210-poster.png",
+   "sha256": "5c16aa2fc5c70534d2ef15b0c2586ade334666a7d7251d3d225bda7a9e949269",
+   "bytes": 199629
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-210-poster.svg",
+   "sha256": "83c6aca3ba1df7f49dbcf325d474658b9496eec4b6e2234fb0a650d1d3b92edc",
+   "bytes": 423507
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-405-poster.png",
+   "sha256": "a3a14e510e89dd3a080eb85116005553625b331992c76100169dfb7caee56010",
+   "bytes": 232859
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-405-poster.svg",
+   "sha256": "92545b335a9dcd262f925a7dfda25c3975e0816af0da5408ded1ad7285fb0667",
+   "bytes": 481127
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-5-poster.png",
+   "sha256": "00a2d44e3f09feb302baf4b53df9d1a6ef13f4635a7d5f39245f0724a5e7cb2e",
+   "bytes": 231169
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-5-poster.svg",
+   "sha256": "932771838a27a9a6a2c657594062ffea86d9cfbb249589b315d910067c08c09f",
+   "bytes": 506022
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-605-poster.png",
+   "sha256": "0c793718097f96d367c212d5cb35f184ee5d8ad90cf00503198774f7e8119621",
+   "bytes": 178567
+  },
+  {
+   "path": "exports/posters/freeway-frequencies-route-605-poster.svg",
+   "sha256": "1d0d6df346116492d3ba209f78bc6b3c266ec31ef99514d41fdefa9fe9e24576",
+   "bytes": 363050
+  },
+  {
+   "path": "exports/compositions/01-route-study.svg",
+   "sha256": "cef6a137064f7a78ff42a7ddcfefa3e910aa243b51e2dd43ddfb0f673a88b1a7",
+   "bytes": 542400
+  },
+  {
+   "path": "exports/compositions/02-map-to-score.svg",
+   "sha256": "14cfc4ffc2484deac7a309dec7f33d896e42770f72e62004ac3626771d423c8e",
+   "bytes": 238272
+  },
+  {
+   "path": "exports/compositions/hero.svg",
+   "sha256": "1200545fb94c42b11b8ef557e92c45e899e491ba0a3dba22e3a58c428cf9b8be",
+   "bytes": 518147
+  },
+  {
+   "path": "exports/compositions/thumb.svg",
+   "sha256": "c8ab9ac6eb596a0577efbec37791b14f0b3ef34b5ce4ee00464bc4730dfb31a3",
+   "bytes": 449336
+  }
+ ]
+}

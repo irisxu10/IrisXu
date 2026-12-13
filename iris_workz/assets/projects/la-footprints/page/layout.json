@@ -1,0 +1,318 @@
+{
+ "_about": "Composition of the hero and the My LA plate. Read by scripts/build_page.py (CSS positions) and scripts/compose.mjs (exported marks and study renders), so the page and the reviewed artwork share one geometry. Units are pixels of the study frame; each mark is [centre x, centre y, size of its 1000-unit artwork box]. Display size is compositional only: every footprint is the same window, one mile across.",
+ "hero": {
+  "frame": [
+   2400,
+   1500
+  ],
+  "mobileFrame": [
+   1000,
+   1000
+  ],
+  "marks": [
+   {
+    "slug": "san-gabriel",
+    "reach": "walk",
+    "focus": "Focus on the inner 500 m radius, in lime.",
+    "d": [
+     390,
+     1150,
+     440
+    ],
+    "m": [
+     255,
+     790,
+     360
+    ]
+   },
+   {
+    "slug": "silver-lake",
+    "reach": "walk",
+    "focus": "Focus on the inner 500 m radius, in pink.",
+    "d": [
+     800,
+     1000,
+     720
+    ],
+    "m": [
+     750,
+     430,
+     480
+    ]
+   },
+   {
+    "slug": "la-state-historic-park",
+    "reach": "walk",
+    "focus": "Focus on the inner 500 m radius, in yellow.",
+    "d": [
+     1240,
+     1175,
+     540
+    ],
+    "m": [
+     590,
+     730,
+     420
+    ]
+   },
+   {
+    "slug": "laguna-beach",
+    "reach": "walk",
+    "focus": "Focus on the inner 500 m radius, in lime.",
+    "d": [
+     1680,
+     950,
+     860
+    ],
+    "m": [
+     330,
+     360,
+     640
+    ]
+   },
+   {
+    "slug": "glendale",
+    "reach": "mile",
+    "edition": "field",
+    "focus": "Field edition: each 100 m square shaded by the length of street inside it.",
+    "d": [
+     2200,
+     1260,
+     340
+    ],
+    "m": [
+     880,
+     895,
+     200
+    ]
+   }
+  ]
+ },
+ "atlas": {
+  "frame": [
+   1600,
+   1540
+  ],
+  "mobileFrame": [
+   1000,
+   2060
+  ],
+  "marks": [
+   {
+    "slug": "la-state-historic-park",
+    "theme": "slow",
+    "d": [
+     480,
+     600,
+     740
+    ],
+    "m": [
+     420,
+     400,
+     620
+    ]
+   },
+   {
+    "slug": "arts-district",
+    "theme": "creative",
+    "d": [
+     1000,
+     290,
+     420
+    ],
+    "m": [
+     850,
+     290,
+     260
+    ]
+   },
+   {
+    "slug": "silver-lake",
+    "theme": "creative",
+    "d": [
+     1280,
+     460,
+     480
+    ],
+    "m": [
+     815,
+     525,
+     320
+    ]
+   },
+   {
+    "slug": "pasadena",
+    "theme": "routine",
+    "d": [
+     930,
+     880,
+     300
+    ],
+    "m": [
+     170,
+     960,
+     250
+    ]
+   },
+   {
+    "slug": "glendale",
+    "theme": "routine",
+    "edition": "field",
+    "d": [
+     1155,
+     950,
+     255
+    ],
+    "m": [
+     395,
+     995,
+     215
+    ]
+   },
+   {
+    "slug": "west-hollywood",
+    "theme": "routine",
+    "d": [
+     1370,
+     870,
+     235
+    ],
+    "m": [
+     600,
+     955,
+     195
+    ]
+   },
+   {
+    "slug": "san-gabriel",
+    "theme": "meals",
+    "d": [
+     300,
+     1120,
+     400
+    ],
+    "m": [
+     250,
+     1380,
+     330
+    ]
+   },
+   {
+    "slug": "koreatown",
+    "theme": "meals",
+    "edition": "field",
+    "d": [
+     590,
+     1205,
+     440
+    ],
+    "m": [
+     505,
+     1440,
+     370
+    ]
+   },
+   {
+    "slug": "laguna-beach",
+    "theme": "beyond",
+    "d": [
+     1450,
+     1310,
+     300
+    ],
+    "m": [
+     790,
+     1900,
+     280
+    ]
+   }
+  ],
+  "themes": [
+   {
+    "key": "slow",
+    "n": "01",
+    "title": "Where I slow down.",
+    "d": [
+     110,
+     170
+    ],
+    "m": [
+     40,
+     90
+    ]
+   },
+   {
+    "key": "creative",
+    "n": "02",
+    "title": "Creative energy.",
+    "d": [
+     1080,
+     92
+    ],
+    "m": [
+     560,
+     790
+    ]
+   },
+   {
+    "key": "routine",
+    "n": "03",
+    "title": "Everyday routines.",
+    "d": [
+     880,
+     1100
+    ],
+    "m": [
+     40,
+     1180
+    ]
+   },
+   {
+    "key": "meals",
+    "n": "04",
+    "title": "Meals that bring me back.",
+    "d": [
+     110,
+     1462
+    ],
+    "m": [
+     40,
+     1680
+    ]
+   },
+   {
+    "key": "beyond",
+    "n": "05",
+    "title": "Beyond LA.",
+    "d": [
+     1080,
+     1370
+    ],
+    "m": [
+     40,
+     1920
+    ]
+   }
+  ],
+  "county": {
+   "d": "M940 1540C980 1320 1100 1190 1600 1150",
+   "m": "M0 1760C300 1720 700 1800 1000 1740"
+  },
+  "type": {
+   "d": {
+    "n": 22,
+    "title": 52,
+    "names": 22,
+    "nGap": 56,
+    "namesGap": 38
+   },
+   "m": {
+    "n": 30,
+    "title": 64,
+    "names": 0,
+    "nGap": 66,
+    "namesGap": 0
+   }
+  }
+ }
+}

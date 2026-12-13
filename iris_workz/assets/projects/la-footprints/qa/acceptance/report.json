@@ -1,0 +1,742 @@
+{
+  "url": "http://127.0.0.1:8000/other-work/la-footprints.html",
+  "ran": "2026-12-13T21:20:08.594Z",
+  "results": [
+    {
+      "width": "1440",
+      "name": "page is unlocked and the maker loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1440",
+      "name": "no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0 px"
+    },
+    {
+      "width": "1440",
+      "name": "site header is not fixed over the page",
+      "pass": true,
+      "detail": "absolute"
+    },
+    {
+      "width": "1440",
+      "name": "nothing inside main is position: fixed",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "width": "1440",
+      "name": "project fonts loaded",
+      "pass": true,
+      "detail": "[true,true,true]"
+    },
+    {
+      "width": "1440",
+      "name": "five hero marks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1440",
+      "name": "anchor #my-la",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1440",
+      "name": "anchor #lafp-studio",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1440",
+      "name": "anchor #lafp-objects",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1440",
+      "name": "anchor #lafp-collective",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1440",
+      "name": "anchor #lafp-notes",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1440",
+      "name": "hero mark turns over and back",
+      "pass": true,
+      "detail": "true,true,true,false"
+    },
+    {
+      "width": "1440",
+      "name": "plate shows nine footprints, one reader entry at a time",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "1440",
+      "name": "selecting Silver Lake shows only Silver Lake",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "1440",
+      "name": "plate marks stay inside the plate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1440",
+      "name": "\"Back to all nine\" shows only when the reader is under the plate",
+      "pass": true,
+      "detail": "{\"upShown\":false,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "1440",
+      "name": "place filter: no match says so and hides both group headings",
+      "pass": true,
+      "detail": "{\"upShown\":false,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "1440",
+      "name": "place filter: only the My LA heading stays for \"silver\"",
+      "pass": true,
+      "detail": "{\"upShown\":false,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "1440",
+      "name": "My LA token turns over",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1440",
+      "name": "Make your own opens Silver Lake in the maker",
+      "pass": true,
+      "detail": "Silver Lake is ready in Your LA, with the same reference point and the same window. The meaning and the words are yours to choose."
+    },
+    {
+      "width": "1440",
+      "name": "Make your own copies no meaning or words",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1440",
+      "name": "token preview switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1440",
+      "name": "collect saves one item with the Unicode memory",
+      "pass": true,
+      "detail": "{\"token\":true,\"saved\":1,\"items\":1,\"firstMem\":\"Café & 夜市 — “the long way home” 🌙\"}"
+    },
+    {
+      "width": "1440",
+      "name": "collection persists after reload",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "width": "1024",
+      "name": "page is unlocked and the maker loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1024",
+      "name": "no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0 px"
+    },
+    {
+      "width": "1024",
+      "name": "site header is not fixed over the page",
+      "pass": true,
+      "detail": "absolute"
+    },
+    {
+      "width": "1024",
+      "name": "nothing inside main is position: fixed",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "width": "1024",
+      "name": "project fonts loaded",
+      "pass": true,
+      "detail": "[true,true,true]"
+    },
+    {
+      "width": "1024",
+      "name": "five hero marks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1024",
+      "name": "anchor #my-la",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1024",
+      "name": "anchor #lafp-studio",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1024",
+      "name": "anchor #lafp-objects",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1024",
+      "name": "anchor #lafp-collective",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1024",
+      "name": "anchor #lafp-notes",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "1024",
+      "name": "hero mark turns over and back",
+      "pass": true,
+      "detail": "true,true,true,false"
+    },
+    {
+      "width": "1024",
+      "name": "plate shows nine footprints, one reader entry at a time",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "1024",
+      "name": "selecting Silver Lake shows only Silver Lake",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "1024",
+      "name": "plate marks stay inside the plate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1024",
+      "name": "\"Back to all nine\" shows only when the reader is under the plate",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "1024",
+      "name": "place filter: no match says so and hides both group headings",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "1024",
+      "name": "place filter: only the My LA heading stays for \"silver\"",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "1024",
+      "name": "My LA token turns over",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1024",
+      "name": "Make your own opens Silver Lake in the maker",
+      "pass": true,
+      "detail": "Silver Lake is ready in Your LA, with the same reference point and the same window. The meaning and the words are yours to choose."
+    },
+    {
+      "width": "1024",
+      "name": "Make your own copies no meaning or words",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1024",
+      "name": "token preview switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "1024",
+      "name": "collect saves one item with the Unicode memory",
+      "pass": true,
+      "detail": "{\"token\":true,\"saved\":1,\"items\":1,\"firstMem\":\"Café & 夜市 — “the long way home” 🌙\"}"
+    },
+    {
+      "width": "1024",
+      "name": "collection persists after reload",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "width": "768",
+      "name": "page is unlocked and the maker loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "768",
+      "name": "no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0 px"
+    },
+    {
+      "width": "768",
+      "name": "site header is not fixed over the page",
+      "pass": true,
+      "detail": "absolute"
+    },
+    {
+      "width": "768",
+      "name": "nothing inside main is position: fixed",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "width": "768",
+      "name": "project fonts loaded",
+      "pass": true,
+      "detail": "[true,true,true]"
+    },
+    {
+      "width": "768",
+      "name": "five hero marks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "768",
+      "name": "anchor #my-la",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "768",
+      "name": "anchor #lafp-studio",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "768",
+      "name": "anchor #lafp-objects",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "768",
+      "name": "anchor #lafp-collective",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "768",
+      "name": "anchor #lafp-notes",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "768",
+      "name": "hero mark turns over and back",
+      "pass": true,
+      "detail": "true,true,true,false"
+    },
+    {
+      "width": "768",
+      "name": "plate shows nine footprints, one reader entry at a time",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "768",
+      "name": "selecting Silver Lake shows only Silver Lake",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "768",
+      "name": "plate marks stay inside the plate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "768",
+      "name": "\"Back to all nine\" shows only when the reader is under the plate",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "768",
+      "name": "place filter: no match says so and hides both group headings",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "768",
+      "name": "place filter: only the My LA heading stays for \"silver\"",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "768",
+      "name": "My LA token turns over",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "768",
+      "name": "Make your own opens Silver Lake in the maker",
+      "pass": true,
+      "detail": "Silver Lake is ready in Your LA, with the same reference point and the same window. The meaning and the words are yours to choose."
+    },
+    {
+      "width": "768",
+      "name": "Make your own copies no meaning or words",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "768",
+      "name": "token preview switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "768",
+      "name": "collect saves one item with the Unicode memory",
+      "pass": true,
+      "detail": "{\"token\":true,\"saved\":1,\"items\":1,\"firstMem\":\"Café & 夜市 — “the long way home” 🌙\"}"
+    },
+    {
+      "width": "768",
+      "name": "collection persists after reload",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "width": "390",
+      "name": "page is unlocked and the maker loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390",
+      "name": "no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0 px"
+    },
+    {
+      "width": "390",
+      "name": "site header is not fixed over the page",
+      "pass": true,
+      "detail": "absolute"
+    },
+    {
+      "width": "390",
+      "name": "nothing inside main is position: fixed",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "width": "390",
+      "name": "project fonts loaded",
+      "pass": true,
+      "detail": "[true,true,true]"
+    },
+    {
+      "width": "390",
+      "name": "five hero marks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390",
+      "name": "anchor #my-la",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390",
+      "name": "anchor #lafp-studio",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390",
+      "name": "anchor #lafp-objects",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390",
+      "name": "anchor #lafp-collective",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390",
+      "name": "anchor #lafp-notes",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390",
+      "name": "hero mark turns over and back",
+      "pass": true,
+      "detail": "true,true,true,false"
+    },
+    {
+      "width": "390",
+      "name": "plate shows nine footprints, one reader entry at a time",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "390",
+      "name": "selecting Silver Lake shows only Silver Lake",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "390",
+      "name": "plate marks stay inside the plate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390",
+      "name": "\"Back to all nine\" shows only when the reader is under the plate",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "390",
+      "name": "place filter: no match says so and hides both group headings",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "390",
+      "name": "place filter: only the My LA heading stays for \"silver\"",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "390",
+      "name": "My LA token turns over",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390",
+      "name": "Make your own opens Silver Lake in the maker",
+      "pass": true,
+      "detail": "Silver Lake is ready in Your LA, with the same reference point and the same window. The meaning and the words are yours to choose."
+    },
+    {
+      "width": "390",
+      "name": "Make your own copies no meaning or words",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390",
+      "name": "token preview switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390",
+      "name": "collect saves one item with the Unicode memory",
+      "pass": true,
+      "detail": "{\"token\":true,\"saved\":1,\"items\":1,\"firstMem\":\"Café & 夜市 — “the long way home” 🌙\"}"
+    },
+    {
+      "width": "390",
+      "name": "collection persists after reload",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "width": "390-reduced",
+      "name": "page is unlocked and the maker loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390-reduced",
+      "name": "no horizontal overflow",
+      "pass": true,
+      "detail": "overflow 0 px"
+    },
+    {
+      "width": "390-reduced",
+      "name": "site header is not fixed over the page",
+      "pass": true,
+      "detail": "absolute"
+    },
+    {
+      "width": "390-reduced",
+      "name": "nothing inside main is position: fixed",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "width": "390-reduced",
+      "name": "project fonts loaded",
+      "pass": true,
+      "detail": "[true,true,true]"
+    },
+    {
+      "width": "390-reduced",
+      "name": "five hero marks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390-reduced",
+      "name": "anchor #my-la",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "anchor #lafp-studio",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "anchor #lafp-objects",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "anchor #lafp-collective",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "anchor #lafp-notes",
+      "pass": true,
+      "detail": "{\"t\":24,\"inside\":true}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "hero mark turns over and back",
+      "pass": true,
+      "detail": "true,true,true,false"
+    },
+    {
+      "width": "390-reduced",
+      "name": "plate shows nine footprints, one reader entry at a time",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "selecting Silver Lake shows only Silver Lake",
+      "pass": true,
+      "detail": "{\"n\":9,\"first\":[\"la-state-historic-park\"],\"after\":[\"silver-lake\"],\"pressed\":\"true\",\"others\":1,\"theme\":\"creative\",\"inside\":true}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "plate marks stay inside the plate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390-reduced",
+      "name": "\"Back to all nine\" shows only when the reader is under the plate",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "place filter: no match says so and hides both group headings",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "place filter: only the My LA heading stays for \"silver\"",
+      "pass": true,
+      "detail": "{\"upShown\":true,\"none\":\"No place matches “zzqx”.\",\"heads\":0,\"headsSilver\":[\"My LA: Iris’s places (your own meaning and words)\"]}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "My LA token turns over",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390-reduced",
+      "name": "Make your own opens Silver Lake in the maker",
+      "pass": true,
+      "detail": "Silver Lake is ready in Your LA, with the same reference point and the same window. The meaning and the words are yours to choose."
+    },
+    {
+      "width": "390-reduced",
+      "name": "Make your own copies no meaning or words",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390-reduced",
+      "name": "token preview switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "390-reduced",
+      "name": "collect saves one item with the Unicode memory",
+      "pass": true,
+      "detail": "{\"token\":true,\"saved\":1,\"items\":1,\"firstMem\":\"Café & 夜市 — “the long way home” 🌙\"}"
+    },
+    {
+      "width": "390-reduced",
+      "name": "collection persists after reload",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "width": "390-reduced",
+      "name": "reduced motion: no turn animation",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "width": "all",
+      "name": "no console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "logs": [
+    "log.verbose: [DOM] Password forms should have (optionally hidden) username fields for accessibility: (More info: https://goo.gl/9p2vKq) %o http://127.0.0.1:8000/other-work/la-footprints.html",
+    "log.error: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8000/favicon.ico"
+  ]
+}

@@ -1,0 +1,894 @@
+{
+ "project": "LA Footprints",
+ "slug": "la-footprints",
+ "built": "2026-12-13",
+ "generator": "scripts/build_places.py, scripts/make-artwork.mjs, scripts/build_docs.py",
+ "sources": [
+  {
+   "id": "places",
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LMS_Data_Public/MapServer"
+  },
+  {
+   "id": "roads",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_06037_roads.zip"
+  },
+  {
+   "id": "water",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_06037_areawater.zip"
+  },
+  {
+   "id": "places_boundaries",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip"
+  },
+  {
+   "id": "county",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip"
+  }
+ ],
+ "source_vintages": {
+  "tiger": "TIGER/Line 2026",
+  "lms": "LMS public POI; per-record date_updated in data/places.json"
+ },
+ "licences": {
+  "tiger": "US federal government work (public domain)",
+  "lms": "LA County public GIS service, attributed",
+  "fonts": "SIL OFL 1.1"
+ },
+ "window": "Circular window, diameter one statute mile (1609.344 m), centred on the LMS coordinate. x = metres east, y = metres north.",
+ "places": [
+  {
+   "slug": "chinatown-branch-library",
+   "label": "Chinatown Branch Library",
+   "lms_layer": 100,
+   "lms_objectid": 8915,
+   "record_name": "Los Angeles Public Library - Chinatown Branch",
+   "jurisdiction": "City of Los Angeles",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "benjamin-franklin-branch-library",
+   "label": "Benjamin Franklin Branch Library",
+   "lms_layer": 100,
+   "lms_objectid": 8975,
+   "record_name": "Los Angeles Public Library - Benjamin Franklin Branch",
+   "jurisdiction": "City of Los Angeles",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "pio-pico-koreatown-branch-library",
+   "label": "Pio Pico Koreatown Branch Library",
+   "lms_layer": 100,
+   "lms_objectid": 8998,
+   "record_name": "Los Angeles Public Library - Pio Pico Koreatown Branch",
+   "jurisdiction": "City of Los Angeles",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "echo-park",
+   "label": "Echo Park",
+   "lms_layer": 8,
+   "lms_objectid": 2266,
+   "record_name": "Echo Park",
+   "jurisdiction": "City of Los Angeles",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "leimert-park",
+   "label": "Leimert Park",
+   "lms_layer": 8,
+   "lms_objectid": 4338,
+   "record_name": "Leimert Park",
+   "jurisdiction": "City of Los Angeles",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "ted-watkins-memorial-park",
+   "label": "Ted Watkins Memorial Park",
+   "lms_layer": 8,
+   "lms_objectid": 11670,
+   "record_name": "Ted Watkins Memorial Park",
+   "jurisdiction": "Unincorporated Los Angeles County",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "lake-balboa-park",
+   "label": "Lake Balboa Park",
+   "lms_layer": 8,
+   "lms_objectid": 11026,
+   "record_name": "Lake Balboa Park",
+   "jurisdiction": "City of Los Angeles",
+   "address_street_within_150m": false
+  },
+  {
+   "slug": "pasadena-central-library",
+   "label": "Pasadena Public Library",
+   "lms_layer": 100,
+   "lms_objectid": 8793,
+   "record_name": "Pasadena Public Library",
+   "jurisdiction": "City of Pasadena",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "san-gabriel-library",
+   "label": "San Gabriel Library",
+   "lms_layer": 100,
+   "lms_objectid": 11504,
+   "record_name": "LA County Library - San Gabriel Library",
+   "jurisdiction": "City of San Gabriel",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "santa-monica-main-library",
+   "label": "Santa Monica Main Library",
+   "lms_layer": 100,
+   "lms_objectid": 7940,
+   "record_name": "Santa Monica Public Library - Main Branch",
+   "jurisdiction": "City of Santa Monica",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "long-beach-public-library",
+   "label": "Long Beach Public Library",
+   "lms_layer": 100,
+   "lms_objectid": 245,
+   "record_name": "Long Beach Public Library",
+   "jurisdiction": "City of Long Beach",
+   "address_street_within_150m": true
+  },
+  {
+   "slug": "point-fermin-lighthouse",
+   "label": "Point Fermin Lighthouse",
+   "lms_layer": 8,
+   "lms_objectid": 13799,
+   "record_name": "Point Fermin Lighthouse",
+   "jurisdiction": "City of Los Angeles",
+   "address_street_within_150m": true
+  }
+ ],
+ "not_data": [
+  "meanings, colours, reach, dates and notes are personal inputs",
+  "sample meanings are curated demonstrations, not visits",
+  "merchandise images are concepts, not products",
+  "no participant testing has been conducted"
+ ],
+ "my_la_atlas": [
+  {
+   "serial": 1,
+   "slug": "la-state-historic-park",
+   "label": "Los Angeles State Historic Park",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of Los Angeles",
+   "reference": "Los Angeles State Historic Park (LMS record “Los Angeles SHP”)",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  },
+  {
+   "serial": 2,
+   "slug": "arts-district",
+   "label": "Arts District",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of Los Angeles",
+   "reference": "Heritage @The Arts District Certified Farmers' Market",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  },
+  {
+   "serial": 3,
+   "slug": "silver-lake",
+   "label": "Silver Lake",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of Los Angeles",
+   "reference": "Silver Lake Reservoir",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  },
+  {
+   "serial": 4,
+   "slug": "west-hollywood",
+   "label": "West Hollywood",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of West Hollywood",
+   "reference": "LA County Library - West Hollywood Library",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  },
+  {
+   "serial": 5,
+   "slug": "pasadena",
+   "label": "Pasadena",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of Pasadena",
+   "reference": "Pasadena Public Library",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  },
+  {
+   "serial": 6,
+   "slug": "glendale",
+   "label": "Glendale",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of Glendale",
+   "reference": "Glendale Public Library",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  },
+  {
+   "serial": 7,
+   "slug": "laguna-beach",
+   "label": "Laguna Beach",
+   "collection": "beyond",
+   "county": "Orange County",
+   "jurisdiction": "City of Laguna Beach",
+   "reference": "Laguna Beach City Hall",
+   "source": "US Census Bureau TIGER/Line 2026 point landmarks (tl_2026_06_pointlm)",
+   "verification": "verified"
+  },
+  {
+   "serial": 8,
+   "slug": "san-gabriel",
+   "label": "San Gabriel",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of San Gabriel",
+   "reference": "LA County Library - San Gabriel Library",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  },
+  {
+   "serial": 9,
+   "slug": "koreatown",
+   "label": "Koreatown",
+   "collection": "atlas",
+   "county": "Los Angeles County",
+   "jurisdiction": "City of Los Angeles",
+   "reference": "Seoul International Park",
+   "source": "LA County Location Management System (LMS) public points of interest",
+   "verification": "verified"
+  }
+ ],
+ "personal_layer_note": "My LA associations are Iris Xiaomeng Xu’s own confirmed words; meanings are a design interpretation; reference points are public and representative, not visits or residences",
+ "ai_assistance": "Code and documentation drafted with Claude Code (AI-assisted), directed and reviewed by the designer",
+ "files": [
+  {
+   "path": "data/places.json",
+   "sha256": "f18119bb604e25b9c386331f65c0c0fda98e6ec9259785898d3cb37e04271972",
+   "bytes": 143785
+  },
+  {
+   "path": "data/places-data.js",
+   "sha256": "b53bf6f98868e8db8ef22bb1c33b2ac39cb1ea377f1b39b667efa8f307f143bc",
+   "bytes": 143906
+  },
+  {
+   "path": "data/atlas.json",
+   "sha256": "de3ae15373009c3db124499047ab6b391f98b6c2c9a34812ef229951974e9167",
+   "bytes": 111814
+  },
+  {
+   "path": "data/atlas-data.js",
+   "sha256": "3aa572a688084cb5d8f18a31e6d577f2ba36efc61a968c57c09190c84ae63456",
+   "bytes": 111902
+  },
+  {
+   "path": "data/sources/atlas-lms-arts-district.json",
+   "sha256": "42ba536e663ae85913e5f4c467b85fc132fdba8552b763e963c8af0a7a7f139f",
+   "bytes": 2304
+  },
+  {
+   "path": "data/sources/atlas-lms-glendale.json",
+   "sha256": "065fae165e725e95196f58a97bc4845fdf572f4b15b343bc6571029cf37cb402",
+   "bytes": 2225
+  },
+  {
+   "path": "data/sources/atlas-lms-koreatown.json",
+   "sha256": "5ed9c34cf9d19d70256f0f1a5970c28473df32d7116c5f23826e750c3db63100",
+   "bytes": 2273
+  },
+  {
+   "path": "data/sources/atlas-lms-la-state-historic-park.json",
+   "sha256": "3f5ab435c94127a4a3ec951f89714768a1e43513045cbed73463201c6bff8bfc",
+   "bytes": 2274
+  },
+  {
+   "path": "data/sources/atlas-lms-pasadena.json",
+   "sha256": "38a1c0a758a727b56f8ee2f4809ef19b145d2b1df74f67f4bf044b4b7cca581a",
+   "bytes": 2222
+  },
+  {
+   "path": "data/sources/atlas-lms-san-gabriel.json",
+   "sha256": "37c5dbd2f64f14c6d69383505cfc8e7b8017bb23a574b10dce017b3e10925095",
+   "bytes": 2247
+  },
+  {
+   "path": "data/sources/atlas-lms-silver-lake.json",
+   "sha256": "d7d9f8240e448834f19e850c4206dcf7797466dad5e983b7a76d8f1b109ae03e",
+   "bytes": 2253
+  },
+  {
+   "path": "data/sources/atlas-lms-west-hollywood.json",
+   "sha256": "3c4a4551d1fa8b7cadd3256a712455be245abe6926e67b888e4678af9d867293",
+   "bytes": 2261
+  },
+  {
+   "path": "data/sources/lms-benjamin-franklin-branch-library.json",
+   "sha256": "4ee91425ba9573909f6ccf9a5afbc72c278cd3a7924df6b0c7db16247885c6a2",
+   "bytes": 2400
+  },
+  {
+   "path": "data/sources/lms-chinatown-branch-library.json",
+   "sha256": "da8d8a9b414a49c0e1946a0d0d59e9d12b8f5d5a80ba98337e9febb8be4d8035",
+   "bytes": 2392
+  },
+  {
+   "path": "data/sources/lms-echo-park.json",
+   "sha256": "aa6f8f1e4ad38c0f6ece8bbceab2587f0e2ba9dcbfde2348c8d57deb0fc71b91",
+   "bytes": 2364
+  },
+  {
+   "path": "data/sources/lms-lake-balboa-park.json",
+   "sha256": "5bf6590421b5bd56c26c74bc6ea2005f21b459dd5def164f2f23923381508bac",
+   "bytes": 2412
+  },
+  {
+   "path": "data/sources/lms-leimert-park.json",
+   "sha256": "66fbfce78cbeb2de26216b9c45bdeae9f46ad4edb7a1e46af6bc861775a3b389",
+   "bytes": 2368
+  },
+  {
+   "path": "data/sources/lms-long-beach-public-library.json",
+   "sha256": "874e35471d4632ccaa31e3bcab2e3ed7695c2711b358aaaffb4edae2faa6009d",
+   "bytes": 2348
+  },
+  {
+   "path": "data/sources/lms-pasadena-central-library.json",
+   "sha256": "b41381833a923eff3e430d9e42255d05ea2c18834708d4425c565c514b2c6d9d",
+   "bytes": 2358
+  },
+  {
+   "path": "data/sources/lms-pio-pico-koreatown-branch-library.json",
+   "sha256": "f3bc851cc8d3acc76b7e01256ce34a7288b13f29ec533c4fab076f7f9ce3dbc3",
+   "bytes": 2381
+  },
+  {
+   "path": "data/sources/lms-point-fermin-lighthouse.json",
+   "sha256": "a2a7951573beaeaa4ea87f68aadf25430259519218441e712aceabac117719da",
+   "bytes": 2395
+  },
+  {
+   "path": "data/sources/lms-san-gabriel-library.json",
+   "sha256": "1b93ab45c501a2fc7280be535818aaa1ee2b1c464741d4db32b590494aa2543f",
+   "bytes": 2403
+  },
+  {
+   "path": "data/sources/lms-santa-monica-main-library.json",
+   "sha256": "187777eeb91d27a803032ee1549700adc6ae8a7cc50432b7e8b433e920654bb4",
+   "bytes": 2417
+  },
+  {
+   "path": "data/sources/lms-ted-watkins-memorial-park.json",
+   "sha256": "d710a117d7e926bebe9673d90204c29708dec2e57cfcea831053a6792d3875f7",
+   "bytes": 2425
+  },
+  {
+   "path": "interactive/app.js",
+   "sha256": "5286182ff28b4fd2f48bb5f80591fe1a94e46bb9a7de4a165896705fd26a8880",
+   "bytes": 25995
+  },
+  {
+   "path": "interactive/badge.js",
+   "sha256": "13e86612e6361047c5034138cbeb3184492fe3a52d1141ef96ee0e73d336e579",
+   "bytes": 32634
+  },
+  {
+   "path": "interactive/glyphs.js",
+   "sha256": "6179e967e667914d9363558a37068b11bd58a66b262935f613fd7bd9e47cffb0",
+   "bytes": 326284
+  },
+  {
+   "path": "interactive/style.css",
+   "sha256": "a944c338bb107b3e26ebb76022eb664d66d1ea71fad0bb01ffb39412520c2148",
+   "bytes": 12325
+  },
+  {
+   "path": "interactive/index.html",
+   "sha256": "b4b52d05e8ccb35f8227d2fb1d40dd024ce9fe69dbc6aa784a460a0c51651b1d",
+   "bytes": 7570
+  },
+  {
+   "path": "01-badge-cards.jpg",
+   "sha256": "b1959dbb67200d13c700344594a69b3d9cadd2b933f0d691be03c0985012f9af",
+   "bytes": 415733
+  },
+  {
+   "path": "02-generation-system.jpg",
+   "sha256": "9954f77cb424ea74b52bf7c7bbdfe5a86ac837da1528766f68c0d093dad844a3",
+   "bytes": 309497
+  },
+  {
+   "path": "03-personal-layer.jpg",
+   "sha256": "7047ad14102bb398927872cdf85b00d931749d190bdb75aed05ab68107e7f5e6",
+   "bytes": 348858
+  },
+  {
+   "path": "05-collection-sheet.jpg",
+   "sha256": "6806934d64e4ece85e49a544e78f227d342df8ecb1c60873ef4bcdbbb9bed48f",
+   "bytes": 324204
+  },
+  {
+   "path": "06-app-sticker-system.jpg",
+   "sha256": "26a5199198550e52ccd2f2579196b6ddc36edc1d1f25e85e0d190dbf54dea344",
+   "bytes": 590963
+  },
+  {
+   "path": "07-app-city-passport.jpg",
+   "sha256": "49b5fcf954d9578d30aec64280150a6b61cce84d826b0386e80635fc91da3917",
+   "bytes": 258806
+  },
+  {
+   "path": "08-app-civic-merchandise.jpg",
+   "sha256": "bc4736d58d75b22d00d98347ad2c22156811f3a1199ca1b92a76e7d2e7356d8f",
+   "bytes": 372316
+  },
+  {
+   "path": "09-app-collective-wall.jpg",
+   "sha256": "66584b30e69b79d380562a9cc0965f11494d68bca4281d786a44d444a752750a",
+   "bytes": 242513
+  },
+  {
+   "path": "10-my-la-sheet.jpg",
+   "sha256": "9f8a33376639bedc41935fee9d9f3e8782435b5d96ff7dfa7a7d03ee4c30b600",
+   "bytes": 279495
+  },
+  {
+   "path": "11-app-memory-tokens.jpg",
+   "sha256": "a2c83f10a79e778cc9abb465839c7277bf7865c0646bb1b796be6974bffb6133",
+   "bytes": 434454
+  },
+  {
+   "path": "12-mockup-memory-tokens.jpg",
+   "sha256": "379f050352bf374a40a15dd97148fa24bdd2942cd1da412f4e033a5f4d85d91b",
+   "bytes": 451898
+  },
+  {
+   "path": "13-mockup-sticker-pack.jpg",
+   "sha256": "a609a16f09082f60950cc31f45f302f84f7db00b7913877f60d90e64b936ce06",
+   "bytes": 396004
+  },
+  {
+   "path": "14-mockup-passport.jpg",
+   "sha256": "ebebf02380686f09212bc1464ff26ced22afd4e15ddb2778dd7908bf83863b74",
+   "bytes": 528712
+  },
+  {
+   "path": "hero.jpg",
+   "sha256": "5703f204f0fdffb46593d344553acc3119c4f7f574af01deeb71652180de0742",
+   "bytes": 371760
+  },
+  {
+   "path": "thumb.jpg",
+   "sha256": "2676549b01bd8998476256ef99653962095d6b58c73c55faaf1be46e9a492cdd",
+   "bytes": 177600
+  },
+  {
+   "path": "research/DESIGN-SYSTEM.md",
+   "sha256": "2ec7186e3cf1660d99e2b6f27d67b7ebdba3081a9ea6cfb158e7c35232d944ce",
+   "bytes": 434
+  },
+  {
+   "path": "research/METHODOLOGY.md",
+   "sha256": "173996aec82fd00d0b4720fd4652a3a654bff250409c280fc347a14aff25d984",
+   "bytes": 12086
+  },
+  {
+   "path": "research/RESEARCH.md",
+   "sha256": "dc83546f871d6b379a331d095745b8647e06be14629116eedb27252ea854526b",
+   "bytes": 6865
+  },
+  {
+   "path": "research/SOURCES.md",
+   "sha256": "4c93d62ba7f29ab2e91358c05d821d16911ff7571230ed5692713ee756299187",
+   "bytes": 5909
+  },
+  {
+   "path": "research/method-and-sources.html",
+   "sha256": "be0aaa28eba81fe0fc283ba7bfb53ea92a3ce3c9f33eabe9430fadca2be15bea",
+   "bytes": 32190
+  },
+  {
+   "path": "scripts/build_atlas.py",
+   "sha256": "65038d388adb4e7bd896f8a1076b6eeeb23698957aec3e131f4dc0e77cdd37a0",
+   "bytes": 13799
+  },
+  {
+   "path": "scripts/build_docs.py",
+   "sha256": "bf016c65e30a01b8ea15bb902fa6e4a294ed7b6e173d2ba23797222104c5f618",
+   "bytes": 6061
+  },
+  {
+   "path": "scripts/build_page.py",
+   "sha256": "c0d41653f252bb418541b6da48d8204b5ac9ad233536acc16c24830880b24856",
+   "bytes": 36096
+  },
+  {
+   "path": "scripts/build_places.py",
+   "sha256": "b59a0de1d9e126c8827125bab3546808d4e20ffd4bd5b435bd9bb96856d203f5",
+   "bytes": 19912
+  },
+  {
+   "path": "scripts/env.mjs",
+   "sha256": "9e805abf09e8d319cc6971532fffc1a2e11358fafe258401d53a9371aefc46b2",
+   "bytes": 857
+  },
+  {
+   "path": "scripts/make-artwork.mjs",
+   "sha256": "12fa03ef0c39435d1aebe871564641d707043b228be0b1575fe30ec4df2d30d8",
+   "bytes": 46802
+  },
+  {
+   "path": "scripts/shp.py",
+   "sha256": "d140c132d76c327c2f5e11e2339a9872574f5238fe10b8fba2697cec52f2d7bc",
+   "bytes": 3872
+  },
+  {
+   "path": "scripts/ttf_glyphs.py",
+   "sha256": "5c8033e0e89960e9915ea6d2659e652af890c195b41b488a6bed8ccc0d7296c8",
+   "bytes": 8415
+  },
+  {
+   "path": "fonts/IBMPlexMono-Medium.ttf",
+   "sha256": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+   "bytes": 136704
+  },
+  {
+   "path": "fonts/IBMPlexMono-OFL.txt",
+   "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+   "bytes": 4456
+  },
+  {
+   "path": "fonts/IBMPlexMono-Regular.ttf",
+   "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+   "bytes": 135580
+  },
+  {
+   "path": "fonts/InstrumentSerif-Italic.ttf",
+   "sha256": "08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385",
+   "bytes": 71592
+  },
+  {
+   "path": "fonts/InstrumentSerif-OFL.txt",
+   "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
+   "bytes": 4405
+  },
+  {
+   "path": "fonts/InstrumentSerif-Regular.ttf",
+   "sha256": "498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88",
+   "bytes": 70012
+  },
+  {
+   "path": "fonts/SpaceGrotesk-Bold.ttf",
+   "sha256": "7209bbb75fc0f5c546a5f5773b0db74ffc6abf04c2148c1105cace5765a96bdb",
+   "bytes": 116056
+  },
+  {
+   "path": "fonts/SpaceGrotesk-OFL.txt",
+   "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+   "bytes": 4495
+  },
+  {
+   "path": "fonts/SpaceGrotesk-Regular.ttf",
+   "sha256": "5ede28c4425f3fe4830c8f4754b39e9a87a93d0c3baa5e0a9924532aaa8a98bd",
+   "bytes": 114428
+  },
+  {
+   "path": "page/page.css",
+   "sha256": "76cf1a4dbf388aac4b300df03a1736e25af5612e212962d6bb990dcfc4fd6e3d",
+   "bytes": 37930
+  },
+  {
+   "path": "page/page.js",
+   "sha256": "4216e1a41753a5369180bb6840a0848e53e70b33975ad4d131659ae37b1b68b4",
+   "bytes": 10914
+  },
+  {
+   "path": "exports/la-footprints-my-la-sheet.svg",
+   "sha256": "2e8685522610f617131b66bb20c3039176065c1514d456c8151ec4f2814c577e",
+   "bytes": 231551
+  },
+  {
+   "path": "exports/la-footprints-sample-collection-sheet.svg",
+   "sha256": "c1ba5b7eccea2dc7b7f27d6906f6ad8d036320b7c2dd5b42d002e038f69e3be9",
+   "bytes": 356602
+  },
+  {
+   "path": "exports/la-footprints-my-la-sheet.png",
+   "sha256": "6246c410b7663f28e222b3a7fd0678077c5b0d2b5e111cbd8a3fb9bad0a2026d",
+   "bytes": 310629
+  },
+  {
+   "path": "exports/la-footprints-sample-collection-sheet.png",
+   "sha256": "544fc98cb86f12a2130f8b549240ad1fd8f056048bacf1a0b57ba261776f84c6",
+   "bytes": 423260
+  },
+  {
+   "path": "exports/badges/la-footprints-01-chinatown-branch-library-connection.svg",
+   "sha256": "d3c1af1c813bdd6cc3031b3ca98677a7a8034b98588030a03181489d56ffaa76",
+   "bytes": 89387
+  },
+  {
+   "path": "exports/badges/la-footprints-02-benjamin-franklin-branch-library-routine.svg",
+   "sha256": "e8bb92503ffce5486dbe2b03ddbc67d09f36ea1e1c4e01c7bb8da2ed7bfdf67e",
+   "bytes": 81649
+  },
+  {
+   "path": "exports/badges/la-footprints-03-pio-pico-koreatown-branch-library-belonging.svg",
+   "sha256": "8fd9441a5df3cbb41bc93a2b554dbb18250775d9d8886f00772cdef2c979fc3d",
+   "bytes": 80306
+  },
+  {
+   "path": "exports/badges/la-footprints-04-echo-park-rest-field.svg",
+   "sha256": "e674732452aa11998d42cf808320114953300dc2d3950b93574b412642f9952b",
+   "bytes": 96641
+  },
+  {
+   "path": "exports/badges/la-footprints-04-echo-park-rest.png",
+   "sha256": "efb1031d6948c2782477bc9559764fa840280b2b89c21e7ae08587ab1adcc91e",
+   "bytes": 256877
+  },
+  {
+   "path": "exports/badges/la-footprints-04-echo-park-rest.svg",
+   "sha256": "501c33b0813f842b8e42f6b34bea0121a711cbed4a8e672d7ff49cccaa5560fc",
+   "bytes": 78128
+  },
+  {
+   "path": "exports/badges/la-footprints-05-leimert-park-discovery.svg",
+   "sha256": "64deaac8f082bc02fa658996ae6a95bbd309a0ee3268b03de92e051ac097d35d",
+   "bytes": 79743
+  },
+  {
+   "path": "exports/badges/la-footprints-06-ted-watkins-memorial-park-memory.svg",
+   "sha256": "07d63ab9e77bb0f713ce1c6e810fdb2ad90a9632521743d3b6fa2d12c7af6bc6",
+   "bytes": 76455
+  },
+  {
+   "path": "exports/badges/la-footprints-07-lake-balboa-park-rest.svg",
+   "sha256": "95ea59903a67c13a1f17952a839a3b681d3268107e63ca8eaec7be5152be6177",
+   "bytes": 65624
+  },
+  {
+   "path": "exports/badges/la-footprints-08-pasadena-central-library-routine.svg",
+   "sha256": "c1c562735d56bf385ab0cba898085a031ab9a5436e7d95e748bf62ed2a3ab866",
+   "bytes": 79506
+  },
+  {
+   "path": "exports/badges/la-footprints-09-san-gabriel-library-memory.svg",
+   "sha256": "d3c2c001b65ab39ba70fb3f1b197805c65d477620bf43256f57ada59d7d02d36",
+   "bytes": 77927
+  },
+  {
+   "path": "exports/badges/la-footprints-10-santa-monica-main-library-connection-field.svg",
+   "sha256": "ebf4091dce47fcead3420dd4b27c380d897645b1feeccfcb823fffc3ab346e22",
+   "bytes": 89977
+  },
+  {
+   "path": "exports/badges/la-footprints-10-santa-monica-main-library-connection.svg",
+   "sha256": "e5c73034dcb3d145b8c0f388365510c2b29993a37949468a8017aecb148c254f",
+   "bytes": 78463
+  },
+  {
+   "path": "exports/badges/la-footprints-11-long-beach-public-library-discovery.svg",
+   "sha256": "bcccc5f48d958a5fcc25bd4f662b9f286cc14f6aced62a2c4285708fcacfec07",
+   "bytes": 81897
+  },
+  {
+   "path": "exports/badges/la-footprints-12-point-fermin-lighthouse-belonging.svg",
+   "sha256": "60c3806e45a2dbb8cf46b7cbaf2c58e354a34df25f52acc6a9eaca23d4b72e3f",
+   "bytes": 72795
+  },
+  {
+   "path": "exports/marks/la-footprints-01-chinatown-branch-library-connection-mark.svg",
+   "sha256": "8582c6be514c2829a0839bfdc5b1804a3550db850cd8dc8d10de7c9f7f0ee2b0",
+   "bytes": 19735
+  },
+  {
+   "path": "exports/marks/la-footprints-02-benjamin-franklin-branch-library-routine-mark.svg",
+   "sha256": "a2e291e7b986b04e8dd6df29022e834a3e89f97a30654b24fe24a1a691115e8a",
+   "bytes": 11856
+  },
+  {
+   "path": "exports/marks/la-footprints-03-pio-pico-koreatown-branch-library-belonging-mark.svg",
+   "sha256": "82f5dd2eb2416f3ceb0965c2e86c0bc5ab226163a66b0ad84024a3f19c17e9f7",
+   "bytes": 5698
+  },
+  {
+   "path": "exports/marks/la-footprints-04-echo-park-rest-mark.svg",
+   "sha256": "7bef04744ceca75107e48ae6f9df62f754525fd3feed4d91ccb86ad8398ca372",
+   "bytes": 15470
+  },
+  {
+   "path": "exports/marks/la-footprints-05-leimert-park-discovery-mark.svg",
+   "sha256": "0b116744faf14541c2825f5e29b04df03f54770adfe819168ff05fb36a0f10e9",
+   "bytes": 13826
+  },
+  {
+   "path": "exports/marks/la-footprints-06-ted-watkins-memorial-park-memory-mark.svg",
+   "sha256": "2bf33879c877e62c83a58c31d4c16b7f4296e36c5d52accc8ebbf2f1b490f1f0",
+   "bytes": 5917
+  },
+  {
+   "path": "exports/marks/la-footprints-07-lake-balboa-park-rest-mark.svg",
+   "sha256": "cced6c3d559f3c589a0a3426ade02341488768c7505c20db864c31ececb1fc02",
+   "bytes": 3639
+  },
+  {
+   "path": "exports/marks/la-footprints-08-pasadena-central-library-routine-mark.svg",
+   "sha256": "e2607bbe196a72cbb6109e990a6dc4fa506a216be0609afd106e5e4d334f4c05",
+   "bytes": 12124
+  },
+  {
+   "path": "exports/marks/la-footprints-09-san-gabriel-library-memory-mark.svg",
+   "sha256": "aa15ad5cddb68fc6ce77181c1bbb25bfae0fa396f9c3381d0418ae194a324190",
+   "bytes": 9584
+  },
+  {
+   "path": "exports/marks/la-footprints-10-santa-monica-main-library-connection-mark.svg",
+   "sha256": "ad4797eed8b5966b8bc9373acc367ef2c8a6ca021cc1ef8c2e487916a90a6c47",
+   "bytes": 9460
+  },
+  {
+   "path": "exports/marks/la-footprints-11-long-beach-public-library-discovery-mark.svg",
+   "sha256": "348c63c89b78f6a4155e89688d8f787666a907fc1374effac30ab381024bff5a",
+   "bytes": 13755
+  },
+  {
+   "path": "exports/marks/la-footprints-12-point-fermin-lighthouse-belonging-mark.svg",
+   "sha256": "34673e3210e1e233648f31c2b3b20aefb9c042f44383d3b26cf4b80755f17e57",
+   "bytes": 4791
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-01-la-state-historic-park-mark.svg",
+   "sha256": "dd96be16995942235549088c7254cd2837b743cf0bef594b20308561f8c921ad",
+   "bytes": 8556
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-01-la-state-historic-park.svg",
+   "sha256": "083313c5173f58a893269b3a04479d6c0f08b5594314533047788e84fdb40229",
+   "bytes": 111004
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-02-arts-district-mark.svg",
+   "sha256": "408906fcb7a69ba629db1169e8d11c8845d46beedb49692bfde1783f5dd323b9",
+   "bytes": 6873
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-02-arts-district.svg",
+   "sha256": "86952cf6b2e0d2974ca3d0f926307eebe160e2875fb3315d34fa01dabf4dbaf7",
+   "bytes": 114678
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-03-silver-lake-mark.svg",
+   "sha256": "a55752506b2c10dcb956985f262ab76b8e762d7f8d409d6b859834c452d9e93e",
+   "bytes": 10607
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-03-silver-lake.svg",
+   "sha256": "d32d0998be588a12ea51135576efcc17f87fb80ee0264b66c50553db137a867b",
+   "bytes": 104092
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-04-west-hollywood-mark.svg",
+   "sha256": "3b868d28c970172327bd7973ffc261d1b6dda8402c223777ea2755b19de16d6c",
+   "bytes": 8937
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-04-west-hollywood.svg",
+   "sha256": "67e99ad369758996650d662694a82549e7fd36891e311ce7d2809e06dff56ab7",
+   "bytes": 98655
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-05-pasadena-mark.svg",
+   "sha256": "c010f7dca9ddcbc9fc11adb9207f6a174dc3e040c0ab1bd345b961d6ae27a20d",
+   "bytes": 6935
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-05-pasadena.svg",
+   "sha256": "d136d5e0941d80cb4c926cf89b7bdf5ddf2467e73ec72a874d13d892b8c11519",
+   "bytes": 91135
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-06-glendale-mark.svg",
+   "sha256": "bfa915e047ea04aac5a35835def937401e53c311e3bafc0a9b7d091379531451",
+   "bytes": 5318
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-06-glendale.svg",
+   "sha256": "ae425cbed97417f7904f6882f86ec9bea1255f7e6367e0cc4985c40d093682d0",
+   "bytes": 102202
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-07-laguna-beach-mark.svg",
+   "sha256": "840ee910e61f23092d1e525ede07a987bcda58e16a5ca1696cc5295ca4ea51cd",
+   "bytes": 11289
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-07-laguna-beach.svg",
+   "sha256": "9324d38eea5e51bd3bea60ee72c91a572651461ef1ae399ead1ceb743617bba8",
+   "bytes": 103610
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-08-san-gabriel-mark.svg",
+   "sha256": "0317c61b14f80e0e079e53062678608be97467062e48c3108ef8116f8040f2db",
+   "bytes": 5627
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-08-san-gabriel.svg",
+   "sha256": "c7d282d5e35c75275e2964764d964dc93e725d6350a0f33fd11e40257f9ed28d",
+   "bytes": 98357
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-09-koreatown-mark.svg",
+   "sha256": "e68ca4815ab185a11f3582b05e41949790ef95f84792470b20a27318d33dde92",
+   "bytes": 3591
+  },
+  {
+   "path": "exports/my-la/la-footprints-my-la-09-koreatown.svg",
+   "sha256": "f33230218a73ca8b972da138722c03548352ce4cae66479b3a07552aee353479",
+   "bytes": 93450
+  },
+  {
+   "path": "exports/applications/a-sticker-system.svg",
+   "sha256": "e44783e95def173bf0194fe8ca57a01608a7aa33e0f08d5ae90dff27edafdf80",
+   "bytes": 266456
+  },
+  {
+   "path": "exports/applications/b-city-passport.svg",
+   "sha256": "898d7df13cef803cc7c7efcb9b32e327cfa2cb566d8993a29b6a6509e98d9ddb",
+   "bytes": 164342
+  },
+  {
+   "path": "exports/applications/c-civic-merchandise.svg",
+   "sha256": "a555dbec5880d7cbe686869b32c3ef08f0bf96101316960a1d86c9fd76e9b499",
+   "bytes": 284528
+  },
+  {
+   "path": "exports/applications/d-collective-wall.svg",
+   "sha256": "94e90f3adb944ff5ffd369ed7cfd7168ec5b74569fd2eb9b3fd49f546f00270f",
+   "bytes": 273474
+  },
+  {
+   "path": "exports/applications/e-memory-tokens.svg",
+   "sha256": "982533d81d0e8efd3dc0a8431714db527e90e96b69be498449c8cbd5eb594ed4",
+   "bytes": 232019
+  },
+  {
+   "path": "exports/compositions/01-badge-cards.svg",
+   "sha256": "643d4781bd035f829e9b3e589d160dafea5e511cb350b522eab88aa374f01f8d",
+   "bytes": 271199
+  },
+  {
+   "path": "exports/compositions/02-generation-system.svg",
+   "sha256": "b727e02187eb9e52a1f912e1a7ddd28bcfcf33fb7ca6686c21bde5dd605ea6a2",
+   "bytes": 226877
+  },
+  {
+   "path": "exports/compositions/03-personal-layer.svg",
+   "sha256": "9db61fa005a728ce2856c3a4a521b7cbecf2c3dc1bb207c4223ec7c45c42cda0",
+   "bytes": 172224
+  },
+  {
+   "path": "exports/compositions/hero.svg",
+   "sha256": "0e0ea247e0d4dcf336df7e74043da5ecac970ab1e901ec5ca2391d07839371e4",
+   "bytes": 89111
+  },
+  {
+   "path": "exports/compositions/thumb.svg",
+   "sha256": "a12df8967a79b64096426013c5c5933f9a40e175afa85972bb2c606ed585d935",
+   "bytes": 67288
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "displayFieldName": "Name",
+ "fieldAliases": {
+  "OBJECTID": "OBJECTID",
+  "ext_id": "ext_id",
+  "source": "source",
+  "name": "Name",
+  "addrln1": "addrln1",
+  "city": "city",
+  "zip": "zip",
+  "latitude": "latitude",
+  "longitude": "longitude",
+  "cat1": "cat1",
+  "cat2": "cat2",
+  "org_name": "org_name",
+  "url": "url",
+  "date_updated": "date_updated"
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID"
+  },
+  {
+   "name": "ext_id",
+   "type": "esriFieldTypeInteger",
+   "alias": "ext_id"
+  },
+  {
+   "name": "source",
+   "type": "esriFieldTypeString",
+   "alias": "source",
+   "length": 50
+  },
+  {
+   "name": "name",
+   "type": "esriFieldTypeString",
+   "alias": "Name",
+   "length": 150
+  },
+  {
+   "name": "addrln1",
+   "type": "esriFieldTypeString",
+   "alias": "addrln1",
+   "length": 75
+  },
+  {
+   "name": "city",
+   "type": "esriFieldTypeString",
+   "alias": "city",
+   "length": 35
+  },
+  {
+   "name": "zip",
+   "type": "esriFieldTypeString",
+   "alias": "zip",
+   "length": 12
+  },
+  {
+   "name": "latitude",
+   "type": "esriFieldTypeDouble",
+   "alias": "latitude"
+  },
+  {
+   "name": "longitude",
+   "type": "esriFieldTypeDouble",
+   "alias": "longitude"
+  },
+  {
+   "name": "cat1",
+   "type": "esriFieldTypeString",
+   "alias": "cat1",
+   "length": 100
+  },
+  {
+   "name": "cat2",
+   "type": "esriFieldTypeString",
+   "alias": "cat2",
+   "length": 100
+  },
+  {
+   "name": "org_name",
+   "type": "esriFieldTypeString",
+   "alias": "org_name",
+   "length": 150
+  },
+  {
+   "name": "url",
+   "type": "esriFieldTypeString",
+   "alias": "url",
+   "length": 150
+  },
+  {
+   "name": "date_updated",
+   "type": "esriFieldTypeDate",
+   "alias": "date_updated",
+   "length": 8
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 14365,
+    "ext_id": 3185960,
+    "source": "DPR_COUNTYWIDE_PARKS_AND_OPENSPACE",
+    "name": "Los Angeles SHP",
+    "addrln1": "1245 N Spring St",
+    "city": "Los Angeles",
+    "zip": "90012",
+    "latitude": 34.06860065,
+    "longitude": -118.23123334,
+    "cat1": "Arts and Recreation",
+    "cat2": "Parks and Gardens",
+    "org_name": "California Department of Parks and Recreation",
+    "url": "http://www.parks.ca.gov/",
+    "date_updated": 1526973197000
+   }
+  }
+ ]
+}

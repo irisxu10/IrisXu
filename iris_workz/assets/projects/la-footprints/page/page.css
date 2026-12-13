@@ -1,0 +1,425 @@
+/* LA Footprints — project page. Souvenirs of the ordinary.
+   A gallery-white canvas: colour lives only in the footprints and the tokens.
+   Paper texture appears only inside the physical mockups. Every rule is scoped to body.laf-page, so
+   nothing here reaches the shared site, the homepage or any other project page. */
+@font-face { font-family: "LAF Sans"; src: url("../fonts/SpaceGrotesk-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "LAF Sans"; src: url("../fonts/SpaceGrotesk-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "LAF Mono"; src: url("../fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "LAF Mono"; font-weight: 500; src: url("../fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "LAF Serif"; src: url("../fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "LAF Serif"; font-style: italic; src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-display: swap; }
+
+body.laf-page {
+  --paper: #FDFDFA; --white: #FFFFFF; --paper-2: #F8F9F6; --ink: #191919; --ink-2: #5B5E5A; --hair: #E5E7E2;
+  --mist: #DCE6DE; --sky: #B5DDF2; --lime: #C9F58B; --pink: #F47CB9; --cobalt: #2548CB;
+  --coral: #FF684C; --solar: #F6D65C; --lavender: #D9CAEC; --peach: #F8DFD0;
+  --sans: "LAF Sans", "Space Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --mono: "LAF Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --serif: "LAF Serif", "Instrument Serif", Georgia, serif;
+  --wide: 1240px;
+  --pad: clamp(20px, 8vw, 150px);                               /* page margin */
+  --bleed: max(var(--pad), calc((100vw - var(--wide)) / 2));    /* inner padding of full-width fields */
+  --section: clamp(96px, 13vw, 176px);                          /* space between major moments */
+  --text: 36rem;                                                /* reading measure, ~580px */
+  --focus: 0 0 0 3px var(--paper), 0 0 0 5px var(--cobalt);
+  --project-detail-accent: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+}
+/* The shared stylesheet fixes every <header> to the top (it is meant for the site bar only).
+   This page uses no other <header> elements, and the site bar scrolls away with the page. */
+body.laf-page > header { position: absolute; }
+body.laf-page .lafp section[id], body.laf-page .lafp [id^="my-la"] { scroll-margin-top: 24px; }
+body.laf-page .project-detail-main.lafp { width: min(calc(100% - 2 * var(--pad)), var(--wide)); color: var(--ink); font-family: var(--sans); }
+body.laf-page .lafp a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+body.laf-page .lafp a:hover { text-decoration-thickness: 2px; }
+body.laf-page .lafp :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 2px; }
+body.laf-page .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.laf-page .lafp [hidden] { display: none !important; }
+body.laf-page .lafp-mono { font: 12.5px/1.6 var(--mono); letter-spacing: .02em; }
+
+/* type ------------------------------------------------------------------------ */
+body.laf-page .lafp-h2 { margin: 0; font: 700 clamp(40px, 5.4vw, 76px)/0.98 var(--sans); letter-spacing: -0.035em; }
+body.laf-page .lafp-h3 { margin: 0 0 12px; font: 700 20px/1.2 var(--sans); letter-spacing: -0.01em; }
+body.laf-page .lafp-sub { margin: 14px 0 0; font: italic clamp(24px, 2.6vw, 34px)/1.2 var(--serif); }
+body.laf-page .lafp-sechead { margin-bottom: clamp(32px, 4vw, 56px); }
+body.laf-page .lafp-tag { display: inline-block; margin-right: 8px; padding: 2px 0; font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid currentColor; vertical-align: 2px; }
+
+/* buttons: one solid action per moment, everything else is text --------------- */
+body.laf-page .lafp-btn, body.laf-page .laf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 18px; font: 500 13px/1.2 var(--mono); letter-spacing: .02em; color: var(--ink); background: transparent; border: 1px solid var(--hair); border-radius: 999px; cursor: pointer; text-decoration: none; }
+body.laf-page .lafp-btn:hover, body.laf-page .laf-btn:hover { border-color: var(--ink); }
+body.laf-page .lafp-btn:disabled, body.laf-page .laf-btn:disabled { opacity: .4; cursor: not-allowed; }
+body.laf-page .lafp-btn--ink { background: var(--ink); color: var(--paper); border-color: var(--ink); font: 700 17px/1.2 var(--sans); padding: 14px 28px; min-height: 54px; }
+body.laf-page .lafp-btn--ink:hover { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+body.laf-page .laf-btn--small { min-height: 34px; padding: 4px 12px; font-size: 12px; }
+body.laf-page .lafp-textbtn { min-height: 32px; padding: 0; font: 500 13px/1.4 var(--mono); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+body.laf-page .lafp-textbtn:hover { text-decoration-thickness: 2px; }
+body.laf-page .lafp-textbtn:disabled { opacity: .4; cursor: not-allowed; text-decoration: none; }
+
+/* 1 hero: type over a frieze of five real footprints ----------------------------------------
+   Geometry comes from page/layout.json (frame 2400 x 1500) and matches the reviewed study:
+   1 frame unit = 100cqw / 2400. On phones the frieze sits between the title and the subtitle. */
+body.laf-page .lafp-hero { padding-top: clamp(8px, 1.6vw, 24px); }
+body.laf-page .lafp-hero-in { position: relative; aspect-ratio: 2400 / 1500; container-type: inline-size; isolation: isolate; }
+body.laf-page .lafp-hero-meta { position: absolute; z-index: 2; left: 4.583cqw; top: 4.1cqw; display: flex; flex-wrap: wrap; gap: 4px 2.4em; margin: 0; font: 500 max(11px, 0.875cqw)/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+body.laf-page .lafp-title { position: absolute; z-index: 2; left: 4.167cqw; top: 8.917cqw; margin: 0; font: 700 13.75cqw/0.86 var(--sans); letter-spacing: -0.01em; color: var(--ink); pointer-events: none; }
+body.laf-page .lafp-title span, body.laf-page .lafp-hero-sub span { display: block; }
+body.laf-page .lafp-hero-sub { position: absolute; z-index: 2; right: 4.167cqw; top: 8.417cqw; margin: 0; text-align: right; font: 700 4.333cqw/1 var(--sans); letter-spacing: .01em; text-transform: uppercase; }
+body.laf-page .lafp-hero-q { position: absolute; z-index: 2; right: 4.167cqw; top: 17.4cqw; margin: 0; text-align: right; font: italic 2.5cqw/1.15 var(--serif); }
+body.laf-page .lafp-hero-art { list-style: none; margin: 0; padding: 0; position: absolute; z-index: 1; inset: 0; }
+body.laf-page .lafp-hm { position: absolute; left: var(--x); top: var(--y); width: var(--w); mix-blend-mode: multiply; }
+body.laf-page .lafp-hm-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; clip-path: circle(50%); }
+body.laf-page .lafp-hm-btn:focus-visible { box-shadow: inset 0 0 0 3px var(--cobalt); }
+body.laf-page .lafp-hero-note { max-width: 38rem; margin: clamp(8px, 1.4vw, 20px) 0 0 4.4%; font: 13.5px/1.6 var(--sans); color: var(--ink-2); }
+
+/* turning over (hero and the My LA reader): each side is its own image */
+body.laf-page .lafp-turn { display: grid; perspective: 1800px; }
+body.laf-page .lafp-turn > img { grid-area: 1 / 1; display: block; width: 100%; height: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+body.laf-page .lafp-side-b { transform: rotateY(180deg) scale(.86); }
+body.laf-page .lafp-turn.is-back .lafp-side-a { transform: rotateY(-180deg); }
+body.laf-page .lafp-turn.is-back .lafp-side-b { transform: rotateY(0deg) scale(.86); }
+body.laf-page .lafp-turn--token .lafp-side-b { transform: rotateY(180deg); }
+body.laf-page .lafp-turn--token.is-back .lafp-side-b { transform: rotateY(0deg); }
+
+/* the signature object, early ------------------------------------------------------------- */
+body.laf-page .lafp-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(32px, 5vw, 80px); align-items: end; margin-top: var(--section); }
+body.laf-page .lafp-intro-obj { margin: 0; }
+body.laf-page .lafp-intro-obj img { display: block; width: 100%; height: auto; }
+body.laf-page .lafp-intro-obj figcaption { margin-top: 14px; font: 13.5px/1.6 var(--sans); color: var(--ink-2); }
+body.laf-page .lafp-intro-obj figcaption .lafp-tag { color: var(--ink); }
+body.laf-page .lafp-intro-text { padding-bottom: 44px; }
+body.laf-page .lafp-intro-title { margin: 0 0 22px; font: 700 clamp(34px, 3.8vw, 56px)/0.98 var(--sans); letter-spacing: -0.03em; }
+body.laf-page .lafp-intro-lede { margin: 0; font: 400 clamp(20px, 1.8vw, 24px)/1.45 var(--serif); }
+body.laf-page .lafp-ideas { grid-column: 1 / -1; list-style: none; margin: clamp(56px, 7vw, 104px) 0 0; padding: 0; counter-reset: idea; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
+body.laf-page .lafp-ideas li { counter-increment: idea; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 15.5px; line-height: 1.6; }
+body.laf-page .lafp-ideas li::before { content: "0" counter(idea); display: block; margin-bottom: 14px; font: 500 12px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-ideas b { display: block; font: 700 19px/1.25 var(--sans); margin-bottom: 4px; }
+body.laf-page .lafp-meta { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hair); }
+body.laf-page .lafp-meta dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+body.laf-page .lafp-meta dd { margin: 0; font-size: 14px; line-height: 1.5; }
+
+/* 2 My LA: one plate of nine footprints and a reader ------------------------------------------
+   Plate geometry from page/layout.json (frame 1600 x 1540): 1 unit = 100cqw / 1600. */
+body.laf-page .lafp-atlas { padding-top: var(--section); }
+body.laf-page .lafp-atlas-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 5vw, 80px); align-items: end; }
+body.laf-page .lafp-atlas-head .lafp-sechead { margin: 0; }
+body.laf-page .lafp-atlas-says-intro { max-width: 38rem; margin: 0; font: 400 clamp(20px, 1.8vw, 24px)/1.5 var(--serif); }
+body.laf-page .lafp-atlas-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px clamp(32px, 4vw, 72px); align-items: start; margin-top: clamp(48px, 6vw, 96px); }
+body.laf-page .lafp-plate { position: relative; aspect-ratio: 1600 / 1540; container-type: inline-size; isolation: isolate; }
+body.laf-page .lafp-county { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+body.laf-page .lafp-county path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 9; }
+body.laf-page .lafp-county--m { display: none; }
+body.laf-page .lafp-plate-marks { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+body.laf-page .lafp-pm { position: absolute; left: var(--x); top: var(--y); width: var(--w); mix-blend-mode: multiply; }
+body.laf-page .lafp-pm-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; clip-path: circle(50%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+body.laf-page .lafp-pm-btn img { display: block; width: 100%; height: auto; }
+body.laf-page .lafp-pm-btn::after { content: ""; position: absolute; inset: .6%; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; transition: opacity .25s ease; }
+body.laf-page .lafp-pm-btn:hover { transform: scale(1.025); }
+body.laf-page .lafp-pm-btn[aria-pressed="true"]::after { opacity: 1; }
+body.laf-page .lafp-pm-btn:focus-visible { box-shadow: none; }
+body.laf-page .lafp-pm-btn:focus-visible::after { opacity: 1; border: 3px solid var(--cobalt); }
+body.laf-page .lafp-plate-themes { position: absolute; inset: 0; pointer-events: none; }
+body.laf-page .lafp-pt { position: absolute; left: var(--x); top: var(--y); margin: 0; white-space: nowrap; }
+body.laf-page .lafp-pt .n { display: block; font: 500 max(10px, 1.375cqw)/1 var(--mono); letter-spacing: .08em; color: var(--ink-2); }
+body.laf-page .lafp-pt .t { display: block; margin-top: .525cqw; font: italic max(18px, 3.25cqw)/1 var(--serif); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+body.laf-page .lafp-pt .nm { display: block; margin-top: .725cqw; font: max(10.5px, 1.375cqw)/1 var(--mono); letter-spacing: .02em; text-transform: uppercase; white-space: pre; color: var(--ink-2); }
+body.laf-page .lafp-pt.is-on .t { text-decoration-line: underline; }
+
+body.laf-page .lafp-reader { position: sticky; top: 24px; }
+body.laf-page .lafp-reader-hint { margin: 0 0 18px; font: 12.5px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-read + .lafp-read { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--hair); }
+body.laf-page .lafp-reader.is-live .lafp-read + .lafp-read { margin-top: 0; padding-top: 0; border-top: 0; }
+body.laf-page .lafp-read-k { margin: 0 0 14px; font: italic 22px/1.2 var(--serif); }
+body.laf-page .lafp-read-k .n { margin-right: 6px; font: 500 12px var(--mono); font-style: normal; color: var(--ink-2); }
+body.laf-page .lafp-read h3 { margin: 0 0 12px; font: 700 clamp(28px, 2.6vw, 40px)/1.04 var(--sans); letter-spacing: -0.02em; }
+body.laf-page .lafp-read-m { display: flex; align-items: center; gap: 8px; margin: 0 0 22px; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+body.laf-page .lafp-sws { display: inline-flex; }
+body.laf-page .lafp-sws i { width: 12px; height: 12px; border-radius: 50%; background: var(--g); box-shadow: inset 0 0 0 1px rgba(25, 25, 25, .5); }
+body.laf-page .lafp-sws i + i { margin-left: -4px; }
+body.laf-page .lafp-read-says { margin: 0 0 28px; font: italic clamp(24px, 2.2vw, 32px)/1.2 var(--serif); }
+body.laf-page .lafp-turn--token { width: min(100%, 300px); cursor: pointer; }
+body.laf-page .lafp-read-act { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 22px 0 0; }
+body.laf-page .lafp-read-data { margin-top: 18px; padding-top: 6px; border-top: 1px solid var(--hair); }
+body.laf-page .lafp-read-data summary { display: inline-block; padding: 8px 0; cursor: pointer; list-style: none; font: 500 12.5px var(--mono); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+body.laf-page .lafp-read-data summary::-webkit-details-marker { display: none; }
+body.laf-page .lafp-read-data summary::after { content: " +"; }
+body.laf-page .lafp-read-data[open] summary::after { content: " \2212"; }
+body.laf-page .lafp-read-data p { margin: 6px 0 0; font: 12px/1.65 var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-read-up { display: none; margin: 18px 0 0; font: 500 13px var(--mono); }
+body.laf-page .lafp-atlas-note { max-width: 46rem; margin: clamp(48px, 6vw, 88px) 0 0; font: 14px/1.65 var(--sans); color: var(--ink-2); }
+
+/* Your LA: artwork first, choices unfold ------------------------------------------- */
+body.laf-page .lafp-studio { padding-top: var(--section); }
+body.laf-page .lafp-studio:focus { outline: none; }
+body.laf-page .lafp-studio-lede { max-width: var(--text); margin: 0 0 clamp(48px, 6vw, 88px); font-size: 18px; line-height: 1.65; }
+body.laf-page .lafp-maker { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
+body.laf-page .lafp-stagecol { position: sticky; top: 24px; }
+body.laf-page .laf-badge { max-width: 560px; margin: 0 auto; }
+body.laf-page .laf-badge svg { display: block; width: 100%; height: auto; }
+body.laf-page .laf-badge svg path, body.laf-page .laf-badge svg circle { transition: fill .35s ease; }
+body.laf-page .laf-badge.is-token { max-width: none; }
+body.laf-page .laf-token { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); }
+body.laf-page .laf-token figure { margin: 0; }
+body.laf-page .laf-token figcaption { margin-top: 10px; text-align: center; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+body.laf-page .lafp-view { display: flex; justify-content: center; gap: 28px; margin: 24px 0 0; padding: 0; border: 0; }
+body.laf-page .lafp-view label { position: relative; cursor: pointer; }
+body.laf-page .lafp-view input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+body.laf-page .lafp-view span { display: inline-block; padding: 8px 0; font: 500 13px var(--mono); color: var(--ink-2); border-bottom: 1px solid transparent; }
+body.laf-page .lafp-view input:checked + span { color: var(--ink); border-bottom-color: var(--ink); }
+body.laf-page .lafp-view input:focus-visible + span { box-shadow: var(--focus); }
+
+body.laf-page .lafp-flow { display: flex; flex-direction: column; gap: clamp(44px, 5vw, 64px); padding-top: 8px; }
+body.laf-page .lafp-q { margin: 0; padding: 0; border: 0; min-width: 0; }
+body.laf-page .lafp-q-k { display: block; float: none; width: 100%; margin: 0 0 16px; padding: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+body.laf-page .laf-opt { text-transform: none; letter-spacing: 0; font-weight: 400; }
+body.laf-page .laf-fine { margin: 10px 0 0; font: 12px/1.6 var(--mono); color: var(--ink-2); }
+
+/* place picker */
+body.laf-page .lafp-picker { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+body.laf-page .lafp-picker-now { margin: 0; text-align: center; }
+body.laf-page .lafp-picker-now .nm { display: block; font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--sans); letter-spacing: -0.02em; }
+body.laf-page .lafp-picker-now .jx { display: block; margin-top: 6px; font: 12px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-arrow { width: 48px; height: 48px; padding: 0; font: 400 20px/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--hair); border-radius: 50%; cursor: pointer; }
+body.laf-page .lafp-arrow:hover { border-color: var(--ink); }
+body.laf-page .lafp-dir { margin-top: 18px; }
+body.laf-page .lafp-dir summary, body.laf-page .lafp-refine summary { cursor: pointer; list-style: none; }
+body.laf-page .lafp-dir summary::-webkit-details-marker, body.laf-page .lafp-refine summary::-webkit-details-marker { display: none; }
+body.laf-page .lafp-dir summary { display: inline-block; padding: 8px 0; font: 500 13px var(--mono); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+body.laf-page .lafp-dir summary::after { content: " +"; }
+body.laf-page .lafp-dir[open] summary::after { content: " \2212"; }
+body.laf-page .lafp-dir-body { padding-top: 18px; }
+body.laf-page .lafp-filter input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 0; font: 16px var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; }
+body.laf-page .laf-place-list { margin: 12px 0 20px; padding: 0; border: 0; max-height: 340px; overflow: auto; }
+body.laf-page .laf-group { margin: 22px 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font: 500 11.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+body.laf-page .laf-group:first-child { margin-top: 4px; }
+body.laf-page .lafp-nomatch { margin: 12px 0; font: italic 18px var(--serif); color: var(--ink-2); }
+body.laf-page .laf-place { position: relative; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 10px 0; border-bottom: 1px solid var(--hair); cursor: pointer; }
+body.laf-page .laf-place input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+body.laf-page .laf-place .no { font: 12px/1.6 var(--mono); color: var(--ink-2); grid-row: span 2; }
+body.laf-page .laf-place .nm { font: 400 16px/1.3 var(--sans); }
+body.laf-page .laf-place .jx { font: 11.5px/1.5 var(--mono); color: var(--ink-2); }
+body.laf-page .laf-place:has(input:checked) .nm { font-weight: 700; }
+body.laf-page .laf-place:has(input:checked) .no::before { content: "\25CF  "; color: var(--ink); }
+body.laf-page .laf-place:has(input:focus-visible) { box-shadow: var(--focus); }
+body.laf-page .laf-map svg { display: block; width: 100%; height: auto; max-height: 300px; }
+body.laf-page .laf-map path:first-of-type { fill: var(--paper-2); stroke-width: .8; }
+body.laf-page .laf-map .pt { cursor: pointer; }
+
+/* six meanings: colour is the control, with a word and a ring for every choice */
+body.laf-page .laf-meanings { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 6px; }
+body.laf-page .laf-chip { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 0; cursor: pointer; text-align: center; }
+body.laf-page .laf-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+body.laf-page .laf-chip .sw { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(25, 25, 25, .25); transition: transform .2s ease, box-shadow .2s ease; }
+body.laf-page .laf-chip .lb { font: 400 13px/1.2 var(--sans); color: var(--ink-2); }
+body.laf-page .laf-chip .nt, body.laf-page .laf-chip .ck { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.laf-page .laf-chip:hover .sw { transform: scale(1.06); }
+body.laf-page .laf-chip input:checked ~ .sw { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink); }
+body.laf-page .laf-chip input:checked ~ .lb { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+body.laf-page .laf-chip input:focus-visible ~ .sw { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink), 0 0 0 9px var(--cobalt); }
+body.laf-page .lafp-ask { min-height: 1.3em; margin: 26px 0 0; font: italic clamp(26px, 2.6vw, 34px)/1.2 var(--serif); }
+body.laf-page .lafp-second { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 22px; }
+body.laf-page .lafp-second label { font: 13px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp .lafp-flow select { min-height: 40px; padding: 6px 28px 6px 0; font: 15px var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; }
+
+/* in your words */
+body.laf-page .lafp-words textarea { display: block; width: 100%; box-sizing: border-box; min-height: 104px; padding: 12px 0; font: italic 23px/1.35 var(--serif); color: var(--ink); background: transparent; border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--ink); border-radius: 0; resize: vertical; }
+body.laf-page .lafp-words textarea::placeholder { color: #8A8D88; }
+
+/* refine: secondary, closed by default */
+body.laf-page .lafp-refine { border-top: 1px solid var(--hair); padding-top: 18px; }
+body.laf-page .lafp-refine summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+body.laf-page .lafp-refine summary .lafp-q-k { display: inline; width: auto; margin: 0; color: var(--ink); }
+body.laf-page .lafp-refine summary .lafp-q-k::after { content: " +"; }
+body.laf-page .lafp-refine[open] summary .lafp-q-k::after { content: " \2212"; }
+body.laf-page .lafp-refine-what { font: 12px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-refine-body { display: flex; flex-direction: column; gap: 32px; padding-top: 28px; }
+body.laf-page .laf-field { margin: 0; padding: 0; border: 0; min-width: 0; }
+body.laf-page .laf-field legend, body.laf-page .laf-field > label, body.laf-page .laf-label { display: block; margin: 0 0 10px; padding: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+body.laf-page .laf-reach { display: flex; flex-direction: column; }
+body.laf-page .laf-seg { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding: 7px 0; cursor: pointer; }
+body.laf-page .laf-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+body.laf-page .laf-seg .lb { grid-column: 2; font: 15px/1.3 var(--sans); }
+body.laf-page .laf-seg .lb::before { content: ""; position: absolute; left: 2px; top: 11px; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--ink); box-sizing: border-box; }
+body.laf-page .laf-seg:has(input:checked) .lb::before { background: var(--ink); }
+body.laf-page .laf-seg:has(input:checked) .lb { font-weight: 700; }
+body.laf-page .laf-seg .nt { grid-column: 2; font: 11.5px/1.5 var(--mono); color: var(--ink-2); }
+body.laf-page .laf-seg:has(input:focus-visible) { box-shadow: var(--focus); }
+body.laf-page .laf-when { display: flex; gap: 20px; }
+body.laf-page .lafp-refine select { flex: 1; min-height: 40px; font: 15px var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; }
+body.laf-page .lafp-refine input[type="text"] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 0; font: italic 20px var(--serif); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; }
+body.laf-page .laf-reading { margin: 0; font-size: 15px; line-height: 1.6; }
+
+/* keep */
+body.laf-page .lafp-keep { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+body.laf-page .lafp-keep-more { margin: 0; font: 13px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-keep-more .lafp-textbtn { margin-left: 10px; }
+body.laf-page .laf-status { min-height: 1.5em; margin: 0; font: 13px/1.5 var(--mono); }
+
+/* the visitor's collection */
+body.laf-page .laf-collection { margin-top: var(--section); padding-top: 32px; border-top: 1px solid var(--hair); }
+body.laf-page .laf-collection-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; }
+body.laf-page .laf-collection-head .lafp-h3 { font-size: 26px; margin: 0; }
+body.laf-page .laf-count { font: 500 14px var(--mono); color: var(--ink-2); }
+body.laf-page .laf-collection > .laf-fine { max-width: 40rem; }
+body.laf-page .laf-grid { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 64px 40px; }
+body.laf-page .laf-empty { margin: 8px 0 0; font: italic 22px/1.4 var(--serif); color: var(--ink-2); }
+body.laf-page .laf-item { display: flex; flex-direction: column; gap: 6px; }
+body.laf-page .laf-item-art svg { display: block; width: 100%; height: auto; }
+body.laf-page .laf-item .nm { margin-top: 8px; font: 700 17px/1.25 var(--sans); }
+body.laf-page .laf-item .mt { display: flex; align-items: center; gap: 6px; font: 11px/1.4 var(--mono); }
+body.laf-page .laf-item .mt .sw { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(25, 25, 25, .5); flex: none; }
+body.laf-page .laf-item .mt .sw + .sw { margin-left: -9px; }
+body.laf-page .laf-item .nt { font: italic 17px/1.3 var(--serif); }
+body.laf-page .laf-mems { list-style: none; margin: 6px 0 0; padding: 0; }
+body.laf-page .laf-mems li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); padding: 6px 0; border-top: 1px solid var(--hair); font: italic 17px/1.35 var(--serif); overflow-wrap: anywhere; }
+body.laf-page .laf-mems .k { font: 11px/1.9 var(--mono); font-style: normal; color: var(--ink-2); }
+body.laf-page .laf-addmem { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+body.laf-page .laf-addmem label { flex: 1; }
+body.laf-page .laf-addmem input { width: 100%; box-sizing: border-box; min-height: 38px; padding: 4px 0; font: italic 16px var(--serif); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink-2); border-radius: 0; }
+body.laf-page .laf-feel { margin: 8px 0 0; padding: 0; border: 0; }
+body.laf-page .laf-feel legend { padding: 0; margin-bottom: 4px; font: 11.5px/1.45 var(--mono); color: var(--ink-2); }
+body.laf-page .laf-feel-opts { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 13px var(--sans); }
+body.laf-page .laf-feel-opts label { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; cursor: pointer; }
+body.laf-page .laf-item-actions, body.laf-page .laf-item-confirm { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+body.laf-page .laf-item-confirm span { font: 12.5px var(--mono); width: 100%; }
+body.laf-page .lafp-noscript { font: italic 20px var(--serif); }
+
+/* 6 project notes: disclosures --------------------------------------------------------------- */
+body.laf-page .lafp-notes { padding-top: var(--section); }
+body.laf-page .lafp-more { border-top: 1px solid var(--hair); }
+body.laf-page .lafp-more + .lafp-meta { margin-top: 0; border-top: 1px solid var(--hair); }
+body.laf-page .lafp-facts + .lafp-more { margin-top: clamp(64px, 8vw, 104px); }
+body.laf-page .lafp-more summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 22px 0; cursor: pointer; list-style: none; }
+body.laf-page .lafp-more summary::-webkit-details-marker { display: none; }
+body.laf-page .lafp-more-t { font: 700 clamp(20px, 2vw, 26px)/1.2 var(--sans); letter-spacing: -0.01em; }
+body.laf-page .lafp-more-t::after { content: " +"; font-weight: 400; }
+body.laf-page .lafp-more[open] .lafp-more-t::after { content: " \2212"; }
+body.laf-page .lafp-more-d { font: 12.5px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-more-body { padding: 8px 0 clamp(48px, 6vw, 80px); }
+body.laf-page .lafp-prose { max-width: 44rem; }
+body.laf-page .lafp-prose p { margin: 0 0 16px; font-size: 15.5px; line-height: 1.7; }
+body.laf-page .lafp-system-lede { max-width: var(--text); margin: 0 0 36px; font-size: 16px; line-height: 1.65; }
+body.laf-page .lafp-toolbar { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-bottom: clamp(48px, 6vw, 80px); }
+body.laf-page .lafp-seg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; border: 0; padding: 0; margin: 0; }
+body.laf-page .lafp-seg legend { float: left; margin-right: 4px; padding: 0; font: 500 11px/36px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+body.laf-page .lafp-seg label { position: relative; }
+body.laf-page .lafp-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+body.laf-page .lafp-seg span { display: inline-block; padding: 8px 0; font: 15px/1.2 var(--sans); color: var(--ink-2); border-bottom: 1px solid transparent; cursor: pointer; }
+body.laf-page .lafp-seg input:checked + span { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+body.laf-page .lafp-seg input:focus-visible + span { box-shadow: var(--focus); }
+body.laf-page .lafp-stickers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) clamp(24px, 3.4vw, 52px); }
+body.laf-page .lafp-stickers .lafp-static { grid-column: 1 / -1; max-width: 640px; margin: 0 auto; }
+body.laf-page .lafp-stickers .lafp-static img { display: block; width: 100%; height: auto; }
+body.laf-page .lafp-sticker { margin: 0; }
+body.laf-page .lafp-sticker button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+body.laf-page .lafp-sticker-art { display: block; transform: rotate(var(--tilt, 0deg)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+body.laf-page .lafp-sticker-art svg { display: block; width: 100%; height: auto; }
+body.laf-page .lafp-sticker button:hover .lafp-sticker-art, body.laf-page .lafp-sticker button:focus-visible .lafp-sticker-art { transform: rotate(0deg) translateY(-6px); }
+body.laf-page .lafp-sticker button:focus-visible { box-shadow: none; outline: 2px solid var(--cobalt); outline-offset: 8px; }
+body.laf-page .lafp-sticker-cap { margin: 14px 6% 0; }
+body.laf-page .lafp-sticker-cap .no { font: 500 11.5px var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-sticker-cap .nm { font: 700 16px/1.25 var(--sans); }
+body.laf-page .lafp-sticker-cap .mt { display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 11px/1.45 var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-sticker-cap .sw { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(25, 25, 25, .5); flex: none; }
+
+/* method (inside project notes) ------------------------------------------------------------- */
+body.laf-page .lafp-method-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 112px); align-items: start; }
+body.laf-page .lafp-stage-wrap { margin: 0; }
+body.laf-page .lafp-stage svg, body.laf-page .lafp-stage img { display: block; width: 100%; height: auto; }
+body.laf-page .lafp-stage:has(svg) { max-width: 520px; margin: 0 auto; }
+body.laf-page #lafp-stage-cap { margin-top: 16px; text-align: center; color: var(--ink-2); }
+body.laf-page .lafp-steps { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 24px; }
+body.laf-page .lafp-steps button { min-height: 40px; padding: 0; font: 500 13px/1 var(--mono); color: var(--ink-2); background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; }
+body.laf-page .lafp-steps button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+body.laf-page .lafp-steps button::before { content: attr(data-step) "  "; white-space: pre; }
+body.laf-page .lafp-step-notes { list-style: none; margin: 0; padding: 0; }
+body.laf-page .lafp-step-notes li { padding: 14px 0; border-top: 1px solid var(--hair); font-size: 16px; line-height: 1.6; }
+body.laf-page .lafp-step-notes.is-stepped li { opacity: .38; transition: opacity .3s ease; }
+body.laf-page .lafp-step-notes.is-stepped li.is-done { opacity: .62; }
+body.laf-page .lafp-step-notes.is-stepped li.is-on { opacity: 1; }
+body.laf-page .lafp-facts { list-style: none; margin: clamp(64px, 8vw, 104px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 44px); }
+body.laf-page .lafp-facts li { font: 12.5px/1.6 var(--mono); color: var(--ink-2); }
+body.laf-page .lafp-facts b { display: block; margin-bottom: 6px; font: 700 16px/1.2 var(--sans); color: var(--ink); }
+
+/* 4 from marks to objects ------------------------------------------------------------------ */
+body.laf-page .lafp-objects, body.laf-page .lafp-collective { padding-top: var(--section); }
+body.laf-page .lafp-objects-lede, body.laf-page .lafp-collective-lede { max-width: var(--text); margin: 0 0 clamp(40px, 5vw, 72px); font-size: 17px; line-height: 1.65; }
+body.laf-page .lafp-feature { margin: 0; }
+body.laf-page .lafp-feature img, body.laf-page .lafp-objgrid img { display: block; width: 100%; height: auto; }
+body.laf-page .lafp-objects figcaption, body.laf-page .lafp-collective figcaption { margin-top: 14px; font: 13.5px/1.6 var(--sans); color: var(--ink-2); }
+body.laf-page .lafp-objects figcaption .lafp-tag, body.laf-page .lafp-collective figcaption .lafp-tag { color: var(--ink); }
+body.laf-page .lafp-flat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); max-width: 960px; margin: 0 auto; }
+body.laf-page .lafp-flat figure { margin: 0; }
+body.laf-page .lafp-flat img { display: block; width: 100%; height: auto; }
+body.laf-page .lafp-flat figcaption { text-align: center; font: 500 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+body.laf-page .lafp-flat-note { max-width: 40rem; margin: 32px auto 0; text-align: center; color: var(--ink-2); }
+body.laf-page .lafp-objgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) clamp(24px, 3vw, 44px); margin-top: clamp(72px, 9vw, 128px); }
+body.laf-page .lafp-objgrid figure { margin: 0; }
+body.laf-page .lafp-objgrid-wide { grid-column: 1 / -1; }
+
+/* 5 beyond the personal (proposed) ---------------------------------------------------------- */
+body.laf-page .lafp-collective-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 80px) clamp(40px, 7vw, 112px); max-width: 1000px; margin-top: clamp(56px, 7vw, 96px); }
+body.laf-page .lafp-collective-grid p, body.laf-page .lafp-collective-grid li { font-size: 16px; line-height: 1.65; }
+body.laf-page .lafp-collective-grid p { margin: 0; }
+body.laf-page .lafp-collective-grid ul { margin: 0; padding-left: 1.1em; }
+body.laf-page .lafp-collective-grid li { margin-bottom: 6px; }
+
+/* responsive ------------------------------------------------------------------------------ */
+@media (max-width: 1180px) {
+  /* the plate needs room: below 1180 px it takes the full width and the reader follows it */
+  body.laf-page .lafp-atlas-wrap { grid-template-columns: minmax(0, 1fr); }
+  body.laf-page .lafp-reader { position: relative; top: 0; max-width: 760px; }
+  body.laf-page .lafp-read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); grid-template-areas: "k k" "h h" "m m" "s t" "a a" "d d" "u u"; gap: 0 32px; align-items: start; }
+  body.laf-page .lafp-read-k { grid-area: k; } body.laf-page .lafp-read h3 { grid-area: h; } body.laf-page .lafp-read-m { grid-area: m; } body.laf-page .lafp-read-says { grid-area: s; } body.laf-page .lafp-read .lafp-turn--token { grid-area: t; } body.laf-page .lafp-read-act { grid-area: a; } body.laf-page .lafp-read-data { grid-area: d; }
+  body.laf-page .lafp-read-up { display: block; grid-area: u; }
+  body.laf-page .lafp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.laf-page .laf-meanings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 8px; }
+}
+@media (max-width: 860px) {
+  body.laf-page .lafp-intro, body.laf-page .lafp-atlas-head { grid-template-columns: minmax(0, 1fr); }
+  body.laf-page .lafp-intro-text { padding: 32px 0 0; }
+  body.laf-page .lafp-pt .nm { display: none; }
+  body.laf-page .lafp-maker { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  body.laf-page .lafp-stagecol { position: relative; top: 0; }
+  body.laf-page .laf-badge { max-width: min(420px, 100%); }
+  body.laf-page .laf-badge:not(.is-token) svg { max-height: 56vh; width: auto; max-width: 100%; margin: 0 auto; }
+  body.laf-page .lafp-method-inner { grid-template-columns: minmax(0, 1fr); }
+  body.laf-page .lafp-stickers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.laf-page .lafp-collective-grid, body.laf-page .lafp-objgrid { grid-template-columns: minmax(0, 1fr); }
+}
+/* phones: the hero and the plate are re-composed, not shrunk (positions --mx/--my/--mw from layout.json) */
+@media (max-width: 760px) {
+  body.laf-page .lafp-hero-in { aspect-ratio: auto; display: flex; flex-direction: column; }
+  body.laf-page .lafp-hero-in > * { position: relative; left: auto; right: auto; top: auto; }
+  body.laf-page .lafp-hero-meta { order: 1; margin-top: 20px; }
+  body.laf-page .lafp-title { order: 2; margin-top: 7cqw; font-size: 17cqw; }
+  body.laf-page .lafp-hero-art { order: 3; position: relative; inset: auto; width: 100%; aspect-ratio: 1 / 1; margin-top: 2cqw; }
+  body.laf-page .lafp-hm { left: var(--mx); top: var(--my); width: var(--mw); }
+  body.laf-page .lafp-hero-sub { order: 4; margin-top: 4cqw; text-align: left; font-size: 8.6cqw; }
+  body.laf-page .lafp-hero-q { order: 5; margin-top: 3cqw; text-align: left; font-size: 6.4cqw; }
+  body.laf-page .lafp-hero-note { margin-left: 0; }
+  body.laf-page .lafp-plate { aspect-ratio: 1000 / 2060; }
+  body.laf-page .lafp-county--d { display: none; }
+  body.laf-page .lafp-county--m { display: block; }
+  body.laf-page .lafp-pm { left: var(--mx); top: var(--my); width: var(--mw); }
+  body.laf-page .lafp-pt { left: var(--mx); top: var(--my); }
+  body.laf-page .lafp-pt .n { font-size: max(10px, 3cqw); }
+  body.laf-page .lafp-pt .t { margin-top: .69cqw; font-size: max(18px, 6.4cqw); }
+  body.laf-page .lafp-pt .nm { display: none; }
+  body.laf-page .lafp-ideas { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  body.laf-page { --section: 96px; }
+  body.laf-page .lafp-read { grid-template-columns: minmax(0, 1fr) minmax(0, 40%); gap: 0 20px; }
+  body.laf-page .lafp-facts { grid-template-columns: minmax(0, 1fr); }
+  body.laf-page .lafp-flat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body.laf-page .lafp-flat figure:last-child { grid-column: 1 / -1; width: 50%; margin: 0 auto; }
+  body.laf-page .lafp-stickers { gap: 40px 20px; }
+  body.laf-page .laf-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 20px; }
+  body.laf-page .laf-chip .sw { width: 44px; height: 44px; }
+  body.laf-page .lafp-keep .lafp-btn--ink { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.laf-page .lafp-turn > img, body.laf-page .lafp-pm-btn, body.laf-page .lafp-sticker-art, body.laf-page .lafp-step-notes li, body.laf-page .laf-badge svg path, body.laf-page .laf-badge svg circle, body.laf-page .laf-chip .sw { transition: none; }
+  body.laf-page .lafp-sticker button:hover .lafp-sticker-art, body.laf-page .lafp-sticker button:focus-visible .lafp-sticker-art, body.laf-page .laf-chip:hover .sw, body.laf-page .lafp-pm-btn:hover { transform: none; }
+}

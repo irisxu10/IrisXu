@@ -1,0 +1,186 @@
+{
+ "project": "ArtQuest at Getty — independent student project (ArtCenter, Dev Studio 1, Fall 2024); 2026 refinement",
+ "not_affiliated": "Not commissioned, endorsed or reviewed by the J. Paul Getty Museum or J. Paul Getty Trust.",
+ "artwork_images": [
+  {
+   "file": "art/irises.jpg",
+   "title": "Irises",
+   "artist": "Vincent van Gogh",
+   "date": "1889",
+   "medium": "Oil on canvas",
+   "dimensions": "Unframed: 74.3 × 94.3 cm (29 1/4 × 37 1/8 in.)",
+   "accession": "90.PA.20",
+   "record": "https://www.getty.edu/art/collection/object/103JNH",
+   "image_source": "https://media.getty.edu/iiif/image/8c255d80-7382-46db-9fa8-892c0d37247e/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/rembrandt-laughing.jpg",
+   "title": "Rembrandt Laughing",
+   "artist": "Rembrandt Harmensz. van Rijn",
+   "date": "about 1628",
+   "medium": "Oil on copper",
+   "dimensions": "Unframed: 22.2 × 17.1 cm (8 3/4 × 6 3/4 in.)",
+   "accession": "2013.60",
+   "record": "https://www.getty.edu/art/collection/object/103QTM",
+   "image_source": "https://media.getty.edu/iiif/image/18b0056f-5f7c-427c-9170-c9e3dbf29ba7/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/self-portrait-yawning.jpg",
+   "title": "Self-Portrait, Yawning",
+   "artist": "Joseph Ducreux",
+   "date": "by 1783",
+   "medium": "Oil on canvas",
+   "dimensions": "Unframed: 117.8 × 90.8 cm (46 3/8 × 35 3/4 in.)",
+   "accession": "71.PA.56",
+   "record": "https://www.getty.edu/art/collection/object/103RBX",
+   "image_source": "https://media.getty.edu/iiif/image/6d1f1a1c-e0ce-46de-b969-5bff83633c1b/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/vase-of-flowers.jpg",
+   "title": "Vase of Flowers",
+   "artist": "Jan van Huysum",
+   "date": "1722",
+   "medium": "Oil on panel",
+   "dimensions": "Unframed: 80.3 × 61 cm (31 5/8 × 24 in.)",
+   "accession": "82.PB.70",
+   "record": "https://www.getty.edu/art/collection/object/103REY",
+   "image_source": "https://media.getty.edu/iiif/image/1e691a57-153d-466e-b6d6-5e489099c635/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/fruit-piece.jpg",
+   "title": "Fruit Piece",
+   "artist": "Jan van Huysum",
+   "date": "1722",
+   "medium": "Oil on panel",
+   "dimensions": "Unframed: 80 × 61 cm (31 1/2 × 24 in.)",
+   "accession": "82.PB.71",
+   "record": "https://www.getty.edu/art/collection/object/103RF0",
+   "image_source": "https://media.getty.edu/iiif/image/2b154ca5-cd9e-4ca0-8333-1ccba8f294fe/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/the-signal.jpg",
+   "title": "The Signal",
+   "artist": "John William Godward",
+   "date": "1899",
+   "medium": "Oil on canvas",
+   "dimensions": "Unframed: 66 × 46.4 cm (26 × 18 1/4 in.)",
+   "accession": "79.PA.148",
+   "record": "https://www.getty.edu/art/collection/object/103RFJ",
+   "image_source": "https://media.getty.edu/iiif/image/237282fe-5b69-4ac6-8fcd-ef0ee37d7670/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/pinceloup-de-la-grange.jpg",
+   "title": "Charles-François Pinceloup de la Grange",
+   "artist": "Jean-Baptiste Perronneau",
+   "date": "1747",
+   "medium": "Oil on canvas",
+   "dimensions": "Unframed: 65.1 × 54.3 cm (25 5/8 × 21 3/8 in.)",
+   "accession": "84.PA.664",
+   "record": "https://www.getty.edu/art/collection/object/103RG7",
+   "image_source": "https://media.getty.edu/iiif/image/fd6dc921-ddd6-49b1-9b0e-d4535c7e2d42/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/rue-mosnier-with-flags.jpg",
+   "title": "The Rue Mosnier with Flags",
+   "artist": "Édouard Manet",
+   "date": "1878",
+   "medium": "Oil on canvas",
+   "dimensions": "Unframed: 65.4 × 80 cm (25 3/4 × 31 1/2 in.)",
+   "accession": "89.PA.71",
+   "record": "https://www.getty.edu/art/collection/object/103RJM",
+   "image_source": "https://media.getty.edu/iiif/image/a0699238-b5fb-49c1-80d3-c66bba7e150d/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/young-italian-woman-at-a-table.jpg",
+   "title": "Young Italian Woman at a Table",
+   "artist": "Paul Cézanne",
+   "date": "about 1895–1900",
+   "medium": "Oil on canvas",
+   "dimensions": "Unframed: 92.1 × 73.5 cm (36 1/4 × 28 15/16 in.)",
+   "accession": "99.PA.40",
+   "record": "https://www.getty.edu/art/collection/object/108FPZ",
+   "image_source": "https://media.getty.edu/iiif/image/fd907810-4079-49b2-bb0b-92ae4cd51d52/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  },
+  {
+   "file": "art/exaltation-of-the-cross.jpg",
+   "title": "The Exaltation of the Cross",
+   "artist": "Juan de Valdés Leal",
+   "date": "about 1680",
+   "medium": "Oil on canvas",
+   "dimensions": "Unframed: 62.9 × 107.6 cm (24 3/4 × 42 3/8 in.)",
+   "accession": "2006.20",
+   "record": "https://www.getty.edu/art/collection/object/10994F",
+   "image_source": "https://media.getty.edu/iiif/image/0cc193b4-8410-47bf-b840-1a543fef4a90/full/!1400,1400/0/default.jpg",
+   "image_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "license_evidence": "JSON-LD 'license' on the official object record page, primary image; Getty Open Content Program",
+   "checked": "2026-12-13"
+  }
+ ],
+ "photographs": [
+  {
+   "file": "photos/2024-studio-deck-layout.jpg",
+   "source": "Iris Xiaomeng Xu, 2024 prototype",
+   "people": "none; Iris’s own prototype on a woven blanket (a reproduction of a public-domain Van Gogh pattern); no people, venue or institutional marks visible",
+   "edits": "resized"
+  }
+ ],
+ "original_cards_2024": [
+  {
+   "file": "cards-2024/task-08-front.jpg",
+   "source": "Iris Xiaomeng Xu, 2024 card design",
+   "edits": "resized; text unaltered (including original typo)"
+  },
+  {
+   "file": "cards-2024/task-11-front.jpg",
+   "source": "Iris Xiaomeng Xu, 2024 card design",
+   "edits": "resized; text unaltered"
+  },
+  {
+   "file": "cards-2024/artwork-rue-mosnier-front-detail.jpg",
+   "source": "Iris Xiaomeng Xu, 2024 card design; painting image public domain (Getty Open Content, CC0)",
+   "edits": "bottom band cropped to omit legacy letterforms; resized"
+  }
+ ],
+ "fonts": "Space Grotesk, Instrument Serif, IBM Plex Mono — SIL Open Font License; licence texts in fonts/",
+ "held_back_not_published": {
+  "files": [
+   "2024-gallery-degas-label.jpg",
+   "2024-gallery-manet-label.jpg",
+   "2024-gallery-manet-match.jpg",
+   "2024-gesture-studies.jpg",
+   "2024-getty-draw-cards.jpg",
+   "2024-studio-matching-a.jpg",
+   "2024-studio-matching-b.jpg"
+  ],
+  "location": "private handoff package, 05-held-back-web-versions/",
+  "reason": "gallery and on-site photographs: portfolio publication not established by the museum’s photography policy; any photograph showing participants (including hands-only crops): participant consent not recorded; gesture studies: whose hands appear is not recorded",
+  "public_substitute": "drawn reconstruction over the Getty Open Content image of The Rue Mosnier with Flags; typeset research notes"
+ }
+}

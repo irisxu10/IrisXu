@@ -171,5 +171,65 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     accent: "tech",
     status: "external-only",
     featured: true
+  },
+  {
+    order: 7,
+    id: "la-footprints",
+    title: "LA Footprints",
+    shortTitle: "LA Footprints",
+    year: "2026",
+    category: "Participatory Design / Creative Coding",
+    section: "other-work",
+    lenses: ["systems", "interfaces", "playful-tools"],
+    keywords: ["participatory design", "generative identity", "Los Angeles", "civic merchandise"],
+    tools: ["HTML/CSS", "JavaScript", "SVG", "Python"],
+    description: "A participatory badge system that turns meaningful places in Los Angeles County into collectible marks drawn from their real streets.",
+    preview: {
+      type: "image",
+      src: "assets/projects/la-footprints/thumb.jpg",
+      alt: "Four circular badges drawn from the real streets around places in Los Angeles County"
+    },
+    thumbnail: {
+      src: "assets/projects/la-footprints/thumb.jpg",
+      alt: "Four circular badges drawn from the real streets around places in Los Angeles County"
+    },
+    destination: {
+      href: "other-work/la-footprints.html",
+      external: false
+    },
+    secondaryLinks: [],
+    tier: "other",
+    status: "complete",
+    featured: false
+  },
+  {
+    order: 8,
+    id: "freeway-frequencies",
+    title: "Freeway Frequencies",
+    shortTitle: "Freeway Frequencies",
+    year: "2026",
+    category: "Data Visualization / Creative Coding",
+    section: "other-work",
+    lenses: ["systems", "interfaces"],
+    keywords: ["data visualization", "infrastructure", "Los Angeles", "motion identity"],
+    tools: ["HTML/CSS", "JavaScript", "SVG", "Python"],
+    description: "Six Los Angeles County freeway segments drawn from Caltrans geometry and 2024 traffic counts, unrolled into graphic scores.",
+    preview: {
+      type: "image",
+      src: "assets/projects/freeway-frequencies/thumb.jpg",
+      alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
+    },
+    thumbnail: {
+      src: "assets/projects/freeway-frequencies/thumb.jpg",
+      alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
+    },
+    destination: {
+      href: "other-work/freeway-frequencies.html",
+      external: false
+    },
+    secondaryLinks: [],
+    tier: "other",
+    status: "complete",
+    featured: false
   }
 ]);

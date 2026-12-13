@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../../../../site-lock.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA Footprints — Interactive — Iris Xiaomeng Xu</title>
+  <meta name="description" content="Choose a place in Los Angeles County, say why it matters, and collect a badge drawn from its real streets.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="laf">
+  <a class="laf-skip" href="#laf-controls">Skip to badge controls</a>
+
+  <header class="laf-top">
+    <a class="laf-back" href="../../../../other-work/la-footprints.html">&larr; Project page</a>
+    <div class="laf-brand">
+      <h1>LA<span>.</span> Footprints</h1>
+      <p>Every place leaves a mark. Make one for a place that matters.</p>
+    </div>
+    <a class="laf-top-link" href="#laf-about">How it works</a>
+  </header>
+
+  <main class="laf-main">
+    <section class="laf-step laf-places" aria-labelledby="laf-places-title">
+      <h2 id="laf-places-title"><span class="laf-num">1</span> Choose a place</h2>
+      <div class="laf-map" id="laf-map" aria-hidden="true"></div>
+      <fieldset class="laf-place-list">
+        <legend class="visually-hidden">Sample places in Los Angeles County</legend>
+        <div id="laf-place-options"></div>
+      </fieldset>
+      <p class="laf-fine">Twelve curated sample places — public libraries and parks across Los Angeles County, located from their published county records. A starting set, not anyone’s visit history.</p>
+    </section>
+
+    <section class="laf-step laf-preview" aria-labelledby="laf-preview-title">
+      <h2 id="laf-preview-title" class="visually-hidden">Your footprint</h2>
+      <div class="laf-badge-wrap">
+        <div class="laf-badge" id="laf-badge" role="img"></div>
+      </div>
+      <p class="laf-reading" id="laf-reading" aria-live="polite"></p>
+    </section>
+
+    <section class="laf-step laf-controls" id="laf-controls" aria-labelledby="laf-controls-title" tabindex="-1">
+      <h2 id="laf-controls-title"><span class="laf-num">2</span> Make it yours</h2>
+
+      <fieldset class="laf-field">
+        <legend>Why does it matter?</legend>
+        <div class="laf-meanings" id="laf-meanings"></div>
+      </fieldset>
+
+      <div class="laf-field laf-field--row">
+        <label for="laf-second">A second meaning <span class="laf-opt">(optional, drawn as a thin outer ring)</span></label>
+        <div class="laf-when"><select id="laf-second"></select></div>
+      </div>
+
+      <fieldset class="laf-field">
+        <legend>How far does it reach?</legend>
+        <div class="laf-reach" id="laf-reach"></div>
+        <p class="laf-fine">A radius around the point. Streets beyond it fade but stay on the map; the orientation ring always reads the whole circle.</p>
+      </fieldset>
+
+      <fieldset class="laf-field">
+        <legend>Edition</legend>
+        <div class="laf-reach" id="laf-editions"></div>
+        <p class="laf-fine">Field shades each 100 m square by the length of driveable street inside it — one shared scale for every place.</p>
+      </fieldset>
+
+      <div class="laf-field laf-field--row">
+        <label for="laf-month">When <span class="laf-opt">(optional)</span></label>
+        <div class="laf-when">
+          <select id="laf-month"></select>
+          <select id="laf-year" aria-label="Year"></select>
+        </div>
+      </div>
+
+      <div class="laf-field">
+        <label for="laf-note">A few words <span class="laf-opt">(optional)</span></label>
+        <input id="laf-note" type="text" maxlength="36" autocomplete="off" spellcheck="true" placeholder="e.g. where I learned to skate">
+        <p class="laf-fine" id="laf-note-help" aria-live="polite">Up to 36 characters. Stays on this device.</p>
+      </div>
+
+      <div class="laf-field">
+        <label for="laf-memory">A memory, for the back of the token <span class="laf-opt">(optional, private)</span></label>
+        <textarea id="laf-memory" rows="3" maxlength="140" autocomplete="off" spellcheck="true" placeholder="Why does this place matter to you?"></textarea>
+        <p class="laf-fine" id="laf-memory-help" aria-live="polite">Up to 140 characters. Kept only in this browser, never sent anywhere.</p>
+      </div>
+
+      <div class="laf-actions">
+        <button type="button" class="laf-btn laf-btn--primary" id="laf-collect"><span class="laf-num laf-num--inv">3</span> Collect this footprint</button>
+        <div class="laf-actions-row">
+          <button type="button" class="laf-btn" id="laf-svg">Download SVG</button>
+          <button type="button" class="laf-btn" id="laf-token">Memory token (SVG)</button>
+          <button type="button" class="laf-btn" id="laf-png">Download PNG</button>
+        </div>
+        <p class="laf-status" id="laf-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="laf-collection" aria-labelledby="laf-collection-title">
+    <div class="laf-collection-head">
+      <h2 id="laf-collection-title">Your collection <span id="laf-count" class="laf-count"></span></h2>
+      <button type="button" class="laf-btn" id="laf-sheet" disabled>Download collection sheet</button>
+    </div>
+    <p class="laf-fine">Saved only in this browser (local storage). Nothing is uploaded or shared, and this is not a community archive.</p>
+    <ul class="laf-grid" id="laf-grid"></ul>
+    <p class="laf-empty" id="laf-empty">No footprints yet. Choose a place above and collect your first one.</p>
+  </section>
+
+  <section class="laf-about" id="laf-about" aria-labelledby="laf-about-title">
+    <h2 id="laf-about-title">How a badge is made</h2>
+    <ol class="laf-about-list" role="list">
+      <li><strong>Place.</strong> The centre point is the place’s published coordinate in the LA County Location Management System — for a large park, a point inside the park, not an entrance.</li>
+      <li><strong>Streets.</strong> Every line inside the circle is a road, path or alley from the US Census Bureau’s TIGER/Line 2026 data. The circle is one mile across (805 m from the centre to the edge), north up, at the same scale on every badge. Heavier lines are major roads; dashed lines are paths; hatching is water.</li>
+      <li><strong>Orientation.</strong> The ring of ticks outside the circle shows which compass directions the driveable streets run, measured by length (paths are drawn but not counted).</li>
+      <li><strong>You.</strong> Your reason sets the colour and your reach sets the focus. Colours describe your reason — never the place or the people who live there.</li>
+      <li><strong>Footprint.</strong> The same inputs always give the same mark.</li>
+    </ol>
+    <p class="laf-fine">Place coordinates: LA County Location Management System public points of interest. Jurisdiction: TIGER/Line 2026 place boundaries. The same inputs always produce the same badge. <a href="../research/method-and-sources.html">Full method, sources and research notes</a>.</p>
+    <p class="laf-fine">An independent design exploration by Iris Xiaomeng Xu, 2026. Not affiliated with or endorsed by the County or City of Los Angeles or any other organization.</p>
+  </section>
+
+  <noscript><p class="laf-noscript">LA Footprints needs JavaScript to draw badges. The project page shows the badge family as images.</p></noscript>
+
+  <script src="glyphs.js"></script>
+  <script src="../data/places-data.js"></script>
+  <script src="../data/atlas-data.js"></script>
+  <script src="badge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

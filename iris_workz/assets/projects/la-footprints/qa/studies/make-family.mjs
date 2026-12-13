@@ -1,0 +1,11 @@
+import { writeFileSync } from 'node:fs';
+import { loadEnv } from '../../scripts/env.mjs';
+import { launch, newPage } from '../tools/cdp.mjs';
+const { data, B, root } = loadEnv();
+const ms = B.MEANINGS.map((m) => m.id), rs = ['mile', 'walk', 'corner'];
+let html = '<!doctype html><meta charset=utf-8><style>body{margin:0;background:#ccc}.row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:10px}svg{width:100%;height:auto;display:block}</style><div class=row>';
+data.places.forEach((p, i) => { html += B.badge(p, { meaning: ms[i % 6], reach: rs[i % 3], date: 'JUN 2026' }).replace(/width="\d+" height="\d+"/, ''); });
+html += '</div>';
+writeFileSync(root + 'qa/studies/family.html', html);
+const b = await launch(); const pg = await newPage(b, { width: 1800, height: 900 });
+await pg.goto('file://' + root + 'qa/studies/family.html', 600); await pg.shot(root + 'qa/studies/family.png', { full: true }); console.log(pg.logs.join('\n')); await b.close();

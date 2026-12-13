@@ -1,0 +1,505 @@
+/* ArtQuest at Getty: project page. "Curiosity in Play".
+   A bright gallery-white page. Colour marks phase and card kind:
+   chartreuse = shared 2024 research, yellow = individual 2024 design, soft blue = 2024 testing,
+   ultramarine = 2026 refinement, ink = 2026 web adaptation, dashed = proposed. Vermilion = your move.
+   Artwork images are never tinted or filtered. Every rule is scoped to body.aq-page. */
+@font-face { font-family: "AQ Sans"; src: url("../fonts/SpaceGrotesk-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "AQ Sans"; src: url("../fonts/SpaceGrotesk-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "AQ Serif"; src: url("../fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "AQ Serif"; font-style: italic; src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "AQ Mono"; src: url("../fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-display: swap; }
+
+body.aq-page {
+  --paper: #FDFDFA; --white: #FFFFFF; --ink: #191919; --ink-2: #565953; --hair: #E3E4DE; --plate: #F2F2EC; --linen: #ECEAE2;
+  --blue: #314DAD; --red: #DD593D; --lime: #D5E68E; --yellow: #F3CE64; --sky: #BDD1FA;
+  --sans: "AQ Sans", "Space Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --serif: "AQ Serif", "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "AQ Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --wide: 1240px;
+  --pad: clamp(18px, 6vw, 120px);
+  --section: clamp(80px, 9vw, 128px);
+  --measure: 35rem;
+  --gap: clamp(16px, 2.4vw, 32px);
+  --shadow: 0 1px 1px rgba(25, 25, 25, .06), 0 14px 30px -14px rgba(25, 25, 25, .32);
+  --shadow-lift: 0 2px 2px rgba(25, 25, 25, .06), 0 24px 40px -18px rgba(25, 25, 25, .42);
+  /* one light source, top left, for the product studies */
+  --cast: 1px 1px 1px rgba(30, 28, 20, .10), 6px 12px 18px -6px rgba(30, 28, 20, .30);
+  --cast-hi: 1px 2px 2px rgba(30, 28, 20, .10), 12px 24px 30px -10px rgba(30, 28, 20, .36);
+  --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--blue);
+  --project-detail-accent: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+}
+body.aq-page .project-detail-main.aq { width: min(calc(100% - 2 * var(--pad)), var(--wide)); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+body.aq-page .aq * { box-sizing: border-box; }
+body.aq-page .aq a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+body.aq-page .aq a:hover { text-decoration-thickness: 2px; }
+body.aq-page .aq :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 3px; }
+body.aq-page .aq :focus, body.aq-page .aq [id] { scroll-margin-top: calc(var(--inner-header-height) + 24px); }
+body.aq-page .aq [hidden] { display: none !important; }
+body.aq-page .aq img { max-width: 100%; height: auto; display: block; }
+body.aq-page .aq :where(figure, blockquote) { margin: 0; }
+body.aq-page .aq :where(h1, h2, h3, p) { margin: 0; }
+
+/* shared type ------------------------------------------------------------------- */
+body.aq-page .aq-eyebrow, body.aq-page .aq-meta-line, body.aq-page .aq-game-label, body.aq-page .aq-fn-label {
+  font: 400 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+}
+body.aq-page .aq-fn-label { display: block; margin-bottom: 12px; }
+body.aq-page .aq-eyebrow { margin-bottom: 16px; }
+body.aq-page .aq-h2 { font: 700 clamp(38px, 5.2vw, 76px)/.96 var(--sans); letter-spacing: -.045em; text-wrap: balance; }
+body.aq-page .aq-h2--small { font-size: clamp(28px, 3.2vw, 40px); }
+body.aq-page .aq-sub { max-width: var(--measure); font: 400 clamp(17px, 1.5vw, 20px)/1.5 var(--sans); }
+body.aq-page .aq-note { margin-top: 14px; max-width: 36rem; font: 400 13.5px/1.6 var(--sans); color: var(--ink-2); }
+body.aq-page .aq-section { margin-top: var(--section); }
+body.aq-page .aq-split-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap) clamp(24px, 4vw, 64px); align-items: end; margin-bottom: clamp(28px, 3.5vw, 48px); }
+body.aq-page .aq figcaption { margin-top: 10px; font: 400 13px/1.5 var(--sans); color: var(--ink-2); }
+
+body.aq-page .aq-tag { display: inline-block; margin-right: 8px; padding: 1px 8px; font: 400 10.5px/1.7 var(--mono); letter-spacing: .07em; text-transform: uppercase; border: 1px solid transparent; border-radius: 999px; vertical-align: 1px; color: var(--ink); white-space: nowrap; }
+body.aq-page .aq-tag--shared { background: var(--lime); }
+body.aq-page .aq-tag--solo { background: var(--yellow); }
+body.aq-page .aq-tag--test { background: var(--sky); }
+body.aq-page .aq-tag--design { background: var(--blue); color: var(--white); }
+body.aq-page .aq-tag--web { background: var(--ink); color: var(--white); }
+body.aq-page .aq-tag--proposed { border: 1px dashed var(--ink); background: transparent; }
+
+/* buttons ------------------------------------------------------------------------ */
+body.aq-page .aq-btn, body.aq-page .aq-jump { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; font: 700 16px/1.2 var(--sans); color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; text-decoration: none; cursor: pointer; }
+body.aq-page .aq .aq-btn--solid, body.aq-page .aq a.aq-jump--solid { background: var(--ink); color: var(--paper); }
+body.aq-page .aq .aq-btn--solid:hover, body.aq-page .aq a.aq-jump--solid:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
+body.aq-page .aq-jump:not(.aq-jump--solid):hover { background: var(--plate); }
+body.aq-page .aq .aq-btn:disabled { opacity: .35; cursor: not-allowed; background: transparent; color: var(--ink); }
+body.aq-page .aq-textbtn { min-height: 44px; padding: 0 4px; font: 400 13px/1.2 var(--mono); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* 01 · hero: type, photograph and cards as one composition ------------------------- */
+body.aq-page .aq-hero { margin-top: clamp(16px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+body.aq-page .aq-hero .aq-meta-line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 22px; }
+body.aq-page .aq-title { grid-column: 1 / -1; margin-top: clamp(10px, 1.4vw, 18px); font: 700 clamp(64px, 15.2vw, 212px)/.8 var(--sans); letter-spacing: -.065em; white-space: nowrap; }
+body.aq-page .aq-title-main { display: inline; }
+body.aq-page .aq-title-at { display: inline-block; margin-left: .12em; font: italic 400 .5em/1 var(--serif); letter-spacing: -.01em; color: var(--blue); }
+body.aq-page .aq-hero-text { grid-column: 1 / 5; grid-row: 3; padding: clamp(28px, 3.4vw, 48px) clamp(0px, 3vw, 48px) 0 0; position: relative; z-index: 3; }
+body.aq-page .aq-lede { max-width: 21rem; font: 400 clamp(18px, 1.55vw, 21px)/1.42 var(--sans); letter-spacing: -.01em; }
+body.aq-page .aq-credits { margin: 26px 0 0; display: grid; gap: 10px; max-width: 21rem; }
+body.aq-page .aq-credits div { border-top: 1px solid var(--hair); padding-top: 7px; }
+body.aq-page .aq-credits dt { font: 400 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+body.aq-page .aq-credits dd { margin: 1px 0 0; font: 400 15.5px/1.45 var(--sans); }
+body.aq-page .aq-jumps { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+body.aq-page .aq-hero-stage { grid-column: 5 / 13; grid-row: 3; position: relative; margin-top: clamp(20px, 2.2vw, 32px); }
+body.aq-page .aq-hero-photo { border-radius: 4px; overflow: hidden; }
+body.aq-page .aq-hero-photo img { width: 100%; aspect-ratio: 16 / 10.4; object-fit: cover; object-position: 50% 55%; }
+body.aq-page .aq-hero-fan { position: absolute; left: -14%; bottom: -16%; width: 38%; aspect-ratio: 1 / .92; z-index: 2; pointer-events: none; }
+body.aq-page .aq-hero-fan .aq-hf { position: absolute; width: 46%; }
+body.aq-page .aq-hf .aq-card { box-shadow: var(--cast-hi); }
+body.aq-page .aq-hf-1 { left: 0; top: 12%; transform: rotate(-11deg); }
+body.aq-page .aq-hf-2 { left: 27%; top: 0; transform: rotate(-2deg); z-index: 2; }
+body.aq-page .aq-hf-3 { left: 54%; top: 10%; transform: rotate(8deg); z-index: 3; }
+body.aq-page .aq-hero-stage figcaption { margin: 14px 0 0 34%; }
+
+/* 02 · where do I begin? ------------------------------------------------------------ */
+body.aq-page .aq-moment-h { font: 400 clamp(40px, 6vw, 84px)/.96 var(--serif); letter-spacing: -.02em; }
+body.aq-page .aq-moment-h span { display: block; }
+body.aq-page .aq-moment-h span + span { padding-left: clamp(0px, 6vw, 96px); }
+body.aq-page .aq-moment-em { font-style: italic; color: var(--blue); }
+body.aq-page .aq-research-grid { margin-top: clamp(36px, 4.4vw, 60px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap) clamp(28px, 5vw, 80px); align-items: start; }
+body.aq-page .aq-struck { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+body.aq-page .aq-struck li { font: 700 clamp(16px, 1.45vw, 20px)/1.25 var(--sans); letter-spacing: -.02em; color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+body.aq-page .aq-struck .aq-s1, body.aq-page .aq-struck .aq-s5 { font-size: clamp(20px, 2vw, 28px); color: var(--ink); }
+body.aq-page .aq-struck .aq-s2 { font: italic 400 clamp(24px, 2.4vw, 34px)/1 var(--serif); letter-spacing: 0; color: var(--ink); }
+body.aq-page .aq-convo-out { margin-top: clamp(24px, 3vw, 36px); font: 700 clamp(24px, 2.6vw, 36px)/1.05 var(--sans); letter-spacing: -.035em; }
+body.aq-page .aq-convo-out span { display: block; color: var(--ink-2); }
+body.aq-page .aq-convo-out em { display: block; font: italic 400 1.14em/1.02 var(--serif); letter-spacing: -.01em; color: var(--blue); }
+body.aq-page .aq-detail--inline { margin-top: 22px; }
+body.aq-page .aq-chat { display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; }
+body.aq-page .aq-chat .aq-note { margin: 0 0 6px; }
+body.aq-page .aq-msg { max-width: 86%; padding: 10px 14px 12px; font: 400 15.5px/1.42 var(--sans); border-radius: 14px; }
+body.aq-page .aq-msg--me { align-self: flex-end; border: 1.5px solid var(--ink); border-bottom-right-radius: 4px; }
+body.aq-page .aq-msg--staff { align-self: flex-start; background: var(--plate); border-bottom-left-radius: 4px; }
+body.aq-page .aq-who { display: block; margin-bottom: 2px; font: 400 10px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+body.aq-page .aq-fn { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 14px 0 18px; border-top: 1.5px solid var(--ink); }
+body.aq-page .aq-fn-h { display: flex; align-items: baseline; gap: 12px; font: 700 clamp(20px, 1.8vw, 24px)/1.1 var(--sans); letter-spacing: -.025em; }
+body.aq-page .aq-fn-n { font: 700 1em/1 var(--sans); color: var(--blue); min-width: 1.1em; }
+body.aq-page .aq-fn-pair { font: italic 400 clamp(19px, 1.7vw, 23px)/1.15 var(--serif); }
+body.aq-page .aq-fn-pair span + span { color: var(--ink-2); }
+body.aq-page .aq-fn-q { padding-left: 12px; border-left: 3px solid var(--lime); font: 400 15.5px/1.45 var(--sans); }
+body.aq-page .aq-fn-big { display: flex; align-items: flex-end; gap: 12px; }
+body.aq-page .aq-fn-big b { font: 700 clamp(64px, 6.4vw, 92px)/.78 var(--sans); letter-spacing: -.07em; }
+body.aq-page .aq-fn-big span { max-width: 13rem; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+
+/* 03 · from observation to play ----------------------------------------------------- */
+body.aq-page .aq-inter .aq-split-head { align-items: end; }
+body.aq-page .aq-inter-qt { font: italic 400 clamp(20px, 1.9vw, 27px)/1.15 var(--serif); }
+body.aq-page .aq-seq { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); }
+body.aq-page .aq-seq li { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px 0; }
+body.aq-page .aq-seq li + li { padding-left: 14px; border-left: 1px solid var(--hair); }
+body.aq-page .aq-seq-n { font: 700 clamp(26px, 2.4vw, 34px)/1 var(--sans); letter-spacing: -.04em; color: var(--ink-2); }
+body.aq-page .aq-seq-t { font: 700 clamp(15px, 1.3vw, 18px)/1.25 var(--sans); letter-spacing: -.01em; }
+body.aq-page .aq-seq-sub { font-size: 13.5px; line-height: 1.45; }
+body.aq-page .aq-seq li.aq-seq-hl { background: var(--red); border-left-color: transparent; border-radius: 0 0 6px 6px; }
+body.aq-page .aq-seq-hl .aq-seq-n { color: var(--ink); }
+body.aq-page .aq-inter-pair { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) clamp(28px, 5vw, 80px); }
+body.aq-page .aq-inter-hyp { font: 400 17px/1.5 var(--sans); }
+body.aq-page .aq-inter-find { font: italic 400 clamp(21px, 1.9vw, 27px)/1.15 var(--serif); color: var(--blue); }
+body.aq-page .aq-inter-find .aq-fn-label { font-style: normal; }
+body.aq-page .aq-ideas { margin-top: clamp(36px, 4.4vw, 60px); }
+body.aq-page .aq-ideas-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); }
+body.aq-page .aq-ideas-list li { padding: 12px 12px 12px 0; font: 700 15.5px/1.25 var(--sans); color: var(--ink-2); }
+body.aq-page .aq-ideas-n { display: block; margin-bottom: 4px; font: 400 12px/1.4 var(--mono); letter-spacing: .04em; }
+body.aq-page .aq-ideas-list li.aq-ideas-pick { padding-left: 12px; background: var(--yellow); color: var(--ink); border-radius: 0 0 6px 6px; }
+body.aq-page .aq-ideas-d { display: block; margin-top: 4px; font: italic 400 20px/1 var(--serif); color: var(--blue); }
+
+/* cards ---------------------------------------------------------------------------- */
+body.aq-page .aq-card { container-type: inline-size; position: relative; display: flex; flex-direction: column; aspect-ratio: 2 / 3; padding: 7.5%; color: var(--ink); background: var(--white); border: 1px solid var(--hair); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; text-align: left; }
+body.aq-page .aq-card-kind { display: flex; justify-content: space-between; gap: 4cqw; font: 400 max(8px, 6.2cqw)/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+body.aq-page .aq-card-art { flex: 0 0 60%; min-height: 0; margin: 6cqw 0 5cqw; display: flex; align-items: center; justify-content: center; background: var(--plate); border-radius: 2px; overflow: hidden; }
+body.aq-page .aq-card-art img { width: auto !important; height: auto; max-width: 100% !important; max-height: 100%; object-fit: contain; }
+body.aq-page .aq-card-title { font: italic 400 max(11px, 11cqw)/1.02 var(--serif); letter-spacing: -.005em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+body.aq-page .aq-card-artist { margin-top: auto; padding-top: 3cqw; font: 400 max(8px, 6.4cqw)/1.25 var(--sans); color: var(--ink-2); }
+
+body.aq-page .aq-card--task { border-color: transparent; }
+body.aq-page .aq-card--task .aq-card-kind { color: var(--ink); }
+body.aq-page .aq-card--look { background: var(--lime); }
+body.aq-page .aq-card--find { background: var(--yellow); }
+body.aq-page .aq-card--compare { background: var(--sky); }
+body.aq-page .aq-task-verb { margin-top: 8cqw; font: 700 max(11px, 12.5cqw)/1 var(--sans); letter-spacing: -.035em; }
+body.aq-page .aq-task-tiers { margin-top: auto; display: flex; flex-direction: column; }
+body.aq-page .aq-task-tiers > span { display: flex; align-items: baseline; gap: 4cqw; padding: 3cqw 0; border-top: 1px solid rgba(25, 25, 25, .28); font: 400 max(8px, 6.4cqw)/1.25 var(--sans); }
+body.aq-page .aq-task-tiers b { flex: 0 0 auto; min-width: 15cqw; font: 700 max(10px, 10cqw)/1 var(--sans); letter-spacing: -.03em; }
+
+/* info faces (turned-over specimens) */
+body.aq-page .aq-card--info .aq-card-kind { color: var(--ink); }
+body.aq-page .aq-card--art.aq-card--info { background: var(--white); }
+body.aq-page .aq-back-facts { margin-top: 7cqw; display: flex; flex-direction: column; gap: 2.4cqw; font: 400 max(9px, 6.2cqw)/1.3 var(--sans); }
+body.aq-page .aq-back-facts i { display: inline-block; min-width: 24cqw; font: 400 max(8px, 5.2cqw)/1.3 var(--mono); font-style: normal; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+body.aq-page .aq-back-q { margin-top: auto; padding: 5cqw 0 4cqw; font: italic 400 max(13px, 11cqw)/1.02 var(--serif); color: var(--blue); }
+body.aq-page .aq-back-src { font: 400 max(8px, 5.2cqw)/1.3 var(--mono); color: var(--ink-2); border-top: 1px solid var(--hair); padding-top: 3cqw; }
+body.aq-page .aq-back-rule { margin-top: 8cqw; font: 700 max(12px, 9cqw)/1.1 var(--sans); letter-spacing: -.02em; }
+body.aq-page .aq-back-alt { margin-top: auto; font: 400 max(9px, 6.4cqw)/1.35 var(--sans); }
+body.aq-page .aq-back-alt b { display: block; margin-bottom: 1.5cqw; font: 400 max(8px, 5.2cqw)/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+
+/* card back: the 2024 corner fans, redrawn as ultramarine line work */
+body.aq-page .aq-card--back {
+  align-items: center; justify-content: center; padding: 0; color: var(--white); background-color: var(--blue); border-color: var(--blue);
+  background-image: url("svg/fan-white.svg"), url("svg/fan-white-br.svg");
+  background-size: 36% auto, 36% auto;
+  background-position: 9% 6.4%, 91% 93.6%;
+  background-repeat: no-repeat;
+}
+body.aq-page .aq-card--back::before { content: ""; position: absolute; inset: 5.5%; border: 1px solid rgba(255, 255, 255, .7); border-radius: 6px; pointer-events: none; }
+body.aq-page .aq-card--back::after { content: "✦"; position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); font: 400 7cqw/1 var(--sans); color: var(--yellow); }
+body.aq-page .aq-cb-mark { position: relative; display: flex; flex-direction: column; align-items: center; font: 700 17cqw/.82 var(--sans); letter-spacing: -.06em; }
+body.aq-page .aq-cb-mark i { font: italic 400 17cqw/.9 var(--serif); letter-spacing: -.01em; color: var(--yellow); }
+
+
+/* 04 · card system ---------------------------------------------------------------- */
+body.aq-page .aq-anatomy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+body.aq-page .aq-then { background: var(--plate); padding: clamp(16px, 2vw, 26px); border-radius: 6px; }
+body.aq-page .aq-old-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+body.aq-page .aq-old-cards img { border-radius: 3px; }
+body.aq-page .aq-specimens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; }
+body.aq-page .aq-flip { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; border-radius: 12px; }
+body.aq-page .aq-flip:focus-visible { box-shadow: none; }
+body.aq-page .aq-flip:focus-visible .aq-card { box-shadow: var(--focus), var(--shadow); }
+body.aq-page .aq-flip .aq-card { transition: transform .2s ease; }
+body.aq-page .aq-flip:hover .aq-card { transform: translateY(-3px); }
+body.aq-page .aq .is-turning { animation: aq-turn .42s cubic-bezier(.2, .7, .2, 1); }
+@keyframes aq-turn { from { transform: perspective(900px) rotateY(-70deg); opacity: .3; } to { transform: none; opacity: 1; } }
+body.aq-page .aq-spec-note { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+
+body.aq-page .aq-play { margin-top: clamp(48px, 6vw, 80px); }
+body.aq-page .aq-play-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 14px; }
+body.aq-page .aq-play-h { font: 700 clamp(28px, 3.2vw, 44px)/1 var(--sans); letter-spacing: -.04em; }
+body.aq-page .aq-play-sub { font-size: 15px; color: var(--ink-2); }
+
+/* 06 · play -------------------------------------------------------------------------- */
+body.aq-page .aq-game { border-top: 1.5px solid var(--ink); }
+body.aq-page .aq-game-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+body.aq-page .aq-game-status { font: 700 18px/1.3 var(--sans); letter-spacing: -.01em; }
+body.aq-page .aq-game-board { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); padding-top: clamp(24px, 3vw, 36px); align-items: start; }
+body.aq-page .aq-game-label { margin-bottom: 12px; }
+body.aq-page h3.aq-game-label { font-weight: 400; }
+body.aq-page .aq-game-pubcard { max-width: 300px; }
+body.aq-page .aq-game-pubcard > .aq-card--art { border: 2px solid var(--blue); }
+body.aq-page .aq-game-q { margin-top: 16px; max-width: 300px; font: italic 400 22px/1.15 var(--serif); color: var(--blue); }
+body.aq-page .aq-turn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; border-radius: 12px; }
+body.aq-page .aq-turn .aq-card { transition: transform .2s ease, box-shadow .2s ease; }
+body.aq-page .aq-turn:hover .aq-card { transform: translateY(-4px) rotate(-1deg); box-shadow: var(--shadow-lift); }
+body.aq-page .aq-turn:focus-visible { box-shadow: none; }
+body.aq-page .aq-turn:focus-visible .aq-card { box-shadow: var(--focus), var(--shadow); }
+body.aq-page .aq-turn-label { display: inline-flex; align-items: center; min-height: 48px; margin-top: 16px; padding: 10px 22px; font: 700 16px/1.2 var(--sans); color: var(--paper); background: var(--ink); border-radius: 999px; }
+body.aq-page .aq-turn:hover .aq-turn-label { background: var(--blue); }
+body.aq-page .aq-hand { list-style: none; margin: 0; padding: 14px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 16px); }
+body.aq-page .aq-hand-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; font: inherit; color: inherit; text-align: left; }
+body.aq-page .aq-hand-btn .aq-card { transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease; }
+body.aq-page .aq-hand-btn:hover:not(:disabled) .aq-card { transform: translateY(-4px); }
+body.aq-page .aq-hand-btn[aria-pressed="true"] .aq-card { transform: translateY(-10px); box-shadow: 0 0 0 3px var(--red), var(--shadow); }
+body.aq-page .aq-hand-btn:focus-visible { box-shadow: none; }
+body.aq-page .aq-hand-btn:focus-visible .aq-card { box-shadow: var(--focus), var(--shadow); }
+body.aq-page .aq-hand-btn[aria-pressed="true"]:focus-visible .aq-card { box-shadow: 0 0 0 3px var(--red), 0 0 0 6px var(--paper), 0 0 0 8px var(--blue); }
+body.aq-page .aq-hand-btn:disabled { cursor: default; }
+body.aq-page .aq-hand-btn:disabled:not([aria-pressed="true"]) .aq-card { opacity: .5; }
+body.aq-page .aq-compare-table { margin-top: 22px; width: 100%; border-collapse: collapse; font-size: 14.5px; }
+body.aq-page .aq-compare-table caption { text-align: left; padding-bottom: 6px; font: 400 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+body.aq-page .aq-compare-table th, body.aq-page .aq-compare-table td { padding: 6px 10px 6px 0; border-top: 1px solid var(--hair); text-align: left; vertical-align: top; }
+body.aq-page .aq-compare-table thead th { font: italic 400 17px/1.15 var(--serif); }
+body.aq-page .aq-compare-table tbody th { width: 18%; font: 400 11px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+body.aq-page .aq-reasons { margin: 22px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+body.aq-page .aq-reasons legend { padding: 0; margin-bottom: 10px; font: 400 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+body.aq-page .aq-reason { position: relative; display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--hair); border-radius: 999px; cursor: pointer; background: var(--white); }
+body.aq-page .aq-reason input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+body.aq-page .aq-reason-t { font: 700 15px/1.2 var(--sans); }
+body.aq-page .aq-reason-p { font: 400 12px/1.2 var(--mono); color: var(--ink-2); }
+body.aq-page .aq-reason:hover { border-color: var(--ink); }
+body.aq-page .aq-reason:has(input:checked) { border-color: var(--red); background: var(--red); }
+body.aq-page .aq-reason:has(input:checked) .aq-reason-p { color: var(--ink); }
+body.aq-page .aq-reason:has(input:focus-visible) { box-shadow: var(--focus); }
+body.aq-page .aq-reasons:disabled .aq-reason { cursor: default; opacity: .5; }
+body.aq-page .aq-game-actions { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+body.aq-page .aq-game-hint { font-size: 14px; color: var(--ink-2); }
+body.aq-page .aq-result { margin-top: 24px; padding: clamp(18px, 2.4vw, 28px); border-radius: 6px; background: var(--plate); }
+body.aq-page .aq-result--ok { background: var(--lime); }
+body.aq-page .aq-result--talk { background: var(--sky); }
+body.aq-page .aq-result-h { font: 700 clamp(24px, 2.6vw, 34px)/1.1 var(--sans); letter-spacing: -.03em; }
+body.aq-page .aq-result p { margin-top: 10px; max-width: var(--measure); }
+body.aq-page .aq-result-also { font-size: 14.5px; color: var(--ink); }
+body.aq-page .aq-result .aq-btn { margin-top: 18px; }
+body.aq-page .aq-summary { grid-column: 1 / -1; }
+body.aq-page .aq-summary-h { font: 700 clamp(28px, 3.4vw, 44px)/1.05 var(--sans); letter-spacing: -.035em; }
+body.aq-page .aq-summary-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
+body.aq-page .aq-summary-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+body.aq-page .aq-summary-t { margin-top: 10px; font: 700 15px/1.3 var(--sans); }
+body.aq-page .aq-summary-q { margin-top: 28px; font: italic 400 clamp(22px, 2.4vw, 30px)/1.15 var(--serif); color: var(--blue); }
+body.aq-page .aq-summary .aq-btn { margin-top: 20px; }
+/* waiting for the public card: the hand is shown at full strength, not greyed out */
+body.aq-page .aq-game-board.is-waiting .aq-hand-btn:disabled .aq-card { opacity: 1; }
+body.aq-page .aq-game-board.is-waiting .aq-hand-btn:disabled { cursor: default; }
+body.aq-page .aq-howto { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+body.aq-page .aq-howto li { display: flex; gap: 12px; align-items: baseline; padding: 14px 16px; border-radius: 8px; background: var(--plate); font-size: 15px; line-height: 1.4; }
+body.aq-page .aq-howto li:first-child { background: var(--red); }
+body.aq-page .aq-howto-n { font: 700 24px/1 var(--sans); letter-spacing: -.04em; }
+body.aq-page .aq-howto-t b { display: block; font-size: 16px; }
+
+/* details (rules, notes) */
+body.aq-page .aq-detail { border-top: 1px solid var(--hair); }
+body.aq-page .aq-detail + .aq-detail { border-top: 1px solid var(--hair); }
+body.aq-page .aq-detail:last-of-type { border-bottom: 1px solid var(--hair); }
+body.aq-page .aq-play .aq-detail:first-of-type { margin-top: clamp(24px, 3vw, 40px); }
+body.aq-page .aq-detail summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 10px 0; cursor: pointer; list-style: none; font: 700 16.5px/1.3 var(--sans); }
+body.aq-page .aq-detail summary::-webkit-details-marker { display: none; }
+body.aq-page .aq-detail summary::after { content: "+"; flex: 0 0 auto; font: 400 22px/1 var(--mono); }
+body.aq-page .aq-detail[open] summary::after { content: "–"; }
+body.aq-page .aq-detail ul { margin: 0 0 20px; padding-left: 1.1em; max-width: 46rem; font-size: 15.5px; }
+body.aq-page .aq-detail li + li { margin-top: 6px; }
+body.aq-page .aq-detail > p { margin: 0 0 20px; max-width: 44rem; font-size: 15.5px; }
+body.aq-page .aq-sources li:first-child { list-style: none; margin-left: -1.1em; margin-bottom: 10px; }
+
+/* 05 · played ------------------------------------------------------------------------ */
+body.aq-page .aq-loop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); }
+body.aq-page .aq-loop li { display: flex; flex-direction: column; gap: 6px; padding: 14px 24px 4px 0; }
+body.aq-page .aq-loop li + li { padding-left: 24px; border-left: 1px solid var(--hair); }
+body.aq-page .aq-loop-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sky); font: 400 13px/1 var(--mono); }
+body.aq-page .aq-loop-t { font: 700 clamp(22px, 2.3vw, 32px)/1 var(--sans); letter-spacing: -.035em; }
+body.aq-page .aq-loop-d { max-width: 20rem; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+body.aq-page .aq-recon { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap) clamp(24px, 4vw, 64px); align-items: center; }
+body.aq-page .aq-recon-art { container-type: inline-size; position: relative; padding: 0 0 6% 0; }
+body.aq-page .aq-recon-art img { width: 84%; box-shadow: var(--shadow); }
+body.aq-page .aq-printed { position: absolute; right: 2%; bottom: 0; width: 27cqw; aspect-ratio: 2.5 / 3.5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6cqw; padding: 2.2cqw; text-align: center; background: var(--white); border: 1px solid #d7d7d2; border-radius: 1.3cqw; box-shadow: 0 0 0 1.3cqw rgba(255, 255, 255, .55), 0 0 0 calc(1.3cqw + 1px) rgba(25, 25, 25, .12), var(--cast-hi); transform: rotate(-4deg); font-family: var(--serif); text-transform: uppercase; }
+body.aq-page .aq-printed::before, body.aq-page .aq-printed::after { content: ""; position: absolute; width: 22%; aspect-ratio: 1; background: url("svg/fan-red.svg") 0 0 / 100% 100% no-repeat; }
+body.aq-page .aq-printed::before { left: 6%; top: 4%; }
+body.aq-page .aq-printed::after { right: 6%; bottom: 4%; transform: rotate(180deg); }
+body.aq-page .aq-pr-h { font-size: 2.2cqw; letter-spacing: .04em; }
+body.aq-page .aq-pr-k { font-size: 1.9cqw; letter-spacing: .06em; }
+body.aq-page .aq-pr-t { font-size: 2.1cqw; line-height: 1.25; letter-spacing: .03em; }
+body.aq-page .aq-pr-p { font-size: 1.9cqw; }
+body.aq-page .aq-recon-q { font: italic 400 clamp(22px, 2.2vw, 30px)/1.1 var(--serif); }
+body.aq-page .aq-recon-q span { font: 700 .62em/1 var(--sans); font-style: normal; color: var(--red); white-space: nowrap; vertical-align: .2em; }
+body.aq-page .aq-recon-q + .aq-recon-q { margin-top: 10px; }
+body.aq-page .aq-recon-d { margin-top: 18px; font-size: 15.5px; line-height: 1.55; }
+body.aq-page .aq-findings { margin: clamp(40px, 5vw, 68px) 0 clamp(20px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 56px); }
+body.aq-page .aq-finding { border-top: 1.5px solid var(--ink); padding-top: 12px; }
+body.aq-page .aq-finding-n { font: 400 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+body.aq-page .aq-finding-t { margin: 4px 0 8px; font: 700 clamp(26px, 3vw, 40px)/1.02 var(--sans); letter-spacing: -.035em; }
+body.aq-page .aq-finding p:last-child { max-width: 30rem; font-size: 16px; }
+
+/* 06 · product studies ------------------------------------------------------------- */
+body.aq-page .aq-flatlay { container-type: inline-size; position: relative; aspect-ratio: 16 / 8.6; border-radius: 6px; overflow: hidden;
+  background-color: var(--linen);
+  background-image:
+    radial-gradient(120% 90% at 18% 10%, rgba(255, 255, 255, .55), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(60, 50, 30, .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(60, 50, 30, .03) 0 1px, transparent 1px 4px); }
+body.aq-page .aq-flatlay > span { position: absolute; }
+body.aq-page :is(.aq-flatlay, .aq-kit) .aq-card { box-shadow: var(--cast); border-color: rgba(25, 25, 25, .08); }
+/* box: tray with walls; holds a card stack showing the back */
+body.aq-page .aq-fl-box { left: 5%; top: 11%; width: 17.5%; aspect-ratio: 2.25 / 3.2; padding: 1.1cqw; background: #FBFBF8; border-radius: 6px;
+  box-shadow: inset 0 0 0 .5cqw #F1F1EC, inset .7cqw .9cqw 1.2cqw -.5cqw rgba(30, 28, 20, .32), var(--cast-hi); transform: rotate(-3deg); }
+body.aq-page .aq-fl-top { width: 100%; box-shadow: .15cqw .15cqw 0 0 #e9e9e3, .3cqw .3cqw 0 0 var(--blue), .45cqw .45cqw 0 0 #e9e9e3, .6cqw .6cqw 0 0 var(--blue), var(--cast); }
+body.aq-page .aq-fl-lid { left: 25.5%; top: 7%; width: 17.5%; aspect-ratio: 2.25 / 3.2; padding: 1.7cqw; display: flex; flex-direction: column; color: var(--white); background: linear-gradient(150deg, #3A57B8, var(--blue) 55%, #2B449B); border-radius: 6px; box-shadow: inset 0 0 0 .25cqw rgba(255, 255, 255, .12), var(--cast-hi); transform: rotate(4deg); }
+body.aq-page .aq-lid-word { font: 700 5.6cqw/.8 var(--sans); letter-spacing: -.07em; }
+body.aq-page .aq-lid-sub { margin-top: 1cqw; max-width: 85%; font: italic 400 1.45cqw/1.05 var(--serif); color: var(--yellow); }
+body.aq-page .aq-lid-count { margin-top: auto; max-width: 80%; font: 400 .72cqw/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+body.aq-page .aq-fl-book { left: 7%; top: 60%; width: 15%; aspect-ratio: 4 / 3.1; padding: 1.3cqw; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(90deg, #E9C258 0 1.5%, var(--yellow) 1.5% 49.6%, #E4BD55 49.6% 50.4%, #F5D576 50.4%); border-radius: 2px; box-shadow: var(--cast); transform: rotate(-6deg); }
+body.aq-page .aq-book-q { max-width: 48%; font: italic 400 1.5cqw/1 var(--serif); }
+body.aq-page .aq-book-t { align-self: flex-end; width: 44%; font: 700 1cqw/1.15 var(--sans); }
+body.aq-page .aq-book-t i { display: block; margin-top: .3cqw; font: 400 .62cqw/1.3 var(--mono); font-style: normal; letter-spacing: .05em; text-transform: uppercase; }
+body.aq-page .aq-fl-hand { left: 47%; top: 6%; width: 31%; height: 58%; }
+body.aq-page .aq-fh { position: absolute; width: 46%; top: 0; }
+body.aq-page .aq-fh-1 { left: 0; top: 9%; transform: rotate(-11deg); }
+body.aq-page .aq-fh-2 { left: 27%; top: 0; transform: rotate(-1deg); z-index: 2; }
+body.aq-page .aq-fh-3 { left: 54%; top: 8%; transform: rotate(10deg); z-index: 3; }
+body.aq-page .aq-ft { width: 14%; }
+body.aq-page .aq-ft-1 { left: 29%; top: 55%; transform: rotate(-8deg); z-index: 2; }
+body.aq-page .aq-ft-2 { left: 44%; top: 60%; transform: rotate(3deg); z-index: 3; }
+body.aq-page .aq-fl-face { left: 81%; top: 44%; width: 14%; transform: rotate(13deg); }
+body.aq-page .aq-pencil { height: 1.1%; min-height: 5px; background: linear-gradient(90deg, #2b2b2b 0 2.5%, #E8CBA0 2.5% 8%, var(--red) 8% 91%, #C9C9C4 91% 94.5%, #F0A9A0 94.5%); clip-path: polygon(0 50%, 8% 0, 100% 0, 100% 100%, 8% 100%); filter: drop-shadow(4px 6px 3px rgba(30, 28, 20, .22)); }
+body.aq-page .aq-fl-pencil { left: 62%; top: 90%; width: 26%; transform: rotate(-4deg); }
+
+body.aq-page .aq-kit-row { margin-top: var(--gap); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap) clamp(24px, 4vw, 64px); align-items: center; }
+body.aq-page .aq-kit { container-type: inline-size; position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background-color: var(--linen);
+  background-image: radial-gradient(120% 90% at 18% 10%, rgba(255, 255, 255, .55), transparent 60%), repeating-linear-gradient(0deg, rgba(60, 50, 30, .035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(60, 50, 30, .03) 0 1px, transparent 1px 4px); }
+body.aq-page .aq-kit > span { position: absolute; }
+body.aq-page .aq-wallet { left: 7%; top: 14%; width: 30%; height: 76%; }
+body.aq-page .aq-wk { position: absolute; width: 58%; }
+body.aq-page .aq-wk-1 { left: -4%; top: 3%; transform: rotate(-12deg); }
+body.aq-page .aq-wk-2 { left: 22%; top: -5%; transform: rotate(-1deg); }
+body.aq-page .aq-wk-3 { left: 47%; top: 2%; transform: rotate(10deg); }
+body.aq-page .aq-wallet-front { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 8%; color: var(--white); background: linear-gradient(160deg, #3A57B8, var(--blue) 60%, #2B449B); border-radius: 5px 5px 10px 10px; box-shadow: inset 0 0 0 .6cqw var(--blue), inset 0 0 0 calc(.6cqw + 1px) rgba(255, 255, 255, .35), var(--cast-hi); }
+body.aq-page .aq-wallet-front span { font: 700 5cqw/.85 var(--sans); letter-spacing: -.06em; }
+body.aq-page .aq-wallet-front small { margin-top: .8cqw; font: 400 1.15cqw/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+body.aq-page .aq-notebook { left: 44%; top: 20%; width: 50%; height: 56%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); transform: rotate(-3deg); filter: drop-shadow(8px 14px 12px rgba(30, 28, 20, .22)); }
+body.aq-page .aq-nb-page { display: flex; flex-direction: column; gap: 2cqw; padding: 2cqw; background: var(--yellow); }
+body.aq-page .aq-nb-page:first-child { background: linear-gradient(90deg, #F6DB86, #F3CE64); }
+body.aq-page .aq-nb-page + .aq-nb-page { background: linear-gradient(90deg, #E2BC56, var(--yellow) 12%); }
+body.aq-page .aq-nb-page b { font: italic 400 2.5cqw/1 var(--serif); }
+body.aq-page .aq-nb-page i { display: block; height: 2cqw; border-bottom: 1px solid rgba(25, 25, 25, .35); }
+body.aq-page .aq-kit-pencil { left: 48%; top: 85%; width: 34%; transform: rotate(3deg); }
+body.aq-page .aq-conclusion { font: italic 400 clamp(26px, 2.6vw, 38px)/1.12 var(--serif); }
+
+body.aq-page .aq-notes { margin-top: clamp(64px, 7vw, 96px); }
+body.aq-page .aq-notes-lede { margin-top: 14px; max-width: 46rem; font: 400 clamp(17px, 1.5vw, 20px)/1.5 var(--sans); }
+body.aq-page .aq-timeline { margin: 26px 0 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px var(--gap); }
+body.aq-page .aq-timeline div { border-top: 1.5px solid var(--ink); padding-top: 10px; }
+body.aq-page .aq-timeline dt { font: 700 15px/1.4 var(--sans); }
+body.aq-page .aq-timeline dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+body.aq-page .aq-disclaimer { margin-top: 24px; max-width: 44rem; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+body.aq-page :is(.aq-flatlay, .aq-kit) .aq-card-kind { font-size: 6.2cqw; }
+body.aq-page :is(.aq-flatlay, .aq-kit) .aq-card-title { font-size: 11cqw; }
+body.aq-page :is(.aq-flatlay, .aq-kit) .aq-card-artist, body.aq-page :is(.aq-flatlay, .aq-kit) .aq-task-tiers > span { font-size: 6.4cqw; }
+body.aq-page :is(.aq-flatlay, .aq-kit) .aq-task-verb { font-size: 12.5cqw; }
+body.aq-page :is(.aq-flatlay, .aq-kit) .aq-task-tiers b { font-size: 10cqw; }
+
+/* responsive ------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  body.aq-page .aq-hero-text { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); padding: 24px 0 0; }
+  body.aq-page .aq-lede { grid-row: span 2; max-width: none; }
+  body.aq-page .aq-credits { margin-top: 0; max-width: none; }
+  body.aq-page .aq-hero-stage { grid-column: 1 / -1; grid-row: 4; margin-top: 32px; }
+  body.aq-page .aq-hero-fan { left: 2%; bottom: -18%; width: 36%; }
+  body.aq-page .aq-hero-stage figcaption { margin-left: 42%; min-height: 4.5em; }
+  body.aq-page .aq-split-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  body.aq-page .aq-research-grid, body.aq-page .aq-anatomy, body.aq-page .aq-recon, body.aq-page .aq-kit-row { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-seq { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.aq-page .aq-seq li { border-top: 1px solid var(--hair); }
+  body.aq-page .aq-ideas-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.aq-page .aq-specimens { max-width: 640px; }
+  body.aq-page .aq-game-board { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-game-public { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 20px; align-items: end; }
+  body.aq-page .aq-game-public .aq-game-label { grid-column: 1 / -1; }
+  body.aq-page .aq-game-q { margin-top: 0; }
+  body.aq-page .aq-recon-art { max-width: 640px; }
+  body.aq-page .aq-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  body.aq-page .project-detail-main.aq { font-size: 16px; }
+  body.aq-page .aq-title { font-size: clamp(56px, 16vw, 116px); white-space: normal; }
+  body.aq-page .aq-title-at { display: block; margin: .04em 0 0 .8em; }
+  body.aq-page .aq-hero-text { display: block; }
+  body.aq-page .aq-credits { margin-top: 22px; }
+  body.aq-page .aq-hero-stage { margin-top: 28px; }
+  body.aq-page .aq-hero-photo img { aspect-ratio: 4 / 3.2; }
+  body.aq-page .aq-hero-fan { position: relative; left: auto; bottom: auto; width: 82%; margin: -22% auto 0; }
+  body.aq-page .aq-hero-stage figcaption { margin: 4px 0 0; min-height: 0; }
+  body.aq-page .aq-moment-h span + span { padding-left: 0; }
+  body.aq-page .aq-seq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.aq-page .aq-inter-pair { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-ideas-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.aq-page .aq-specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.aq-page .aq-old-cards { gap: 6px; }
+  body.aq-page .aq-findings, body.aq-page .aq-timeline { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-hand { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
+  body.aq-page .aq-howto { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-game-public { grid-template-columns: minmax(0, 9fr) minmax(0, 10fr); }
+  body.aq-page .aq-game-q { font-size: 19px; }
+  body.aq-page .aq-turn-label { padding: 10px 16px; font-size: 15px; }
+  body.aq-page .aq-compare-table { font-size: 13.5px; }
+  body.aq-page .aq-compare-table thead th { font-size: 15px; }
+  body.aq-page .aq-summary-list { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-summary-pair { max-width: 300px; }
+  body.aq-page .aq-loop { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-loop li, body.aq-page .aq-loop li + li { padding: 12px 0; border-left: 0; border-top: 1px solid var(--hair); }
+  body.aq-page .aq-loop li:first-child { border-top: 0; }
+  body.aq-page .aq-printed { width: 34cqw; gap: 3cqw; }
+  body.aq-page .aq-pr-h { font-size: 2.8cqw; }
+  body.aq-page .aq-pr-k, body.aq-page .aq-pr-p { font-size: 2.4cqw; }
+  body.aq-page .aq-pr-t { font-size: 2.6cqw; }
+
+  /* flat-lay recomposes portrait */
+  body.aq-page .aq-flatlay { aspect-ratio: 4 / 5.4; }
+  body.aq-page .aq-fl-box { left: 6%; top: 4%; width: 36%; padding: 2.2cqw; }
+  body.aq-page .aq-fl-lid { left: 50%; top: 5%; width: 38%; padding: 3.4cqw; }
+  body.aq-page .aq-lid-word { font-size: 12cqw; }
+  body.aq-page .aq-lid-sub { font-size: 3.1cqw; }
+  body.aq-page .aq-lid-count { font-size: 1.6cqw; max-width: 90%; }
+  body.aq-page .aq-fl-hand { left: 4%; top: 44%; width: 62%; height: 34%; }
+  body.aq-page .aq-fl-book { left: 64%; top: 50%; width: 32%; padding: 2.6cqw; transform: rotate(7deg); }
+  body.aq-page .aq-book-q { font-size: 3.2cqw; }
+  body.aq-page .aq-book-t { font-size: 2.1cqw; }
+  body.aq-page .aq-book-t i { font-size: 1.3cqw; }
+  body.aq-page .aq-ft { width: 26%; }
+  body.aq-page .aq-ft-1 { left: 6%; top: 72%; }
+  body.aq-page .aq-ft-2 { left: 30%; top: 70%; }
+  body.aq-page .aq-fl-face { left: 60%; top: 71%; width: 26%; transform: rotate(10deg); }
+  body.aq-page .aq-fl-pencil { left: 50%; top: 95%; width: 44%; }
+
+  body.aq-page .aq-kit { aspect-ratio: 4 / 4.6; }
+  body.aq-page .aq-wallet { left: 8%; top: 10%; width: 52%; height: 50%; }
+  body.aq-page .aq-wallet-front span { font-size: 9cqw; }
+  body.aq-page .aq-wallet-front small { font-size: 2.1cqw; }
+  body.aq-page .aq-notebook { left: 9%; top: 66%; width: 82%; height: 26%; }
+  body.aq-page .aq-nb-page { gap: 2.8cqw; padding: 2.8cqw; }
+  body.aq-page .aq-nb-page b { font-size: 3.8cqw; }
+  body.aq-page .aq-nb-page i { height: 2.6cqw; }
+  body.aq-page .aq-kit-pencil { left: 62%; top: 32%; width: 34%; transform: rotate(-70deg); }
+}
+
+@media (max-width: 400px) {
+  body.aq-page .aq-seq, body.aq-page .aq-ideas-list { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-seq li, body.aq-page .aq-seq li + li { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 12px; border-left: 0; }
+  body.aq-page .aq-seq-sub { flex-basis: 100%; }
+  body.aq-page .aq-specimens { grid-template-columns: minmax(0, 1fr); max-width: 260px; }
+  body.aq-page .aq-hand { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.aq-page .aq-reason { padding: 10px 13px; }
+  body.aq-page .aq-game-public { grid-template-columns: minmax(0, 1fr); }
+  body.aq-page .aq-game-pubcard { max-width: 200px; }
+  body.aq-page .aq-game-q { margin-top: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.aq-page .aq *, body.aq-page .aq *::before, body.aq-page .aq *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  body.aq-page .aq-hand-btn[aria-pressed="true"] .aq-card { transform: none; }
+  body.aq-page .aq-flip:hover .aq-card, body.aq-page .aq-hand-btn:hover:not(:disabled) .aq-card, body.aq-page .aq-turn:hover .aq-card { transform: none; }
+}
+
+/* final-pass adjustments */
+body.aq-page .aq-game-pubcard { max-width: 250px; }
+body.aq-page .aq-ideas-list li + li { padding-left: 12px; }
+
+/* single-column layouts: while waiting, show the three steps right under the turn-over button */
+@media (max-width: 1024px) {
+  body.aq-page .aq-game-board.is-waiting { row-gap: 20px; }
+  body.aq-page .aq-game-board.is-waiting .aq-game-hand { display: contents; }
+  body.aq-page .aq-game-board.is-waiting .aq-game-public { order: 1; }
+  body.aq-page .aq-game-board.is-waiting .aq-howto { order: 2; margin-top: 0; }
+  body.aq-page .aq-game-board.is-waiting .aq-game-label#aq-hand-h { order: 3; margin: 12px 0 -14px; }
+  body.aq-page .aq-game-board.is-waiting .aq-hand { order: 4; }
+}

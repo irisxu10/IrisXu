@@ -1,0 +1,178 @@
+/* LA Footprints — interactive. Chromatic Cartography: paper, ink, and the
+   visitor's colour. Project-scoped; nothing here touches the portfolio site. */
+@font-face { font-family: "LAF Serif"; font-style: italic; src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "LAF Mono"; src: url("../fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "LAF Mono"; font-weight: 500; src: url("../fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --paper: #FDFDFA;
+  --ink: #191919;
+  --ink-2: #5B5E5A;
+  --mist: #DCE6DE;
+  --sky: #B5DDF2;
+  --lime: #C9F58B;
+  --cobalt: #2548CB;
+  --line: #D9DCD6;
+  --sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --mono: "LAF Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --serif: "LAF Serif", Georgia, serif;
+  --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--cobalt);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.laf { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.laf-skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--paper); padding: 8px 14px; z-index: 5; }
+.laf-skip:focus { top: 12px; }
+
+/* header */
+.laf-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; padding: 22px clamp(18px, 4vw, 56px) 20px; border-bottom: 2px solid var(--ink); }
+.laf-back, .laf-top-link { font: 500 13px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.laf-back:hover, .laf-top-link:hover { text-decoration: underline; }
+.laf-top-link { justify-self: end; }
+.laf-brand { text-align: center; }
+.laf-brand h1 { margin: 0; font: 700 clamp(34px, 4.6vw, 64px)/0.95 var(--sans); letter-spacing: -0.035em; }
+.laf-brand h1 span { color: var(--cobalt); }
+.laf-brand p { margin: 8px 0 0; font: 14px/1.4 var(--mono); letter-spacing: .02em; color: var(--ink-2); }
+
+/* studio: left column = place + choices, right = the artwork */
+.laf-main { display: grid; grid-template-columns: minmax(320px, 0.9fr) minmax(420px, 1.1fr); grid-template-areas: "places preview" "controls preview"; gap: 0 clamp(24px, 4vw, 64px); padding: 28px clamp(18px, 4vw, 56px) 48px; align-items: start; }
+.laf-places { grid-area: places; }
+.laf-controls { grid-area: controls; }
+.laf-preview { grid-area: preview; position: sticky; top: 16px; }
+.laf-step h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 700 24px/1.1 var(--sans); letter-spacing: -0.01em; }
+.laf-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 50%; font: 500 14px/1 var(--mono); flex: none; }
+.laf-num--inv { border-color: currentColor; }
+.laf-fine { margin: 10px 0 0; font: 13px/1.5 var(--mono); color: var(--ink-2); }
+
+/* locator map + list */
+.laf-map { background: var(--paper); margin-bottom: 12px; }
+.laf-map svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.laf-map .pt { cursor: pointer; }
+.laf-place-list { border: 0; padding: 0; margin: 0; }
+#laf-place-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; border-top: 1px solid var(--ink); }
+.laf-place { position: relative; display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; padding: 9px 6px 9px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.laf-place input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.laf-place .no { font: 500 13px/1.5 var(--mono); }
+.laf-place .nm { font: 500 15px/1.3 var(--sans); }
+.laf-place .jx { grid-column: 2; font: 12px/1.4 var(--mono); color: var(--ink-2); }
+.laf-place:hover .nm { text-decoration: underline; }
+.laf-place:has(input:checked) { background: var(--ink); color: var(--paper); padding-left: 8px; }
+.laf-place:has(input:checked) .jx { color: #D8D8D0; }
+.laf-place:has(input:focus-visible) { box-shadow: var(--focus); }
+
+/* preview */
+.laf-badge-wrap { background: #FFFFFF; border: 2px solid var(--ink); padding: clamp(10px, 2vw, 22px); }
+.laf-badge svg { display: block; width: 100%; height: auto; }
+.laf-badge svg path, .laf-badge svg circle { transition: fill .25s ease; }
+.laf-reading { margin: 14px 0 0; font: 14px/1.55 var(--mono); color: var(--ink-2); }
+
+/* controls */
+.laf-controls { margin-top: 34px; }
+.laf-field { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+.laf-field legend, .laf-field > label { display: block; margin: 0 0 10px; font: 700 17px/1.3 var(--sans); padding: 0; }
+.laf-opt { font: 400 13px var(--mono); color: var(--ink-2); }
+.laf-meanings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.laf-chip { position: relative; display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; align-items: center; padding: 10px; border: 1.5px solid var(--ink); background: var(--paper); cursor: pointer; min-height: 64px; }
+.laf-chip input, .laf-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.laf-chip .sw { width: 22px; height: 22px; border: 1.5px solid var(--ink); }
+.laf-chip .lb { font: 700 15px/1.2 var(--sans); }
+.laf-chip .nt { grid-column: 1 / -1; margin-top: 4px; font: 12px/1.35 var(--mono); color: var(--ink-2); }
+.laf-chip .ck { display: none; position: absolute; top: 6px; right: 8px; font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.laf-chip:has(input:checked) { box-shadow: inset 0 0 0 2px var(--ink); background: #FFFFFF; }
+.laf-chip:has(input:checked) .ck { display: block; }
+.laf-chip:has(input:checked) .lb { text-decoration: underline; text-decoration-thickness: 2px; }
+.laf-chip:has(input:focus-visible), .laf-seg:has(input:focus-visible) { box-shadow: var(--focus); }
+.laf-reach { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); }
+#laf-editions { grid-template-columns: repeat(2, 1fr); }
+.laf-seg { position: relative; padding: 10px 12px; cursor: pointer; border-right: 1.5px solid var(--ink); }
+.laf-seg:last-child { border-right: 0; }
+.laf-seg .lb { display: block; font: 700 15px/1.2 var(--sans); }
+.laf-seg .nt { display: block; font: 12px/1.35 var(--mono); color: var(--ink-2); margin-top: 3px; }
+.laf-seg:has(input:checked) { background: var(--ink); color: var(--paper); }
+.laf-seg:has(input:checked) .nt { color: #D8D8D0; }
+.laf-when { display: flex; gap: 8px; }
+select, input[type="text"], textarea { font: 15px/1.3 var(--sans); color: var(--ink); background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 0; padding: 10px 12px; min-height: 44px; }
+select { flex: 1; }
+input[type="text"] { width: 100%; font-family: var(--serif); font-style: italic; font-size: 19px; }
+.laf-actions { margin-top: 8px; border-top: 2px solid var(--ink); padding-top: 18px; }
+.laf-actions-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.laf-btn { display: inline-flex; align-items: center; gap: 10px; justify-content: center; min-height: 44px; padding: 10px 18px; font: 500 14px/1.2 var(--mono); letter-spacing: .03em; color: var(--ink); background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 0; cursor: pointer; }
+.laf-btn:hover { background: var(--mist); }
+.laf-btn:disabled { opacity: .45; cursor: not-allowed; background: #FFFFFF; }
+.laf-btn--primary { width: 100%; background: var(--ink); color: var(--paper); font: 700 18px/1.2 var(--sans); letter-spacing: 0; min-height: 56px; }
+.laf-btn--primary:hover { background: var(--cobalt); }
+.laf-btn--small { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+.laf-status { min-height: 1.5em; margin: 10px 0 0; font: 14px/1.4 var(--mono); }
+
+/* collection */
+.laf-collection { padding: 36px clamp(18px, 4vw, 56px) 40px; border-top: 2px solid var(--ink); background: #FFFFFF; }
+.laf-collection-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.laf-collection h2, .laf-about h2 { margin: 0; font: 700 32px/1.1 var(--sans); letter-spacing: -0.02em; }
+.laf-count { font: 400 18px var(--mono); }
+.laf-grid { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
+.laf-item { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1.5px solid var(--ink); background: var(--paper); }
+.laf-item svg { width: 100%; height: auto; display: block; }
+.laf-item .nm { font: 700 17px/1.25 var(--sans); }
+.laf-item .mt { display: flex; align-items: center; gap: 6px; font: 12px/1.4 var(--mono); }
+.laf-item .mt .sw { width: 12px; height: 12px; border: 1px solid var(--ink); flex: none; }
+.laf-item .nt { font: italic 17px/1.3 var(--serif); }
+.laf-feel { border: 0; padding: 8px 0 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
+.laf-feel legend { font: 13px/1.35 var(--sans); padding: 0; margin-bottom: 4px; }
+.laf-feel-opts { display: flex; gap: 12px; flex-wrap: wrap; font: 13px var(--mono); }
+.laf-feel-opts label { display: inline-flex; gap: 4px; align-items: center; min-height: 32px; }
+.laf-item-actions, .laf-item-confirm { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.laf-item-confirm span { font: 13px var(--mono); width: 100%; }
+.laf-empty { margin: 22px 0 0; padding: 28px; border: 1.5px dashed var(--ink); font: 15px/1.5 var(--mono); text-align: center; }
+
+/* about */
+.laf-about { padding: 40px clamp(18px, 4vw, 56px) 64px; border-top: 2px solid var(--ink); }
+.laf-about-list { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; counter-reset: s; }
+.laf-about-list li { counter-increment: s; padding-top: 12px; border-top: 1.5px solid var(--ink); font: 15px/1.5 var(--sans); }
+.laf-about-list li::before { content: counter(s); display: block; font: 500 13px var(--mono); margin-bottom: 6px; }
+.laf-noscript { padding: 24px; font: 16px var(--mono); }
+
+@media (max-width: 1180px) {
+  .laf-meanings { grid-template-columns: repeat(2, 1fr); }
+  .laf-about-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .laf-top { grid-template-columns: 1fr auto; }
+  .laf-brand { grid-column: 1 / -1; grid-row: 1; text-align: left; }
+  .laf-main { grid-template-columns: 1fr; grid-template-areas: "places" "preview" "controls"; }
+  .laf-preview { position: static; margin-top: 22px; }
+  .laf-map { display: none; }
+  #laf-place-options { grid-template-columns: 1fr; }
+  .laf-place { padding: 7px 0; }
+  .laf-place .jx { display: none; }
+  .laf-about-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .laf-meanings { grid-template-columns: 1fr 1fr; }
+  .laf-chip .nt { display: none; }
+  .laf-reach { grid-template-columns: 1fr; }
+  .laf-seg { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+  .laf-seg:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .laf-badge svg path, .laf-badge svg circle { transition: none; }
+}
+
+/* memory token: the visitor's own words, kept in this browser */
+.laf-item-art svg { display: block; width: 100%; height: auto; }
+.laf-mems { list-style: none; margin: 4px 0 0; padding: 0; }
+.laf-mems li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); padding: 5px 0; border-top: 1px solid #E5E7E2; font: italic 16px/1.35 "LAF Serif", Georgia, serif; overflow-wrap: anywhere; }
+.laf-mems .k { font: 11px/1.9 var(--mono, monospace); font-style: normal; }
+.laf-addmem { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+.laf-addmem label { flex: 1; }
+.laf-addmem input { width: 100%; box-sizing: border-box; min-height: 36px; }
+textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+.laf-badge .laf-token { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.laf-badge .laf-token figure { margin: 0; }
+.laf-badge .laf-token figcaption { text-align: center; font: 11px var(--mono, monospace); letter-spacing: .1em; text-transform: uppercase; }
+
+/* place-list group headings (twelve starting places / My LA) */
+.laf-group { margin: 18px 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--ink, #191919); font: 500 11.5px/1.4 "LAF Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.laf-group:first-child { margin-top: 4px; }
