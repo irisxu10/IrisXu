@@ -6,6 +6,14 @@
 // classes. Those belong to whatever rendering layer eventually consumes
 // this data (canvas ecosystem, HTML archive, or mobile/reduced-motion
 // fallback), not to the data itself.
+//
+// tier (optional) — where the project appears in the Archive:
+//   "selected"  large bubble field (max 6; extras fall into Other Work)
+//   "other"     simple Other Work list below the bubbles
+//   "hidden"    not shown
+// Records without a tier are treated as "selected" (or "hidden" when
+// featured is false). For "other" entries, thumbnail: { src, alt } and
+// category: "…" are optional; preview is used when thumbnail is absent.
 
 window.PORTFOLIO_PROJECTS = Object.freeze([
   {

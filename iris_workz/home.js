@@ -199,23 +199,130 @@
     var list = document.createElement("ol");
     list.className = "project-archive-list";
 
-    projects
+    var selected = getProjectsByTier(projects, "selected");
+    var other = getProjectsByTier(projects, "other");
+
+    // The bubble field is hand-composed for exactly six positions (see the
+    // nth-child rules in style.css). Any selected project beyond six is
+    // shown in Other Work instead of breaking that composition.
+    if (selected.length > MAX_SELECTED_BUBBLES) {
+      console.warn("home.js: " + selected.length + " projects have tier \"selected\"; only " + MAX_SELECTED_BUBBLES + " fit the bubble field. The rest are listed under Other Work.");
+      other = selected.slice(MAX_SELECTED_BUBBLES).concat(other);
+      selected = selected.slice(0, MAX_SELECTED_BUBBLES);
+    }
+
+    selected.forEach(function (project) {
+      try {
+        list.appendChild(createProjectEntry(project));
+      } catch (err) {
+        console.error("home.js: failed to render project entry" + (project && project.id ? " \"" + project.id + "\"" : "") + ".", err);
+      }
+    });
+
+    root.appendChild(list);
+
+    renderOtherWork(other);
+  }
+
+  var MAX_SELECTED_BUBBLES = 6;
+
+  // Portfolio 2027: tier is "selected" (bubble field), "other" (simple
+  // Other Work list) or "hidden" (not shown). Records without a tier keep
+  // their old behaviour: featured === false means hidden, otherwise
+  // selected.
+  function getProjectTier(project) {
+    if (project.tier) return project.tier;
+    return project.featured === false ? "hidden" : "selected";
+  }
+
+  function getProjectsByTier(projects, tier) {
+    return projects
       .filter(function (project) {
-        return project && project.featured === true;
+        return project && getProjectTier(project) === tier;
       })
       .slice()
       .sort(function (a, b) {
         return a.order - b.order;
-      })
-      .forEach(function (project) {
-        try {
-          list.appendChild(createProjectEntry(project));
-        } catch (err) {
-          console.error("home.js: failed to render project entry" + (project && project.id ? " \"" + project.id + "\"" : "") + ".", err);
-        }
       });
+  }
+
+  // Other Work: a plain responsive list below the bubble field. No
+  // floating, no per-item placement, no physics. Renders nothing at all
+  // when there are no "other" projects.
+  function renderOtherWork(projects) {
+    var root = document.getElementById("other-work-root");
+    if (!root || !projects.length) {
+      return;
+    }
+
+    var heading = document.createElement("h3");
+    heading.className = "other-work-heading";
+    heading.id = "other-work-title";
+    heading.textContent = "Other Work";
+    root.appendChild(heading);
+    root.setAttribute("aria-labelledby", "other-work-title");
+
+    var list = document.createElement("ul");
+    list.className = "other-work-list";
+
+    projects.forEach(function (project) {
+      try {
+        list.appendChild(createOtherWorkItem(project));
+      } catch (err) {
+        console.error("home.js: failed to render Other Work entry" + (project && project.id ? " \"" + project.id + "\"" : "") + ".", err);
+      }
+    });
 
     root.appendChild(list);
+    root.hidden = false;
+  }
+
+  function createOtherWorkItem(project) {
+    var destination = project.destination || {};
+    var li = document.createElement("li");
+    li.className = "other-work-item";
+
+    var link = document.createElement("a");
+    link.className = "other-work-link";
+    link.href = destination.href;
+
+    var thumb = project.thumbnail || project.preview;
+    if (thumb && thumb.src && thumb.type !== "video") {
+      var media = document.createElement("span");
+      media.className = "other-work-media";
+      var img = document.createElement("img");
+      img.src = thumb.src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      media.appendChild(img);
+      link.appendChild(media);
+    }
+
+    var title = document.createElement("span");
+    title.className = "other-work-title";
+    title.textContent = project.title;
+    link.appendChild(title);
+
+    var metaParts = [project.year, project.category].filter(Boolean);
+    if (metaParts.length) {
+      var meta = document.createElement("span");
+      meta.className = "other-work-meta";
+      meta.textContent = metaParts.join(" · ");
+      link.appendChild(meta);
+    }
+
+    if (destination.external) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      var note = document.createElement("span");
+      note.className = "visually-hidden";
+      note.textContent = " (opens in a new tab)";
+      link.appendChild(note);
+    }
+
+    li.appendChild(link);
+    return li;
   }
 
   // Renders the three primary navigation bubbles (Archive / About /

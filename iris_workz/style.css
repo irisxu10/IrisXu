@@ -3444,3 +3444,225 @@ body.home-page .site-footer-credit {
   }
 }
 
+
+
+/* =========================================================================
+   Portfolio 2027 — Presentable Baseline
+   -------------------------------------------------------------------------
+   Additive only. Nothing above this line was edited. Does not touch
+   .floating-archive::before (its geometry is read by the protected
+   homepage physics) or any canvas / ball / IRIS behaviour.
+   ========================================================================= */
+
+/* Typography: one reliable sans-serif stack for all HTML text. Previously
+   nothing set a body font, so headers, footers, project pages and the
+   Archive heading fell back to the browser serif (Times). The canvas uses
+   its own Poppins font and is unaffected. */
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* 'Playfair Display' was never loaded, so the About title rendered in the
+   fallback serif. Use the site sans instead. */
+.about-title {
+  font-family: inherit;
+  letter-spacing: -0.015em;
+}
+
+/* Archive: Selected Work titles readable at rest -------------------------
+   The overlay (title + year) is always visible, on a lighter wash than
+   the old hover-only state. Hover/focus keeps the existing small image
+   clarity and bubble response; nothing new animates. Keywords stay out
+   of the bubble to keep it calm. */
+.project-bubble-overlay {
+  opacity: 1;
+  background:
+    linear-gradient(
+      to top,
+      rgba(42, 29, 22, 0.62) 0%,
+      rgba(42, 29, 22, 0.24) 36%,
+      transparent 64%
+    );
+}
+
+.project-bubble-title,
+.project-bubble-meta {
+  transform: none;
+}
+
+.project-bubble-keywords,
+.project-bubble-meta-separator {
+  display: none;
+}
+
+/* Other Work: simple scalable list below the bubble field ----------------
+   Plain CSS grid, any number of items, no per-item placement, no motion
+   beyond a small hover response. Rendered by home.js only when at least
+   one project has tier: "other". */
+.other-work {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(72px, 10vw, 128px);
+}
+
+.other-work[hidden] {
+  display: none;
+}
+
+.other-work-heading {
+  margin: 0 0 clamp(18px, 2.5vw, 28px);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(66, 34, 10, 0.2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(66, 34, 10);
+}
+
+.other-work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: clamp(24px, 3vw, 36px) clamp(20px, 3vw, 32px);
+}
+
+.other-work-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: rgb(66, 34, 10);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.other-work-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(66, 34, 10, 0.06);
+}
+
+.other-work-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.other-work-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.other-work-meta {
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(66, 34, 10, 0.78);
+}
+
+.other-work-link:hover .other-work-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.other-work-link:hover .other-work-media img {
+  transform: scale(1.02);
+}
+
+.other-work-link:focus-visible {
+  outline: 2px solid rgb(66, 34, 10);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .other-work-media img {
+    transition: none;
+  }
+
+  .other-work-link:hover .other-work-media img {
+    transform: none;
+  }
+}
+
+/* Project template support (mdp/_template.html) --------------------------
+   New, opt-in classes only; existing project pages are unaffected. */
+.project-detail-lede {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.5;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(24px, 4vw, 48px);
+  margin: clamp(28px, 4vw, 40px) 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(66, 34, 10, 0.2);
+}
+
+.project-meta > div {
+  min-width: 8rem;
+  max-width: 22rem;
+}
+
+.project-meta dt {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--project-detail-accent);
+}
+
+.project-meta dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.project-detail-figure figcaption {
+  max-width: 42rem;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(66, 34, 10, 0.78);
+}
+
+/* Wider than the 56rem text column, centred, never wider than the
+   viewport minus the site gutters. */
+.project-detail-figure--breakout {
+  --project-breakout-width: min(calc(100vw - (2 * var(--site-gutter))), 72rem);
+  width: var(--project-breakout-width);
+  margin-left: calc((100% - var(--project-breakout-width)) / 2);
+}
+
+.project-detail-figure--video video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: rgba(66, 34, 10, 0.08);
+}
+
+.project-detail-note {
+  max-width: 42rem;
+  padding: 16px 20px;
+  border-left: 2px solid var(--project-detail-accent);
+  background: rgba(66, 34, 10, 0.04);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.project-detail-ending--links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+}
