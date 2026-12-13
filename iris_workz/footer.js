@@ -8,14 +8,17 @@
 // file does not depend on it and does not duplicate its current-page
 // route logic (a footer without current-state highlighting is fine).
 
-// Root/subfolder path prefix, equivalent to header.js's proven approach.
+// Path back to the site root (iris_workz/), taken from how the page loads
+// this script: "footer.js" → "", "../footer.js" → "../". Captured now,
+// because document.currentScript is null by the time DOMContentLoaded fires.
+const FOOTER_SCRIPT_SRC = document.currentScript ? document.currentScript.getAttribute('src') || '' : '';
+
 function getFooterPathPrefix() {
-  const path = window.location.pathname;
-  if (path.includes('/mdp/')) {
-    return '../';
-  } else {
-    return '';
+  if (/footer\.js$/.test(FOOTER_SCRIPT_SRC)) {
+    return FOOTER_SCRIPT_SRC.replace(/footer\.js$/, '');
   }
+  // Fallback: the original one-level subfolder check.
+  return /\/(mdp|other-work)\//.test(window.location.pathname) ? '../' : '';
 }
 
 // Single source of contact details for the footer. Verified against the

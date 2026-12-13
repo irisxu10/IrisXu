@@ -1,11 +1,14 @@
-// 动态判断当前路径是否在子目录中
+// Path back to the site root (iris_workz/), taken from how the page loads
+// this script: "header.js" → "", "../header.js" → "../". Works for any
+// folder (mdp/, other-work/, …) without listing folder names.
+const HEADER_SCRIPT_SRC = document.currentScript ? document.currentScript.getAttribute('src') || '' : '';
+
 function getPathPrefix() {
-  const path = window.location.pathname;
-  if (path.includes('/mdp/')) {
-    return '../'; // 说明当前页面在 mdp 子目录下
-  } else {
-    return ''; // 说明当前页面在根目录
+  if (/header\.js$/.test(HEADER_SCRIPT_SRC)) {
+    return HEADER_SCRIPT_SRC.replace(/header\.js$/, '');
   }
+  // Fallback: the original one-level subfolder check.
+  return /\/(mdp|other-work)\//.test(window.location.pathname) ? '../' : '';
 }
 
 // Restrained per-item color identity. Not navigation content, so it
@@ -29,7 +32,7 @@ function getCurrentNav() {
   const path = window.location.pathname;
   if (/\/about\.html$/.test(path)) return { id: 'about', kind: 'page' };
   if (/\/writings\.html$/.test(path)) return { id: 'writings', kind: 'page' };
-  if (path.includes('/mdp/') || /\/mdp\.html$/.test(path)) return { id: 'archive', kind: 'section' };
+  if (path.includes('/mdp/') || path.includes('/other-work/') || /\/mdp\.html$/.test(path)) return { id: 'archive', kind: 'section' };
   return null;
 }
 
