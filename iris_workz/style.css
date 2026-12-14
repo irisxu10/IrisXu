@@ -2789,8 +2789,8 @@ body {
 }
 
 /* The mosaic: twelve columns, fixed spans per archiveSize, filled in
-   DOM (= reading) order. With the homepage set — large, large / large,
-   tall, tall / support ×3 — every row closes at 12 of 12. */
+   DOM (= reading) order. With the homepage set — flagship / large, large /
+   wide / large, tall, tall / support ×3 — every row closes at 12 of 12. */
 .project-archive-list {
   --archive-gap-x: clamp(18px, 2.2vw, 32px);
   display: grid;
@@ -2811,6 +2811,13 @@ body {
 
 .project-archive-item[data-archive-size="tall"] {
   grid-column: span 3;
+}
+
+/* Wide: one panoramic image across the whole row (exported at 3:1), with
+   the ordinary caption beneath. It closes its own row, so it can sit
+   between any two complete rows without changing their packing. */
+.project-archive-item[data-archive-size="wide"] {
+  grid-column: 1 / -1;
 }
 
 /* A tall image takes exactly the height of a 6-column 3:2 image, so it
@@ -2991,6 +2998,11 @@ body {
   .project-archive-item[data-archive-size="tall"] {
     grid-column: auto;
   }
+  /* Wide work keeps some height on a narrow screen. */
+  .project-archive-item[data-archive-size="wide"] .project-window-media {
+    aspect-ratio: 2 / 1 !important;
+  }
+
   /* Square, so tall work does not outweigh the anchors above it. */
   .project-archive-item[data-archive-size="tall"] .project-window-media {
     aspect-ratio: 1 / 1 !important;

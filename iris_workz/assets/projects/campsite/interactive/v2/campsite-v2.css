@@ -1,0 +1,100 @@
+/* Night Campsite (2026) — the experience's own controls.
+   Everything is scoped to .ncx (the element the experience mounts into). */
+
+.ncx {
+  --ncx-ink: #F2E9DC;
+  --ncx-ember: #FFB45A;
+  position: relative;
+  overflow: hidden;
+  background: #07080D;
+  color: var(--ncx-ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.ncx[data-mode="full"] { position: fixed; inset: 0; }
+.ncx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.ncx[data-mode="full"] .ncx-canvas,
+.ncx:fullscreen .ncx-canvas { touch-action: none; }
+
+/* transparent hit areas over each keepsake: keyboard and screen readers only */
+.ncx-hits { position: absolute; inset: 0; pointer-events: none; }
+.ncx-hit {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 12px; background: transparent; color: transparent;
+  pointer-events: none; cursor: default;
+}
+.ncx-hit:focus { outline: none; }
+.ncx-hit:focus-visible { outline: 1.5px solid rgba(255, 214, 168, .9); outline-offset: 2px; box-shadow: 0 0 0 6px rgba(255, 180, 90, .12); }
+
+/* the quiet controls along the top edge */
+.ncx-top {
+  position: absolute; left: 0; right: 0; top: 0;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  padding: clamp(10px, 1.6vw, 18px);
+  pointer-events: none;
+}
+.ncx-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ncx-btn {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 0 14px;
+  border: 1px solid rgba(242, 233, 220, .16); border-radius: 999px;
+  background: rgba(10, 12, 24, .42);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: rgba(242, 233, 220, .86);
+  font: 500 12.5px/1 inherit; font-family: inherit; letter-spacing: .02em;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+a.ncx-btn { text-decoration: none; }
+.ncx-btn:hover { background: rgba(20, 22, 40, .66); border-color: rgba(242, 233, 220, .34); color: var(--ncx-ink); }
+.ncx-btn:focus-visible { outline: 2px solid var(--ncx-ember); outline-offset: 2px; }
+.ncx-btn[hidden] { display: none; }
+.ncx-sound[aria-pressed="true"] { color: var(--ncx-ember); border-color: rgba(255, 180, 90, .45); }
+
+.ncx-pack { min-height: 42px; padding: 0 16px 0 12px; font-size: 13.5px; background: rgba(28, 30, 50, .58); }
+.ncx-pack[aria-expanded="true"] { border-color: rgba(255, 180, 90, .5); }
+.ncx-pack-ico {
+  width: 20px; height: 18px; border-radius: 7px 7px 5px 5px;
+  background: linear-gradient(#5B6286, #3C4163);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .22), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  position: relative;
+}
+.ncx-pack-ico::before { content: ""; position: absolute; left: 5px; right: 5px; top: -4px; height: 6px; border: 1.5px solid #7A80A6; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.ncx-pack-n { min-width: 20px; padding: 3px 6px; border-radius: 10px; background: rgba(255, 180, 90, .16); color: var(--ncx-ember); font-size: 11.5px; text-align: center; }
+
+/* the one line of guidance */
+.ncx-hint, .ncx-prompt {
+  position: absolute; left: 50%; transform: translate(-50%, 6px);
+  margin: 0; max-width: calc(100% - 40px);
+  font: 400 clamp(13px, 1.1vw, 15px)/1.4 inherit; font-family: inherit; letter-spacing: .04em;
+  color: rgba(242, 233, 220, .8); text-align: center; text-shadow: 0 1px 12px rgba(0, 0, 0, .8);
+  opacity: 0; transition: opacity .8s ease, transform .8s ease; pointer-events: none;
+}
+.ncx-hint { top: 18%; }
+.ncx[data-portrait] .ncx-hint { top: 13%; }
+.ncx-prompt { bottom: 9%; }
+.ncx-hint.is-on, .ncx-prompt.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* the arrival */
+.ncx-arrival { position: absolute; inset: 0; }
+.ncx-arrival[hidden] { display: none; }
+.ncx-spot { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
+.ncx-spot[hidden] { display: none; }
+.ncx-spot:focus-visible { outline: 1.5px solid rgba(255, 214, 168, .9); outline-offset: 4px; }
+.ncx-skip { position: absolute; right: clamp(10px, 1.6vw, 18px); bottom: clamp(10px, 1.6vw, 18px); }
+
+.ncx-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: -1px; }
+
+@media (max-width: 480px) {
+  .ncx-btn { min-height: 34px; padding: 0 11px; font-size: 12px; }
+  .ncx-pack { min-height: 40px; }
+  .ncx-full { display: none; }
+  .ncx-wide { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ncx-hint, .ncx-prompt { transition: none; transform: translate(-50%, 0); }
+}

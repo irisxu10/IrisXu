@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="../site-lock.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Campsite — Iris Xu</title>
+  <meta name="description" content="Night Campsite, reimagined in 2026: a clearing at night where a fire's light reveals the keepsakes you set around it. Based on an interactive campsite Iris Xu first built at ArtCenter in December 2025.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/projects/campsite/interactive/v2/campsite-v2.css">
+  <link rel="stylesheet" href="../assets/projects/campsite/page/campsite.css">
+</head>
+<body class="project-detail-page nc-page">
+<header></header>
+<main class="nc">
+
+  <!-- 01 · THE EXPERIENCE ========================================================== -->
+  <section class="nc-wrap nc-hero" aria-labelledby="nc-title">
+    <a class="project-detail-back" href="../index.html#floating-archive">&larr; Back to Archive</a>
+    <div class="nc-hero-head">
+      <div>
+        <p class="nc-label">2026 &nbsp;·&nbsp; Interactive environment &nbsp;·&nbsp; Reimagined</p>
+        <h1 class="nc-title" id="nc-title">Night Campsite</h1>
+      </div>
+      <div class="nc-hero-text">
+        <p class="nc-lede">A clearing at night with one fire in it. Take things out of a backpack and set them down: the closer they are to the fire, the more of them the light reveals.</p>
+        <p class="nc-basis">Reimagined in 2026 from an interactive campsite first built at ArtCenter in December 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <figure class="nc-experience" aria-label="Night Campsite, the 2026 experience">
+    <div class="nc-stage" id="nc-camp">
+      <noscript><p class="nc-noscript">The campsite needs JavaScript.</p></noscript>
+    </div>
+    <figcaption class="nc-wrap nc-howto">
+      <p>Turn off the lamp, open the door, then open the backpack. Drag a keepsake into the light, or tap it and then the ground. With a keyboard: Tab to a keepsake, Enter to take it, arrow keys to move it.</p>
+      <p class="nc-howto-side"><a class="nc-out" href="../assets/projects/campsite/interactive/v2/index.html">Open full screen <span aria-hidden="true">↗</span></a><span>Sound stays off until you turn it on.</span></p>
+    </figcaption>
+  </figure>
+
+  <div class="nc-wrap">
+    <dl class="nc-facts">
+      <div><dt>This version</dt><dd>2026 · Canvas 2D and Web Audio, with no images or recordings</dd></div>
+      <div><dt>First version</dt><dd>December 2025 · p5.js · ArtCenter coursework</dd></div>
+      <div><dt>Keepsakes</dt><dd>Seventeen, from the original list</dd></div>
+    </dl>
+  </div>
+
+  <!-- 02 · THE FIRE IS A FIELD ======================================================= -->
+  <section class="nc-wrap nc-section" id="field" aria-labelledby="nc-field-title">
+    <div class="nc-split">
+      <div>
+        <p class="nc-label">The system</p>
+        <h2 class="nc-h2" id="nc-field-title">The fire is a field</h2>
+        <p class="nc-sub">Every spot on the ground has two numbers that matter: how far it is from the fire, and how strongly the fire is burning right now. Together they decide how much the light shows there. The field's reach breathes with the fire, so the edge of the light moves even when nothing else does.</p>
+      </div>
+      <figure class="nc-plan">
+        <canvas id="nc-plan" width="560" height="560" role="img" aria-label="The clearing seen from above: the fire at the centre, rings of light fading outward, and a dot for each keepsake set down in the scene above."></canvas>
+        <figcaption>
+          <span>The clearing from above, as it is now in the scene at the top of the page. Point at the plan to read the light at any spot.</span>
+          <span class="nc-plan-read" id="nc-plan-read" aria-live="polite"></span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="nc-rule">
+      <pre class="nc-code" aria-label="The field, as code"><code>light = falloff(d ÷ reach) × strength   <span class="c">// full inside 14% of the reach, none at its edge</span>
+reach = 0.72 + 0.34 × strength          <span class="c">// in widths of the clearing</span>
+d     = distance from the fire, measured on the ground</code></pre>
+      <p class="nc-small">The 2025 version measured the same idea on the screen: full warmth within 50 pixels of the fire, none past 300 (<code>map(distToFire, 50, 300, 1, 0)</code>). Measured on the ground instead, the light reaches the same place on a phone and on a wide screen, and the far side of the fire is foreshortened like the ground itself.</p>
+    </div>
+  </section>
+
+  <!-- 03 · LIGHT REVEALS =============================================================== -->
+  <section class="nc-wrap nc-section" id="reveal" aria-labelledby="nc-reveal-title">
+    <p class="nc-label">Into the light</p>
+    <h2 class="nc-h2" id="nc-reveal-title">Light shows things, not only colours them</h2>
+    <p class="nc-sub">The clearing is drawn twice from the same seeds: once by moonlight, once by firelight. Each frame, the field cuts the firelit drawing out of the moonlit one, so grass, pebbles, twigs and the trunks nearest the fire appear only where the light reaches. Keepsakes work the same way. Out of the light they are silhouettes with a thin moonlit edge; in it they gain colour and detail, a bright edge facing the flames and a shadow pointing away.</p>
+    <ol class="nc-layers">
+      <li><img src="../assets/projects/campsite/page/layer-night.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The clearing and its keepsakes by moonlight only: dark ground and silhouettes around the burning fire."><span><b>By moonlight</b> The drawing everything starts from.</span></li>
+      <li><img src="../assets/projects/campsite/page/layer-lit.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The same clearing drawn entirely in firelight: warm earth, grass and pebbles everywhere, the keepsakes in full colour."><span><b>By firelight</b> The same ground, drawn warm.</span></li>
+      <li><img src="../assets/projects/campsite/page/layer-final.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="What the visitor sees: firelit ground and keepsakes near the fire, fading to moonlight and silhouettes further out."><span><b>What you see</b> The field decides where one becomes the other.</span></li>
+    </ol>
+  </section>
+
+  <!-- 04 · WHAT YOU BRING WITH YOU =================================================== -->
+  <section class="nc-wrap nc-section" id="keepsakes" aria-labelledby="nc-keep-title">
+    <div class="nc-split nc-split--top">
+      <div>
+        <p class="nc-label">The backpack</p>
+        <h2 class="nc-h2" id="nc-keep-title">What you bring with you</h2>
+        <p class="nc-sub">The seventeen keepsakes are the original list, with the original one-line descriptions translated; nothing has been added to them. In 2025 each was an emoji in a disc and could be set down any number of times. Here each is drawn in code and is one object: take it out and its place on the cloth stays empty until it goes back.</p>
+      </div>
+      <figure class="nc-spread">
+        <canvas id="nc-spread" width="720" height="460" aria-hidden="true"></canvas>
+        <figcaption class="nc-visually-hidden">The seventeen keepsakes, drawn in code, laid out on the backpack's cloth.</figcaption>
+      </figure>
+    </div>
+    <ul class="nc-ledger" id="nc-ledger"></ul>
+
+    <div class="nc-materials-block">
+      <h3 class="nc-h3">How each one takes the light <span class="nc-new">New in 2026</span></h3>
+      <p class="nc-sub">Each keepsake is given one of five materials, a design choice made for this version. Metal answers with a small, sharp glint, even near the edge of the light. Paper lights up readily and warms at its edge. Fabric takes a broad, soft colour. Leaves, flowers and feathers warm evenly. Stone and wood are slow: they keep some warmth after the light has moved on.</p>
+      <div class="nc-materials" id="nc-materials" role="img" aria-label="Five keepsakes, one of each material, shown in moonlight, at the edge of the light and in full firelight."></div>
+    </div>
+  </section>
+
+  <!-- 05 · TIME ===================================================================== -->
+  <section class="nc-wrap nc-section" id="time" aria-labelledby="nc-time-title">
+    <p class="nc-label">Staying a while</p>
+    <h2 class="nc-h2" id="nc-time-title">Light now, warmth later</h2>
+    <ul class="nc-notes">
+      <li><b>The fire builds.</b> It starts from kindling and takes about twenty seconds to reach full strength. Reset the campsite and it is lit again.</li>
+      <li><b>Warmth lags.</b> Light follows the fire at once. Warmth follows the light slowly: under a second for paper, about nine seconds for stone.</li>
+      <li><b>The moon comes and goes.</b> Clouds drift across it, and the moonlight dims while they pass.</li>
+    </ul>
+    <div class="nc-split nc-split--rule">
+      <p class="nc-sub">The fire's own rhythm is the 2025 rule, kept exactly: a slow breath, a quick flutter, and a rare flare when slower noise crosses a threshold. It now runs on the clock rather than on the frame count, so it keeps the same pace on any screen.</p>
+      <pre class="nc-code" aria-label="The fire's strength, as code"><code><span class="c">// from the 2025 sketch, unchanged</span>
+let mainPulse    = sin(fireTime * 0.3) * 0.12;
+let microFlutter = noise(fireTime * 2) * 0.08;
+let burst = (noise(fireTime * 0.15) &gt; 0.85) ? 0.15 : 0;
+fireIntensity = 0.85 + mainPulse + microFlutter + burst;</code></pre>
+    </div>
+    <figure class="nc-plot-fig">
+      <canvas class="nc-plot" id="nc-plot" role="img" aria-label="The fire's strength over its first five minutes: a climb from kindling over the first twenty seconds, then a slow wave with a quick flutter on it."></canvas>
+      <figcaption class="nc-plot-cap"><span><i class="nc-key nc-key--line" aria-hidden="true"></i>The fire's strength over its first five minutes, computed with the same rule in your browser</span><span id="nc-plot-flares" hidden><i class="nc-key nc-key--burst" aria-hidden="true"></i>Flares</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- 06 · HOW IT'S BUILT ============================================================ -->
+  <section class="nc-wrap nc-section" id="system" aria-labelledby="nc-sys-title">
+    <p class="nc-label">How it is built</p>
+    <h2 class="nc-h2" id="nc-sys-title">A small system of night</h2>
+    <div class="nc-flow">
+      <ol class="nc-chain" aria-label="From your hand to what you see">
+        <li>Pointer, touch or keys</li>
+        <li>Position on the ground</li>
+        <li>Distance to the fire</li>
+        <li>The field</li>
+        <li>Light at once, warmth slowly</li>
+        <li>Material</li>
+        <li><b>Colour, edge, glint, shadow</b></li>
+      </ol>
+      <ol class="nc-chain nc-chain--fire" aria-label="From the fire to the scene">
+        <li>Fire strength</li>
+        <li><b>Reach of the field · height of the flames · embers · crackle</b></li>
+      </ol>
+    </div>
+    <dl class="nc-tech">
+      <div><dt>Canvas 2D</dt><dd>Each frame is two drawings of the clearing, one gradient and up to seventeen small sprites: light enough for a phone at sixty frames a second, so WebGL was not needed. No libraries.</dd></div>
+      <div><dt>Web Audio</dt><dd>Fire, wind and a cricket, synthesised rather than recorded, and off until you turn them on. Indoors they pass through a low-pass filter that opens with the door.</dd></div>
+      <div><dt>Session memory</dt><dd>Your arrangement is kept for this browser tab only, saved as positions on the ground, so it survives a reload or a change of screen size. Nothing is sent anywhere.</dd></div>
+      <div><dt>Touch and keyboard</dt><dd>Mouse, touch and pen share one set of events. Each keepsake also has an invisible button over it, reachable with Tab and announced with how much light it is in.</dd></div>
+      <div><dt>Lighter where it needs to be</dt><dd>Small and touch screens get fewer embers and grass blades and a lower pixel density. With reduced motion the fire burns slowly, embers stop and the arrival crossfades. The scene pauses when it is off screen.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 07 · HOW IT CHANGED ============================================================ -->
+  <section class="nc-wrap nc-section" id="changed" aria-labelledby="nc-changed-title">
+    <p class="nc-label">2025 to 2026</p>
+    <h2 class="nc-h2" id="nc-changed-title">How it changed</h2>
+    <table class="nc-table">
+      <thead><tr><th scope="col"><span class="nc-visually-hidden">Aspect</span></th><th scope="col">First version, 2025</th><th scope="col">Reimagined, 2026</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Arrival</th><td>A starry screen with one flame, then two illustrated rooms inside an RV. Places to click were marked only by the cursor.</td><td>A room drawn in code: turn off the lamp, firelight shows at the door, open it and step out. Prompted in a few words, and it can be skipped.</td></tr>
+        <tr><th scope="row">The fire</th><td>A three-part strength rule, drawn in p5.js, advancing once per frame.</td><td>The same rule, tied to the clock. It builds from kindling.</td></tr>
+        <tr><th scope="row">Light</th><td>Distance tinted the scenery, and each keepsake's disc by up to 40%.</td><td>A field over the ground reveals a second, firelit drawing. Keepsakes gain colour, an edge facing the fire and a shadow.</td></tr>
+        <tr><th scope="row">Distance</th><td>Screen pixels, 50 to 300.</td><td>Fractions of the clearing, the same on any screen.</td></tr>
+        <tr><th scope="row">Keepsakes</th><td>Seventeen emoji; each could be set down any number of times and given a note in a browser prompt.</td><td>The same seventeen, drawn in code with a material each, set down once each. No notes.</td></tr>
+        <tr><th scope="row">Backpack</th><td>A panel drawn on the canvas.</td><td>A cloth along the bottom edge: drag up, or tap then tap.</td></tr>
+        <tr><th scope="row">Input</th><td>Mouse.</td><td>Mouse, touch, keyboard and screen readers.</td></tr>
+        <tr><th scope="row">Sound</th><td>A recorded campfire loop, playing from the first click.</td><td>Synthesised in the browser, off until turned on.</td></tr>
+        <tr><th scope="row">Memory</th><td>None: a reload emptied the scene.</td><td>The arrangement stays for the browser tab.</td></tr>
+        <tr><th scope="row">Images</th><td>Illustrated rooms and image sprites for trees and rocks.</td><td>None; everything is drawn in code.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 08 · WHERE IT STARTED ========================================================== -->
+  <section class="nc-origin" id="original" aria-labelledby="nc-origin-title">
+    <div class="nc-wrap">
+      <p class="nc-label">The original, December 2025</p>
+      <h2 class="nc-h2" id="nc-origin-title">Where it started</h2>
+      <div class="nc-origin-grid">
+        <figure class="nc-origin-fig">
+          <img src="../assets/projects/campsite/page/original-2025.jpg" width="1600" height="800" loading="lazy" decoding="async" alt="The 2025 campfire scene: a fire on dark ground under a full moon, rows of pine silhouettes and grey hills behind.">
+          <figcaption>The 2025 campfire scene, re-rendered from its code for this page. Its tree and rock images and the RV illustrations are not shown here, because their source isn't confirmed; the original shows them.</figcaption>
+        </figure>
+        <div class="nc-origin-text">
+          <p>The first Night Campsite was made at ArtCenter in December 2025, in p5.js: about 2,300 lines in one sketch. It opened on a starry screen with a single flame and the sound of a campfire, then went inside an RV at night. Lamp on, lamp off, and out through the door to a campfire under the moon, with a backpack of seventeen keepsakes to set down by it.</p>
+          <p>Its working title was <span lang="zh">夜晚营地 · 回忆之地</span>: night campsite, a place of memory.</p>
+          <ol class="nc-path" aria-label="The original, in four steps">
+            <li class="nc-step nc-step--fire"><span class="nc-swatch" aria-hidden="true"><i></i></span><span>A fire in the dark</span></li>
+            <li class="nc-step nc-step--lamp"><span class="nc-swatch" aria-hidden="true"><i></i></span><span>Inside, lamp on</span></li>
+            <li class="nc-step nc-step--dark"><span class="nc-swatch" aria-hidden="true"><i></i></span><span>Lamp off</span></li>
+            <li class="nc-step nc-step--out"><span class="nc-swatch" aria-hidden="true"><i></i></span><span>Outside, the campfire</span></li>
+          </ol>
+          <p><a class="nc-out" href="https://irisxu10.github.io/XXU_Artcenter/Con1_Space/home.html" target="_blank" rel="noopener noreferrer">Open the original experience <span aria-hidden="true">↗</span><span class="nc-visually-hidden"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · REBUILDING IT ============================================================= -->
+  <section class="nc-wrap nc-section nc-close" aria-labelledby="nc-close-title">
+    <p class="nc-label">Looking back</p>
+    <h2 class="nc-h2" id="nc-close-title">Rebuilding it</h2>
+    <ul class="nc-notes">
+      <li><b>What I kept</b> The walk from a lit room into the dark, one fire at the centre, the seventeen keepsakes, and the rule that drives the fire.</li>
+      <li><b>What I changed</b> Distance became a field on the ground. Light reveals rather than tints. The keepsakes became drawn objects with materials, the backpack a cloth, and the sound is made in the browser. It all works by touch and keyboard.</li>
+      <li class="nc-slot">
+        <b>What I learned by rebuilding it</b>
+        The fire's rule from 2025 needed no change; only its link to the frame rate did.
+        <!-- IRIS-REFLECTION: replace the line above with 2–4 sentences, in Iris's own words, on what
+             rebuilding Night Campsite taught her. Not to be written by anyone else. -->
+      </li>
+    </ul>
+  </section>
+
+  <p class="nc-wrap project-detail-ending"><a href="../index.html#floating-archive">&larr; Back to Selected Work</a></p>
+</main>
+<footer class="site-footer" data-site-footer></footer>
+<script src="../nav-data.js"></script>
+<script src="../footer.js"></script>
+<script src="../header.js"></script>
+<script src="../assets/projects/campsite/interactive/v2/keepsakes.js"></script>
+<script src="../assets/projects/campsite/interactive/v2/core.js"></script>
+<script src="../assets/projects/campsite/interactive/v2/sound.js"></script>
+<script src="../assets/projects/campsite/interactive/v2/campsite-v2.js"></script>
+<script src="../assets/projects/campsite/page/campsite-page.js"></script>
+</body>
+</html>

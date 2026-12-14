@@ -12,13 +12,13 @@
   // Each project is an image with a small caption underneath: title, then
   // year · category. Projects render in archiveOrder; style.css gives each
   // archiveSize a fixed span of the 12-column grid (large 6, tall 3,
-  // support 4), so the mosaic packs in plain DOM order — no per-project
+  // support 4, wide 12), so the mosaic packs in plain DOM order — no per-project
   // placement and no script-driven layout. "flagship" fills a whole row:
   // the image, and beside it a short visible text panel instead of the
   // caption (category · year, title, description, method, View project).
   // ---------------------------------------------------------------------
 
-  var ARCHIVE_SIZES = ["large", "tall", "support", "flagship"];
+  var ARCHIVE_SIZES = ["large", "tall", "support", "wide", "flagship"];
   var ARCHIVE_FOCUS = { top: "50% 0%", bottom: "50% 100%", left: "0% 50%", right: "100% 50%" };
   var DEFAULT_RATIO = "4/3";
 

@@ -14,9 +14,10 @@
 // archiveOrder (optional) — position in the homepage Archive, separate
 //   from order (the project's own sequence). Entries without it follow,
 //   selected work first, then other work, each by order.
-// archiveSize (optional) — "large" | "tall" | "support" | "flagship": the
-//   project's piece in the Archive mosaic (style.css gives each a fixed
-//   number of the 12 columns: 6, 3 and 4). "flagship" takes a full row:
+// archiveSize (optional) — "large" | "tall" | "support" | "wide" |
+//   "flagship": the project's piece in the Archive mosaic (style.css gives
+//   each a fixed number of the 12 columns: 6, 3 and 4; "wide" is one
+//   panoramic image across all 12, exported at 3/1, with the usual caption). "flagship" takes a full row:
 //   the image across 8 columns and a short text panel across 4, built
 //   from category · year, title, description, method and a View project
 //   cue. Any record can use it; keep it to one at a time. Defaults to
@@ -37,7 +38,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 1,
     id: "coffee-cup",
-    archiveOrder: 3,
+    archiveOrder: 4,
     archiveSize: "large",
     archiveRatio: "3/2",
     title: "What’s in Your Coffee Cup?",
@@ -75,7 +76,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 2,
     id: "cono",
-    archiveOrder: 4,
+    archiveOrder: 5,
     archiveSize: "tall",
     archiveRatio: "3/4",
     title: "CONO",
@@ -139,7 +140,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 4,
     id: "sofa-and-i",
-    archiveOrder: 6,
+    archiveOrder: 7,
     archiveSize: "support",
     archiveRatio: "4/3",
     title: "The Sofa and I",
@@ -171,7 +172,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 5,
     id: "letter-from-your-cat",
-    archiveOrder: 7,
+    archiveOrder: 8,
     archiveSize: "support",
     archiveRatio: "4/3",
     title: "A Letter from Your Cat",
@@ -203,7 +204,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 6,
     id: "creative-tech-playground",
-    archiveOrder: 8,
+    archiveOrder: 9,
     archiveSize: "support",
     archiveRatio: "4/3",
     title: "Creative Technology Playground",
@@ -268,7 +269,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 8,
     id: "freeway-frequencies",
-    archiveOrder: 5,
+    archiveOrder: 6,
     archiveSize: "tall",
     archiveRatio: "3/4",
     title: "Freeway Frequencies",
@@ -331,5 +332,38 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     accent: "thesis",
     status: "ongoing",
     featured: true
+  },
+  {
+    order: 10,
+    id: "night-campsite",
+    archiveOrder: 3,
+    archiveSize: "wide",
+    archiveRatio: "3/1",
+    title: "Night Campsite",
+    shortTitle: "Night Campsite",
+    year: "2026",
+    category: "Interactive Environment / Creative Coding",
+    section: "mdp",
+    lenses: ["interfaces", "systems"],
+    keywords: ["creative coding", "generative fire", "interactive environment", "memory", "reimagined"],
+    tools: ["Canvas 2D", "Web Audio", "JavaScript"],
+    description: "A 2026 reimagining of a December 2025 ArtCenter campsite: the fire is a field of light, and seventeen keepsakes show only as much of themselves as the firelight reaches.",
+    preview: {
+      type: "image",
+      src: "assets/projects/campsite/archive/homepage-hero-2026.jpg",
+      alt: "A campfire burning in a dark clearing at night, its light fading across the grass to a teddy bear, a camera, a folded map and a book; keepsakes further out sit in moonlight"
+    },
+    thumbnail: {
+      src: "assets/projects/campsite/archive/homepage-hero-2026.jpg",
+      alt: "A campfire burning in a dark clearing at night, its light fading across the grass to a teddy bear, a camera, a folded map and a book; keepsakes further out sit in moonlight"
+    },
+    destination: {
+      href: "mdp/campsite.html",
+      external: false
+    },
+    secondaryLinks: [],
+    tier: "other",
+    status: "complete",
+    featured: false
   }
 ]);
