@@ -1,0 +1,213 @@
+/* Afterimage — artwork chrome. Scoped to .afx. Quiet, photographic: warm black,
+   silver-white type, no glow effects on the interface itself. */
+
+.afx {
+  --afx-ink: rgba(236, 232, 224, 0.92);
+  --afx-dim: rgba(236, 232, 224, 0.56);
+  --afx-line: rgba(236, 232, 224, 0.18);
+  position: relative;
+  overflow: hidden;
+  background: #090807;
+  color: var(--afx-ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.afx[data-mode="full"] { position: fixed; inset: 0; }
+
+.afx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: pan-y;
+  cursor: default;
+}
+.afx[data-state="open"] .afx-canvas { touch-action: none; cursor: none; }
+.afx[data-mode="full"] .afx-canvas { touch-action: none; }
+.afx-canvas:focus-visible { box-shadow: inset 0 0 0 2px rgba(236, 232, 224, 0.5); }
+
+/* a saved exposure, dim, behind the closed shutter (embedded page only) */
+.afx-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+.afx:not([data-state="arrive"]) .afx-poster { opacity: 0; visibility: hidden; transition: opacity 600ms ease, visibility 0s linear 600ms; }
+.afx[data-state="arrive"] .afx-arrive { background: radial-gradient(closest-side, rgba(9, 8, 7, 0.62), rgba(9, 8, 7, 0) 100%) center / min(560px, 90%) 260px no-repeat; }
+
+/* the light's position: a small, faint ring (no trail) */
+.afx-lamp {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 232, 224, 0.32);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+.afx-lamp.is-on { opacity: 1; }
+
+.afx-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  color: var(--afx-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  background: rgba(20, 18, 16, 0.5);
+  border: 1px solid var(--afx-line);
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.afx-btn:hover { background: rgba(40, 36, 32, 0.7); border-color: rgba(236, 232, 224, 0.34); }
+.afx-btn:focus-visible { outline: 2px solid rgba(236, 232, 224, 0.85); outline-offset: 3px; }
+.afx-btn--solid { color: #141210; background: rgba(236, 232, 224, 0.92); border-color: transparent; }
+.afx-btn--solid:hover { background: #fff; border-color: transparent; }
+.afx-btn--quiet { min-height: 34px; padding: 0 14px; font-size: 13px; color: var(--afx-dim); }
+.afx-btn--quiet:hover { color: var(--afx-ink); }
+
+.afx-status {
+  position: absolute;
+  left: clamp(14px, 2.4vw, 28px);
+  top: clamp(12px, 2.2vw, 24px);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--afx-dim);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.afx[data-state="open"] .afx-status,
+.afx[data-state="closed"] .afx-status { opacity: 1; }
+.afx-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(236, 232, 224, 0.28); }
+.afx[data-state="open"] .afx-dot { background: #f0e6d6; animation: afx-breathe 2.4s ease-in-out infinite; }
+@keyframes afx-breathe { 50% { opacity: 0.35; } }
+
+.afx-top {
+  position: absolute;
+  right: clamp(12px, 2.2vw, 24px);
+  top: clamp(8px, 1.8vw, 20px);
+  display: flex;
+  gap: 8px;
+}
+
+.afx-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(84px, 16%, 140px);
+  margin: 0;
+  text-align: center;
+  font-size: clamp(15px, 1.4vw, 18px);
+  letter-spacing: 0.08em;
+  color: var(--afx-dim);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.afx-hint.is-on { opacity: 1; }
+
+.afx-arrive {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  transition: opacity 500ms ease, visibility 0s linear 500ms;
+}
+.afx:not([data-state="arrive"]) .afx-arrive { opacity: 0; visibility: hidden; pointer-events: none; }
+.afx-title { margin: 0; font-size: clamp(30px, 4.6vw, 56px); font-weight: 400; letter-spacing: 0.02em; color: var(--afx-ink); }
+.afx-sub { margin: 0 0 14px; font-size: clamp(15px, 1.5vw, 18px); color: var(--afx-dim); letter-spacing: 0.02em; }
+
+.afx-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(14px, 3vw, 30px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+.afx-bar .afx-btn { display: none; }
+.afx[data-state="open"] .afx-bar [data-act="close"],
+.afx[data-state="closed"] .afx-bar [data-act="save"],
+.afx[data-state="closed"] .afx-bar [data-act="again"],
+.afx[data-state="closed"] .afx-bar [data-act="new"] { display: inline-flex; }
+.afx[data-state="open"] .afx-bar [data-act="close"] { color: var(--afx-ink); background: rgba(20, 18, 16, 0.5); border-color: var(--afx-line); }
+
+.afx-live, .afx-keys {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.afx-narrow { display: none; }
+
+.afx-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: var(--afx-dim);
+  font-size: 15px;
+}
+.afx-fallback img { max-width: min(720px, 100%); max-height: 70%; object-fit: contain; }
+
+@media (max-width: 480px) {
+  .afx-wide { display: none; }
+  .afx-narrow { display: inline; }
+  .afx-btn { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+  .afx-bar { gap: 8px; }
+  .afx-status { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afx *, .afx-lamp, .afx-hint, .afx-arrive, .afx-status { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Afterimage — prototype A: pointer exposure (tuning)</title>
+  <meta name="robots" content="noindex">
+  <script src="../../../../site-lock.js"></script>
+  <link rel="stylesheet" href="../interactive/afterimage.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #090807; overflow: hidden; }
+    .hud { position: fixed; left: 12px; bottom: 12px; z-index: 5; margin: 0; padding: 8px 10px; font: 12px/1.5 ui-monospace, Menlo, monospace;
+      color: rgba(236,232,224,.7); background: rgba(0,0,0,.55); border-radius: 8px; pointer-events: none; white-space: pre; }
+  </style>
+</head>
+<body>
+  <!-- Prototype A (development record, not linked from the portfolio): the pointer
+       exposure engine alone, with a readout of the light's speed, how long it has
+       stayed, and the exposure under it. Used to tune speed / stillness /
+       repetition / decay before any shutter or layering existed. -->
+  <main id="afterimage" aria-label="Afterimage prototype A"></main>
+  <pre class="hud" aria-hidden="true"></pre>
+  <script src="../interactive/engine.js"></script>
+  <script src="../interactive/afterimage.js"></script>
+  <script>
+    var af = Afterimage.mount(document.getElementById("afterimage"), { mode: "full" });
+    var hud = document.querySelector(".hud"), last = { x: 0, y: 0 };
+    af.open();
+    af.canvas.addEventListener("pointermove", function (e) { last = { x: e.clientX, y: e.clientY }; });
+    setInterval(function () {
+      var s = af.state(), e = af.sample(last.x, last.y);
+      hud.textContent = "light " + (s.present ? "on " : "off") + "   still " + s.dwell.toFixed(1) + " s\n" +
+        "exposure under light  trail " + e[0].toFixed(2) + "  presence " + e[1].toFixed(2) + "\n" +
+        "open " + s.open.toFixed(1) + " s   sim " + s.sim.join("×");
+    }, 120);
+  </script>
+</body>
+</html>

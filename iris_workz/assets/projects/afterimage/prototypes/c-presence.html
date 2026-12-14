@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Afterimage — prototype C: presence over time (camera, experimental)</title>
+  <meta name="robots" content="noindex">
+  <script src="../../../../site-lock.js"></script>
+  <link rel="stylesheet" href="../interactive/afterimage.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #090807; overflow: hidden; }
+    .cam { position: fixed; left: 50%; top: clamp(12px, 2.2vw, 24px); transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font: 12.5px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; color: rgba(236,232,224,.56); text-align: center; max-width: min(520px, 80vw); }
+    .cam button { font: inherit; font-size: 13px; color: rgba(236,232,224,.92); background: rgba(20,18,16,.5); border: 1px solid rgba(236,232,224,.18); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+    .cam p { margin: 0; }
+  </style>
+</head>
+<body>
+  <!-- Prototype C (development record, not linked from the portfolio).
+       The camera is not shown. Each frame is reduced to 96×72 grey values in
+       this page; from them it keeps a short memory of where something moved.
+       Where something moved and has now gone still, exposure accumulates; the
+       unmoving room never exposes. Nothing is recorded, stored or sent: frames
+       are read into a canvas, compared with the previous one and dropped.
+       It has not been tested with a real body; see the case study notes. -->
+  <main id="afterimage" aria-label="Afterimage prototype C"></main>
+  <div class="cam">
+    <button type="button" data-cam>Use camera (experimental)</button>
+    <p data-cam-note>Camera input is processed locally in your browser and is not recorded or uploaded.</p>
+  </div>
+  <script src="../interactive/engine.js"></script>
+  <script src="../interactive/afterimage.js"></script>
+  <script>
+    (function () {
+      var af = Afterimage.mount(document.getElementById("afterimage"), { mode: "full" });
+      var btn = document.querySelector("[data-cam]"), note = document.querySelector("[data-cam-note]");
+      var CW = 96, CH = 72, video, ctx, prev = null, hist = new Float32Array(CW * CH), out = new Uint8Array(CW * CH), tex = null, stream = null;
+      window.__cam = { frames: 0, active: false };
+
+      function stop() {
+        if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+        stream = null; af.extra = null; window.__cam.active = false; btn.textContent = "Use camera (experimental)";
+      }
+
+      btn.addEventListener("click", function () {
+        if (stream) { stop(); return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { note.textContent = "No camera here. The field still answers to the pointer."; return; }
+        navigator.mediaDevices.getUserMedia({ video: { width: 160, height: 120, facingMode: "user" }, audio: false }).then(function (s) {
+          stream = s; video = document.createElement("video"); video.muted = true; video.playsInline = true; video.srcObject = s; video.play();
+          var c = document.createElement("canvas"); c.width = CW; c.height = CH; ctx = c.getContext("2d", { willReadFrequently: true });
+          var gl = af.engine.gl; tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, CW, CH, 0, gl.RED, gl.UNSIGNED_BYTE, out);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          af.extra = presence; window.__cam.active = true; btn.textContent = "Stop camera";
+          if (af.state().state !== "open") af.open();
+        }).catch(function () { note.textContent = "Camera not available. The field still answers to the pointer."; });
+      });
+
+      // body presence -> exposure. Called by the artwork each frame while the shutter is open.
+      function presence(engine, dt) {
+        if (!video || video.readyState < 2) return;
+        ctx.drawImage(video, 0, 0, CW, CH);
+        var d = ctx.getImageData(0, 0, CW, CH).data, g = new Float32Array(CW * CH);
+        for (var i = 0; i < CW * CH; i++) g[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255;
+        var kH = Math.exp(-dt / 6);   // memory of where the body moved (~6 s)
+        for (i = 0; i < CW * CH; i++) {
+          var m = prev ? Math.abs(g[i] - prev[i]) : 0;
+          var moving = Math.min(1, Math.max(0, (m - 0.035) / 0.08));
+          hist[i] = Math.max(hist[i] * kH, moving);
+          // was here recently, is still now -> accumulates
+          var v = hist[i] * (1 - moving);
+          out[i] = Math.min(255, v * 255);
+        }
+        prev = g;
+        var gl = engine.gl;
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, CW, CH, gl.RED, gl.UNSIGNED_BYTE, out);
+        engine.depositTexture(tex, 0.55 * dt);
+        window.__cam.frames++;
+      }
+      window.addEventListener("pagehide", stop);
+    })();
+  </script>
+</body>
+</html>
