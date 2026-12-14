@@ -51,6 +51,8 @@
   function release() {
     if (!contact) return;
     contact = null;
+    // explanation follows the first release (presentation only; model untouched)
+    canvas.closest('.um-encounter')?.classList.add('is-touched');
     until = performance.now() + (reduced.matches ? 420 : 3600);
   }
   function move(event) {

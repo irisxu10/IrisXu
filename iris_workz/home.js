@@ -13,10 +13,12 @@
   // year · category. Projects render in archiveOrder; style.css gives each
   // archiveSize a fixed span of the 12-column grid (large 6, tall 3,
   // support 4), so the mosaic packs in plain DOM order — no per-project
-  // placement and no script-driven layout.
+  // placement and no script-driven layout. "flagship" fills a whole row:
+  // the image, and beside it a short visible text panel instead of the
+  // caption (category · year, title, description, method, View project).
   // ---------------------------------------------------------------------
 
-  var ARCHIVE_SIZES = ["large", "tall", "support"];
+  var ARCHIVE_SIZES = ["large", "tall", "support", "flagship"];
   var ARCHIVE_FOCUS = { top: "50% 0%", bottom: "50% 100%", left: "0% 50%", right: "100% 50%" };
   var DEFAULT_RATIO = "4/3";
 
@@ -113,6 +115,50 @@
     return caption;
   }
 
+  // Flagship panel: the same one link, with its text visible beside the
+  // image. The description doubles as the link's accessible description.
+  function createFlagshipPanel(project) {
+    var panel = document.createElement("span");
+    panel.className = "project-window-panel";
+
+    var labelParts = [project.category, project.year].filter(Boolean);
+    if (labelParts.length) {
+      var label = document.createElement("span");
+      label.className = "project-window-label";
+      label.textContent = labelParts.join(" · ");
+      panel.appendChild(label);
+    }
+
+    var title = document.createElement("h3");
+    title.className = "project-window-title";
+    title.id = "project-title-" + project.id;
+    title.textContent = project.title;
+    panel.appendChild(title);
+
+    if (project.description) {
+      var desc = document.createElement("span");
+      desc.className = "project-window-summary";
+      desc.id = "project-description-" + project.id;
+      desc.textContent = project.description;
+      panel.appendChild(desc);
+    }
+
+    if (project.method) {
+      var method = document.createElement("span");
+      method.className = "project-window-method";
+      method.textContent = project.method;
+      panel.appendChild(method);
+    }
+
+    var cue = document.createElement("span");
+    cue.className = "project-window-cue";
+    cue.setAttribute("aria-hidden", "true");
+    cue.textContent = "View project →";
+    panel.appendChild(cue);
+
+    return panel;
+  }
+
   // One link per project: image and caption are both inside it.
   function createProjectLink(project) {
     var destination = project.destination || {};
@@ -137,7 +183,7 @@
     }
 
     link.appendChild(createProjectMedia(project));
-    link.appendChild(createProjectCaption(project));
+    link.appendChild(getArchiveSize(project) === "flagship" ? createFlagshipPanel(project) : createProjectCaption(project));
     return link;
   }
 

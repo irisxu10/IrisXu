@@ -14,9 +14,14 @@
 // archiveOrder (optional) — position in the homepage Archive, separate
 //   from order (the project's own sequence). Entries without it follow,
 //   selected work first, then other work, each by order.
-// archiveSize (optional) — "large" | "tall" | "support": the project's
-//   piece in the Archive mosaic (style.css gives each a fixed number of
-//   the 12 columns: 6, 3 and 4). Defaults to "support".
+// archiveSize (optional) — "large" | "tall" | "support" | "flagship": the
+//   project's piece in the Archive mosaic (style.css gives each a fixed
+//   number of the 12 columns: 6, 3 and 4). "flagship" takes a full row:
+//   the image across 8 columns and a short text panel across 4, built
+//   from category · year, title, description, method and a View project
+//   cue. Any record can use it; keep it to one at a time. Defaults to
+//   "support".
+// method (optional) — a short method line shown in the flagship panel.
 // archiveRatio (optional) — the Archive image's aspect ratio as "w/h".
 //   The mosaic expects 3/2 for large, 3/4 for tall and 4/3 for support,
 //   and homepage images are exported at those ratios. Defaults to "4/3".
@@ -292,5 +297,39 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     tier: "other",
     status: "complete",
     featured: false
+  },
+  {
+    order: 9,
+    id: "unknown-materials",
+    archiveOrder: 0,
+    archiveSize: "flagship",
+    archiveRatio: "16/9",
+    title: "Unknown Materials",
+    shortTitle: "Unknown Materials",
+    year: "2026–2027",
+    category: "Ongoing thesis",
+    method: "Research through making",
+    section: "mdp",
+    lenses: ["materials", "systems", "interfaces"],
+    keywords: ["research through making", "material behaviour", "interpretation", "expectation", "TouchDesigner"],
+    tools: ["TouchDesigner", "Arduino", "NFC", "JavaScript"],
+    description: "Five physical specimens, each linked to a computational material: an ongoing study of how people form interpretations and expectations of materials they cannot yet name.",
+    preview: {
+      type: "image",
+      src: "assets/projects/unknown-materials/archive/homepage-hero-flagship.jpg",
+      alt: "Five numbered digital materials, each inside a clear sphere on the installation's black screen, above the five clear glass specimen vessels resting on silver mesh beside the laptop and reader"
+    },
+    thumbnail: {
+      src: "assets/projects/unknown-materials/archive/homepage-hero-flagship.jpg",
+      alt: "Five numbered digital materials, each inside a clear sphere on the installation's black screen, above the five clear glass specimen vessels resting on silver mesh beside the laptop and reader"
+    },
+    destination: {
+      href: "mdp/thesis.html",
+      external: false
+    },
+    secondaryLinks: [],
+    accent: "thesis",
+    status: "ongoing",
+    featured: true
   }
 ]);
