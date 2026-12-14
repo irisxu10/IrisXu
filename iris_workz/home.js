@@ -6,165 +6,138 @@
 // behavior — that belongs to sketch.js / ball.js and later phases.
 
 (function () {
-  // Minimal bubble prototype (visibility-first rebuild). index/year/lenses/
-  // secondaryLinks are intentionally not rendered here at all — the prior
-  // attempt hid them with .visually-hidden and still left the project area
-  // looking blank because the bubble itself wasn't rendering; this pass
-  // has exactly one job, getting six real circular bubbles on screen, so
-  // there is nothing else in the markup to introduce ambiguity. Their data
-  // stays untouched in project-data.js.
-  function createBubbleMedia(project) {
-    var mediaWrap = document.createElement("span");
-    mediaWrap.className = "project-bubble-media";
+  // ---------------------------------------------------------------------
+  // Archive — editorial project windows (Portfolio 2027)
+  //
+  // Each project is an image with a small caption underneath: title, then
+  // year · category. Projects render in archiveOrder; style.css gives each
+  // archiveSize a fixed span of the 12-column grid (large 6, tall 3,
+  // support 4), so the mosaic packs in plain DOM order — no per-project
+  // placement and no script-driven layout.
+  // ---------------------------------------------------------------------
 
-    var preview = project.preview || {};
+  var ARCHIVE_SIZES = ["large", "tall", "support"];
+  var ARCHIVE_FOCUS = { top: "50% 0%", bottom: "50% 100%", left: "0% 50%", right: "100% 50%" };
+  var DEFAULT_RATIO = "4/3";
 
-    if (preview.type === "video") {
-      var video = document.createElement("video");
-      video.src = preview.src;
-      video.muted = true;
-      video.setAttribute("playsinline", "");
-      video.setAttribute("preload", "metadata");
-      if (preview.alt) {
-        video.setAttribute("aria-label", preview.alt);
+  function getArchiveSize(project) {
+    if (ARCHIVE_SIZES.indexOf(project.archiveSize) !== -1) {
+      return project.archiveSize;
+    }
+    return "support";
+  }
+
+  // "w/h" → { css: "w / h", value: w/h }. Anything else falls back to 4/3.
+  function getArchiveRatio(project) {
+    var match = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/.exec(project.archiveRatio || DEFAULT_RATIO);
+    if (!match || !(+match[1] > 0) || !(+match[2] > 0)) {
+      match = [null, "4", "3"];
+    }
+    return { css: match[1] + " / " + match[2], value: match[1] / match[2] };
+  }
+
+  function getArchiveImage(project) {
+    var thumb = project.thumbnail;
+    if (thumb && thumb.src) {
+      return { type: thumb.type || "image", src: thumb.src, alt: thumb.alt || "" };
+    }
+    return project.preview || {};
+  }
+
+  function createProjectMedia(project) {
+    var media = document.createElement("span");
+    media.className = "project-window-media";
+    media.style.aspectRatio = getArchiveRatio(project).css;
+
+    var image = getArchiveImage(project);
+    var el = null;
+
+    if (image.type === "video") {
+      el = document.createElement("video");
+      el.src = image.src;
+      el.muted = true;
+      el.setAttribute("playsinline", "");
+      el.setAttribute("preload", "metadata");
+      el.setAttribute("aria-hidden", "true");
+    } else if (image.src) {
+      el = document.createElement("img");
+      el.src = image.src;
+      // The caption below names the project; the image is described by
+      // its alt text for anyone who cannot see it.
+      el.alt = image.alt || "";
+      el.loading = "lazy";
+      el.decoding = "async";
+    }
+
+    if (el) {
+      if (ARCHIVE_FOCUS[project.archiveFocus]) {
+        el.style.objectPosition = ARCHIVE_FOCUS[project.archiveFocus];
       }
-      mediaWrap.appendChild(video);
-    } else if (preview.type === "image") {
-      var img = document.createElement("img");
-      img.src = preview.src;
-      img.alt = preview.alt || "";
-      img.loading = "lazy";
-      mediaWrap.appendChild(img);
+      media.appendChild(el);
     }
 
-    return mediaWrap;
+    return media;
   }
 
-  // H3.2: minimal year/keyword row — no new data fields, everything here
-  // already exists in project-data.js (year, keywords, lenses), just not
-  // rendered until now. Falls back to lenses only when keywords is empty,
-  // and never shows more than two terms total. Returns null (rendering
-  // nothing) when neither a year nor any terms are present, rather than
-  // inventing placeholder content.
-  function createBubbleMeta(project) {
-    var year = project.year;
-    var terms = (project.keywords && project.keywords.length ? project.keywords : project.lenses) || [];
-    terms = terms.slice(0, 2);
-
-    if (!year && terms.length === 0) {
-      return null;
-    }
-
-    var meta = document.createElement("span");
-    meta.className = "project-bubble-meta";
-
-    if (year) {
-      var yearEl = document.createElement("span");
-      yearEl.className = "project-bubble-year";
-      yearEl.textContent = year;
-      meta.appendChild(yearEl);
-    }
-
-    if (year && terms.length) {
-      var separator = document.createElement("span");
-      separator.className = "project-bubble-meta-separator";
-      separator.setAttribute("aria-hidden", "true");
-      separator.textContent = "·";
-      meta.appendChild(separator);
-    }
-
-    if (terms.length) {
-      var keywordsWrap = document.createElement("span");
-      keywordsWrap.className = "project-bubble-keywords";
-      terms.forEach(function (term) {
-        var keywordEl = document.createElement("span");
-        keywordEl.className = "project-bubble-keyword";
-        keywordEl.textContent = term;
-        keywordsWrap.appendChild(keywordEl);
-      });
-      meta.appendChild(keywordsWrap);
-    }
-
-    return meta;
+  function formatTerm(term) {
+    return term ? term.charAt(0).toUpperCase() + term.slice(1) : "";
   }
 
-  // The title/description are real headings/paragraphs (h3/p), not spans —
-  // each project's stable id (from project-data.js) becomes its element
-  // IDs, which createBubbleLink below wires to the anchor via
-  // aria-labelledby/aria-describedby instead of a generic aria-label.
-  // h3 because the homepage's new identity layer (Part 5/6) introduced a
-  // page h1 and demoted "Floating Archive" to h2 — these titles are its
-  // subordinate project entries, not sibling sections.
-  // H3.2: the description stays in the DOM (aria-describedby still points
-  // to it) but is now visually-hidden — the visible hover hierarchy is
-  // title -> year/keywords, keeping the bubble image-led rather than a
-  // circular text card; the fuller description remains available to
-  // assistive technology exactly as before.
-  function createBubbleOverlay(project) {
-    var overlay = document.createElement("span");
-    overlay.className = "project-bubble-overlay";
+  function createProjectCaption(project) {
+    var caption = document.createElement("span");
+    caption.className = "project-window-caption";
 
     var title = document.createElement("h3");
-    title.className = "project-bubble-title";
+    title.className = "project-window-title";
     title.id = "project-title-" + project.id;
     title.textContent = project.title;
-    overlay.appendChild(title);
+    caption.appendChild(title);
 
-    var meta = createBubbleMeta(project);
-    if (meta) {
-      overlay.appendChild(meta);
+    var category = project.category || formatTerm((project.keywords || project.lenses || [])[0]);
+    var metaParts = [project.year, category].filter(Boolean);
+    if (metaParts.length) {
+      var meta = document.createElement("span");
+      meta.className = "project-window-meta";
+      meta.textContent = metaParts.join(" · ");
+      caption.appendChild(meta);
     }
 
     if (project.description) {
-      var desc = document.createElement("p");
-      desc.className = "project-bubble-description visually-hidden";
+      var desc = document.createElement("span");
+      desc.className = "visually-hidden";
       desc.id = "project-description-" + project.id;
       desc.textContent = project.description;
-      overlay.appendChild(desc);
+      caption.appendChild(desc);
     }
 
-    return overlay;
+    return caption;
   }
 
-  // The bubble anchor is the single primary link — shell, media, and
-  // overlay are its direct children, with no intermediate wrapper. (Two
-  // prior attempts collapsed to invisible because a wrapper between the
-  // link and its layers had no explicit size; see the style.css comment
-  // on .project-bubble for the full sizing-chain explanation.)
-  function createBubbleLink(project) {
+  // One link per project: image and caption are both inside it.
+  function createProjectLink(project) {
     var destination = project.destination || {};
     var link = document.createElement("a");
-    link.className = "project-bubble";
+    link.className = "project-window";
     link.href = destination.href;
+    link.setAttribute("aria-labelledby", "project-title-" + project.id);
 
-    var describedBy = "project-description-" + project.id;
+    var describedBy = project.description ? "project-description-" + project.id : "";
     if (destination.external) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-
-      var externalId = "project-external-" + project.id;
       var externalIndicator = document.createElement("span");
       externalIndicator.className = "visually-hidden";
-      externalIndicator.id = externalId;
+      externalIndicator.id = "project-external-" + project.id;
       externalIndicator.textContent = "Opens in a new tab";
       link.appendChild(externalIndicator);
-
-      describedBy += " " + externalId;
+      describedBy = (describedBy + " " + externalIndicator.id).trim();
     }
-
-    link.setAttribute("aria-labelledby", "project-title-" + project.id);
-    if (project.description) {
+    if (describedBy) {
       link.setAttribute("aria-describedby", describedBy);
     }
 
-    var shell = document.createElement("span");
-    shell.className = "project-bubble-shell";
-    shell.setAttribute("aria-hidden", "true");
-    link.appendChild(shell);
-
-    link.appendChild(createBubbleMedia(project));
-    link.appendChild(createBubbleOverlay(project));
-
+    link.appendChild(createProjectMedia(project));
+    link.appendChild(createProjectCaption(project));
     return link;
   }
 
@@ -172,17 +145,21 @@
     var li = document.createElement("li");
     li.className = "project-archive-item";
     li.dataset.projectId = project.id;
+    li.dataset.projectTier = getProjectTier(project);
+    li.dataset.archiveSize = getArchiveSize(project);
 
     var article = document.createElement("article");
     article.className = "project-entry";
     article.dataset.accent = project.accent || "";
-
-    article.appendChild(createBubbleLink(project));
+    article.appendChild(createProjectLink(project));
 
     li.appendChild(article);
     return li;
   }
 
+  // Portfolio 2027: one unified Archive, in archiveOrder. Work without an
+  // archiveOrder follows: selected first, then other, each by order.
+  // Hidden work is skipped.
   function renderArchive() {
     var root = document.getElementById("project-archive-root");
     if (!root) {
@@ -199,19 +176,12 @@
     var list = document.createElement("ol");
     list.className = "project-archive-list";
 
-    var selected = getProjectsByTier(projects, "selected");
-    var other = getProjectsByTier(projects, "other");
+    var visible = getProjectsByTier(projects, "selected").concat(getProjectsByTier(projects, "other"));
+    var placed = visible.filter(function (project) { return isFinite(project.archiveOrder); })
+      .sort(function (a, b) { return a.archiveOrder - b.archiveOrder; });
+    visible = placed.concat(visible.filter(function (project) { return !isFinite(project.archiveOrder); }));
 
-    // The bubble field is hand-composed for exactly six positions (see the
-    // nth-child rules in style.css). Any selected project beyond six is
-    // shown in Other Work instead of breaking that composition.
-    if (selected.length > MAX_SELECTED_BUBBLES) {
-      console.warn("home.js: " + selected.length + " projects have tier \"selected\"; only " + MAX_SELECTED_BUBBLES + " fit the bubble field. The rest are listed under Other Work.");
-      other = selected.slice(MAX_SELECTED_BUBBLES).concat(other);
-      selected = selected.slice(0, MAX_SELECTED_BUBBLES);
-    }
-
-    selected.forEach(function (project) {
+    visible.forEach(function (project) {
       try {
         list.appendChild(createProjectEntry(project));
       } catch (err) {
@@ -220,16 +190,11 @@
     });
 
     root.appendChild(list);
-
-    renderOtherWork(other);
   }
 
-  var MAX_SELECTED_BUBBLES = 6;
-
-  // Portfolio 2027: tier is "selected" (bubble field), "other" (simple
-  // Other Work list) or "hidden" (not shown). Records without a tier keep
-  // their old behaviour: featured === false means hidden, otherwise
-  // selected.
+  // tier is "selected", "other" or "hidden" (not shown). Records without
+  // a tier keep their old behaviour: featured === false means hidden,
+  // otherwise selected.
   function getProjectTier(project) {
     if (project.tier) return project.tier;
     return project.featured === false ? "hidden" : "selected";
@@ -244,85 +209,6 @@
       .sort(function (a, b) {
         return a.order - b.order;
       });
-  }
-
-  // Other Work: a plain responsive list below the bubble field. No
-  // floating, no per-item placement, no physics. Renders nothing at all
-  // when there are no "other" projects.
-  function renderOtherWork(projects) {
-    var root = document.getElementById("other-work-root");
-    if (!root || !projects.length) {
-      return;
-    }
-
-    var heading = document.createElement("h3");
-    heading.className = "other-work-heading";
-    heading.id = "other-work-title";
-    heading.textContent = "Other Work";
-    root.appendChild(heading);
-    root.setAttribute("aria-labelledby", "other-work-title");
-
-    var list = document.createElement("ul");
-    list.className = "other-work-list";
-
-    projects.forEach(function (project) {
-      try {
-        list.appendChild(createOtherWorkItem(project));
-      } catch (err) {
-        console.error("home.js: failed to render Other Work entry" + (project && project.id ? " \"" + project.id + "\"" : "") + ".", err);
-      }
-    });
-
-    root.appendChild(list);
-    root.hidden = false;
-  }
-
-  function createOtherWorkItem(project) {
-    var destination = project.destination || {};
-    var li = document.createElement("li");
-    li.className = "other-work-item";
-
-    var link = document.createElement("a");
-    link.className = "other-work-link";
-    link.href = destination.href;
-
-    var thumb = project.thumbnail || project.preview;
-    if (thumb && thumb.src && thumb.type !== "video") {
-      var media = document.createElement("span");
-      media.className = "other-work-media";
-      var img = document.createElement("img");
-      img.src = thumb.src;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      media.appendChild(img);
-      link.appendChild(media);
-    }
-
-    var title = document.createElement("span");
-    title.className = "other-work-title";
-    title.textContent = project.title;
-    link.appendChild(title);
-
-    var metaParts = [project.year, project.category].filter(Boolean);
-    if (metaParts.length) {
-      var meta = document.createElement("span");
-      meta.className = "other-work-meta";
-      meta.textContent = metaParts.join(" · ");
-      link.appendChild(meta);
-    }
-
-    if (destination.external) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      var note = document.createElement("span");
-      note.className = "visually-hidden";
-      note.textContent = " (opens in a new tab)";
-      link.appendChild(note);
-    }
-
-    li.appendChild(link);
-    return li;
   }
 
   // Renders the three primary navigation bubbles (Archive / About /

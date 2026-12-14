@@ -1,170 +1,335 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <script src="../site-lock.js"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONO Project</title>
-  <link rel="stylesheet" href="../style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONO — Iris Xiaomeng Xu</title>
+  <meta name="description" content="CONO, a mobile app concept for coffee lovers and professionals: log a brew, see it become an image, look back on it later. Research, user flow and interface design — an individual interaction-design project, ArtCenter, Spring 2025.">
+  <link rel="preload" href="../assets/projects/cono/font/Urbanist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/projects/cono/page/cono.css">
 </head>
 
-<body class="project-detail-page" data-project-accent="cono">
+<body class="project-detail-page cn-page" data-project-accent="cono">
   <header></header>
 
-  <main class="project-detail-main">
+  <main class="project-detail-main cn">
 
     <a class="project-detail-back" href="../index.html#floating-archive">&larr; Back to Archive</a>
 
-    <section class="project-detail-hero">
-      <p class="project-detail-kicker">2025</p>
-      <h1 class="project-detail-title">CONO</h1>
-      <div class="project-detail-summary">
-        <p>
-          CONO is a thoughtfully crafted app for coffee lovers and professionals — a place to belong, for those whose days begin with coffee and stories. Inspired by friends who see brewing coffee not just as a daily habit but as a personal ritual, CONO provides a space to log, reflect, and share.
-        </p>
-        <p>
-          Whether you're behind the bar or at home, CONO helps you document your brews and revisit your journey — not just through data, but through memories, visuals, and emotions. It's designed for those who care about the quiet details: the flavor of a single origin, the method of brewing, the feeling behind a cup.
-        </p>
-        <p>
-          By combining flexible journaling tools, a searchable log system, and a welcoming community space, CONO turns fragmented notes into meaningful reflections. It honors both the routine and the creative expression behind every brew — and offers a space to grow, one cup at a time.
-        </p>
-      </div>
-      <figure class="project-detail-figure project-detail-figure--hero">
-        <img src="../assets/CONO.png" alt="CONO coffee-journaling app case-study presentation slide, showing the app icon alongside phone interface-screen mockups" />
-      </figure>
-    </section>
-
-    <section class="project-detail-chapter" aria-labelledby="cono-chapter-overview">
-      <h2 id="cono-chapter-overview">Project Overview</h2>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Overview</h3>
-        <div class="project-detail-media-grid project-detail-media-grid--pair">
-          <figure class="project-detail-figure">
-            <img src="../assets/CN1.jpg" alt="CONO cover slide: Welcome to CONO, an app for coffee lovers and professionals, shown with onboarding and home-screen phone mockups" />
-          </figure>
-          <figure class="project-detail-figure">
-            <img src="../assets/CN2.jpg" alt="CONO case study table of contents: About CONO, Problem Space, Interviews, Persona, HMW Statement, Competitive Analysis, Feature Prioritization, Design Process, and Final Design" />
-          </figure>
+    <!-- 01 · HERO ================================================================ -->
+    <section class="cn-hero" aria-labelledby="cn-title">
+      <div class="cn-hero-text">
+        <div class="cn-hero-intro">
+          <p class="cn-label">Interaction design · Spring 2025</p>
+          <h1 class="cn-title" id="cn-title">CONO</h1>
+          <p class="cn-lede">A mobile app for coffee lovers and professionals: a quiet space to log each brew, see it turned into an image, and look back on it later.</p>
+        </div>
+        <div class="cn-hero-meta">
+          <dl class="cn-facts">
+            <div><dt>Context</dt><dd>IXD 1, ArtCenter College of Design</dd></div>
+            <div><dt>Role</dt><dd>Individual project: research, flow, interface design, clickable prototype</dd></div>
+            <div><dt>Research</dt><dd>Three interviews, a review of existing tools, one persona</dd></div>
+            <div><dt>Output</dt><dd>Mobile app screens and a clickable prototype</dd></div>
+          </dl>
+          <p class="cn-jumps">
+            <a class="cn-jump cn-jump--solid" href="#cn-walk-title">Walk through the app</a>
+            <a class="cn-jump" href="#cn-research-title">Research</a>
+          </p>
         </div>
       </div>
 
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">About CONO</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN3.jpg" alt="About CONO slide describing the app as a quiet space to log brews, reflect, and connect with a coffee community, shown with home-screen phone mockups" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="project-detail-chapter" aria-labelledby="cono-chapter-understanding">
-      <h2 id="cono-chapter-understanding">Understanding the Product</h2>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Problem Space</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN4.jpg" alt="Problem Space slide listing coffee lovers' needs alongside three photos of a handwritten brew notebook, tasting cards, and a spiral log book" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Interviews</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN5.jpg" alt="Interviews slide profiling three coffee drinkers — Dyna, a flavor-focused enthusiast; Song, a specialty shop owner; and Chao, a certified bean roaster" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Persona</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN6.jpg" alt="Persona slide introducing Irina, a barista and graduate student, with her habits, goals, and needs for logging and reflecting on brews" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">HMW</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN7.jpg" alt="How Might We statement: combining flexible journaling, a searchable record system, and a gentle community space to transform coffee note-taking" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Competitive Analysis</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN8.jpg" alt="Competitive analysis slide comparing HiCoffee, the Caffeine App, and handwritten notebooks against CONO's approach" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="project-detail-chapter" aria-labelledby="cono-chapter-development">
-      <h2 id="cono-chapter-development">Design Development</h2>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Feature Prioritization</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN9.jpg" alt="Feature prioritization matrix sorting CONO's features into Must Have, Will Have, Could Have, and Wouldn't Have categories" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Design Process</h3>
-        <figure class="project-detail-figure project-detail-figure--wide">
-          <img src="../assets/CN10.jpg" alt="Design process slide showing CONO's purple color palette, the Urbanist typeface, and its icon set" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="project-detail-chapter" aria-labelledby="cono-chapter-final">
-      <h2 id="cono-chapter-final">Final Design</h2>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">On Boarding</h3>
-        <figure class="project-detail-figure">
-          <img src="../assets/CN11.jpg" alt="Final design, Onboarding: three phone screens introducing CONO's Capture Every Cup, Reflect on Your Journey, and Connect with Others screens" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Log New Brew</h3>
-        <figure class="project-detail-figure">
-          <img src="../assets/CN12.jpg" alt="Final design, Log New Brew: three phone screens for starting a new coffee journey, from the home dashboard to brew details" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Profile</h3>
-        <figure class="project-detail-figure">
-          <img src="../assets/CN13.jpg" alt="Final design, Profile: three phone screens for viewing and editing a CONO profile and account settings" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Community</h3>
-        <figure class="project-detail-figure">
-          <img src="../assets/CN14.jpg" alt="Final design, Community: three phone screens showing the CONO community feed and shared brewing tutorials" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Share</h3>
-        <figure class="project-detail-figure">
-          <img src="../assets/CN15.jpg" alt="Final design, Share: three phone screens for selecting photos, writing a post, and publishing a shared brew" />
-        </figure>
-      </div>
-
-      <div class="project-detail-item">
-        <h3 class="project-detail-item-label">Records</h3>
-        <figure class="project-detail-figure">
-          <img src="../assets/CN16.jpg" alt="Final design, Records: three phone screens for browsing a coffee calendar and reviewing past brew records" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="project-detail-chapter" aria-labelledby="cono-chapter-notes">
-      <h2 id="cono-chapter-notes">Designer Notes</h2>
-      <figure class="project-detail-figure project-detail-figure--wide">
-        <img src="../assets/CN17.jpg" alt="Designer notes reflecting on CONO as a space to hold coffee stories through data, feelings, visuals, and memory" />
+      <figure class="cn-hero-stage">
+        <div class="cn-hero-screens">
+          <img class="cn-screen" src="../assets/projects/cono/ui/home.png" width="440" height="956" alt="CONO home screen: a Good Morning greeting, a Log Your Brew button, cards for the visualization and photo album, a six-day streak, and links to saved recipes, records and the community">
+          <img class="cn-screen" src="../assets/projects/cono/ui/log-brew.png" width="440" height="956" alt="Log a New Journey form: date, favourite and tags, a row of brewing-method icons, bean information with origin, process and roast level, brewing parameters and flavor">
+          <img class="cn-screen" src="../assets/projects/cono/ui/record-visual.png" width="440" height="956" alt="A saved record dated 2025.04.09: a field of soft pink marks generated from the brew, above the user's note and Review Detail and Save buttons">
+          <img class="cn-screen" src="../assets/projects/cono/ui/records-calendar.png" width="440" height="956" alt="Look Back at Your Coffee Moments: a calendar for April 2025 with recorded, missed and today states">
+        </div>
+        <figcaption>Home → log a brew → the brew as an image → the archive. Final screens, 2025.</figcaption>
       </figure>
+    </section>
+
+    <!-- 02 · FLOW + WALKTHROUGH ================================================= -->
+    <section class="cn-section cn-flow" aria-labelledby="cn-flow-title">
+      <p class="cn-num">02 · Structuring the journey</p>
+      <h2 class="cn-h2" id="cn-flow-title">From the first cup to the archive</h2>
+      <p class="cn-sub">The core journey has five stages. Home sits in a tab bar with Community, Records and Profile. Logging can end in two ways: see the brew as an image first, or save it straight to the record.</p>
+
+      <div class="cn-map" role="group" aria-label="CONO user flow">
+        <ol class="cn-map-path">
+          <li class="cn-map-stage"><h3>Entry</h3><p>Welcome</p><p>Onboarding <small>×3</small></p><p>Sign up · Sign in</p><p class="cn-map-branch">Forgot password → code → reset</p></li>
+          <li class="cn-map-stage"><h3>Home</h3><p>Dashboard</p><p class="cn-map-branch">Recipes · Album · Streak</p></li>
+          <li class="cn-map-stage"><h3>Log</h3><p>Date · tags</p><p>Method · beans · parameters · flavor</p><p>Volume · time · notes</p><p class="cn-map-decision">Visualize and View <i>or</i> Save to Record</p></li>
+          <li class="cn-map-stage"><h3>Record</h3><p>Generated image + note</p><p>Photo of the cup</p><p class="cn-map-branch">Review Detail · Save</p></li>
+          <li class="cn-map-stage"><h3>Look back</h3><p>Calendar of records</p><p>Search by tag</p></li>
+        </ol>
+        <ul class="cn-map-tabs" aria-label="Other tabs">
+          <li><b>Community</b> Feed by topic → post</li>
+          <li><b>Share</b> Choose photos → write and tag → post or save draft</li>
+          <li><b>Profile</b> Posts → Edit profile → Settings</li>
+        </ul>
+      </div>
+      <p class="cn-small cn-source">Reconstructed from the final screens and the recording of the clickable prototype. Community, Share and Profile were designed and prototyped too. Their screens are filled with borrowed photographs and social posts as placeholder content, so they are described here, not shown.</p>
+
+      <div class="cn-walk" id="cn-walk" aria-labelledby="cn-walk-title">
+        <div class="cn-walk-head">
+          <h3 class="cn-h3" id="cn-walk-title">Walk through it</h3>
+          <p class="cn-small">One brew from start to finish, on the final screens. Choose a step, or use Previous and Next.</p>
+        </div>
+
+        <div class="cn-walk-body">
+          <ol class="cn-steps" aria-label="Walkthrough steps">
+            <li data-src="../assets/projects/cono/ui/welcome.png" data-alt="Welcome screen: the CONO coffee-bean mark, Welcome to CONO, for coffee lovers, and a Let's do it button">
+              <button type="button" class="cn-step"><span class="cn-step-n">1</span><span class="cn-step-stage">Entry</span><span class="cn-step-title">Welcome</span></button>
+              <p class="cn-step-text">The coffee-bean mark and one button. In the prototype, three onboarding screens follow: Capture Every Cup, Reflect on Your Journey, Connect with Others.</p>
+            </li>
+            <li data-src="../assets/projects/cono/ui/sign-in.png" data-alt="Sign-in screen with email and password fields, a forgot-password link, a Sign In button and Google, Apple and Facebook sign-in options">
+              <button type="button" class="cn-step"><span class="cn-step-n">2</span><span class="cn-step-stage">Entry</span><span class="cn-step-title">Sign in</span></button>
+              <p class="cn-step-text">Email and password, or a Google, Apple or Facebook account. The prototype also covers forgotten passwords: email, verification code, new password.</p>
+            </li>
+            <li data-src="../assets/projects/cono/ui/home.png" data-alt="Home screen: Good Morning greeting, Log Your Brew button, visualization and album cards, a six-day streak card, saved recipes, records, post to community, and a tab bar">
+              <button type="button" class="cn-step"><span class="cn-step-n">3</span><span class="cn-step-stage">Home</span><span class="cn-step-title">Dashboard</span></button>
+              <p class="cn-step-text">One main action, Log Your Brew. Below it: the latest visualization and photo album, a streak (“You’ve been showing up 6 days”), and shortcuts to Saved Recipes, Records and Post to Community.</p>
+            </li>
+            <li data-src="../assets/projects/cono/ui/log-brew.png" data-alt="Log form: date, favourite star, tags, share to community checkbox, brewing-method icons for espresso, pour over, cold brew, French press, AeroPress and drip, bean information and flavor">
+              <button type="button" class="cn-step"><span class="cn-step-n">4</span><span class="cn-step-stage">Log</span><span class="cn-step-title">Describe the brew</span></button>
+              <p class="cn-step-text">Log a New Journey opens on the date, which a calendar can set to any day. Method is a row of icons: espresso, pour over, cold brew, French press, AeroPress, drip, or add your own. Bean Information records origin, single or blend, process and roast level. A “share to community” box keeps each log private unless ticked.</p>
+            </li>
+            <li data-src="../assets/projects/cono/ui/log-finish.png" data-alt="End of the log form: sliders with number fields for total volume of 430 millilitres and time to enjoy of 35 minutes, a notes field, and two buttons, Visualize and View and Save to Record">
+              <button type="button" class="cn-step"><span class="cn-step-n">5</span><span class="cn-step-stage">Log</span><span class="cn-step-title">Finish and choose</span></button>
+              <p class="cn-step-text">Volume and time to enjoy are sliders with an exact number beside them. Notes are free text. The form ends with a choice: Visualize and View, or Save to Record.</p>
+            </li>
+            <li data-src="../assets/projects/cono/ui/record-visual.png" data-alt="Record for 2025.04.09: a field of soft pink marks generated from the brew data, with the note beneath and Review Detail and Save buttons">
+              <button type="button" class="cn-step"><span class="cn-step-n">6</span><span class="cn-step-stage">Record</span><span class="cn-step-title">See the brew</span></button>
+              <p class="cn-step-text">The log returns as an image, a field of marks drawn from the brew’s data, dated and paired with the note. The same record also holds a photo of the cup. Review Detail opens the entry; Save files it in Records.</p>
+            </li>
+            <li data-src="../assets/projects/cono/ui/records-calendar.png" data-alt="Look Back at Your Coffee Moments: a search field and an April 2025 calendar where recorded days are filled, missed days outlined and today highlighted">
+              <button type="button" class="cn-step"><span class="cn-step-n">7</span><span class="cn-step-stage">Look back</span><span class="cn-step-title">The archive</span></button>
+              <p class="cn-step-text">Records puts every entry on a calendar: filled days were recorded, outlined days were missed, today is marked. Search finds past brews by tag.</p>
+            </li>
+          </ol>
+
+          <figure class="cn-walk-stage">
+            <div class="cn-walk-screen">
+              <img class="cn-screen" id="cn-walk-img" src="../assets/projects/cono/ui/welcome.png" width="440" height="956" alt="Welcome screen: the CONO coffee-bean mark, Welcome to CONO, for coffee lovers, and a Let's do it button">
+            </div>
+            <figcaption class="cn-walk-caption">
+              <div aria-live="polite" aria-atomic="true">
+              <p class="cn-walk-count"><span id="cn-walk-n">1</span> / <span id="cn-walk-total">7</span> · <span id="cn-walk-stage">Entry</span></p>
+              <p class="cn-walk-title" id="cn-walk-heading">Welcome</p>
+              <p class="cn-walk-text" id="cn-walk-text">The coffee-bean mark and one button. In the prototype, three onboarding screens follow: Capture Every Cup, Reflect on Your Journey, Connect with Others.</p>
+              </div>
+              <div class="cn-walk-controls">
+                <button type="button" class="cn-button" id="cn-prev" aria-label="Previous step">&larr; Previous</button>
+                <button type="button" class="cn-button cn-button--solid" id="cn-next" aria-label="Next step">Next &rarr;</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · CONTEXT ============================================================= -->
+    <section class="cn-section cn-context" aria-labelledby="cn-context-title">
+      <p class="cn-num">03 · Context</p>
+      <div class="cn-split">
+        <div>
+          <h2 class="cn-h2" id="cn-context-title">Coffee as a practice, not a dose</h2>
+          <p class="cn-sub">CONO started with a few friends for whom coffee is “not just about staying awake, but about presence, ritual, and expression.” Many already keep records of what they brew. The tools around them weren’t made for that.</p>
+        </div>
+        <ol class="cn-problems">
+          <li><span>01</span>Coffee lovers and professionals like to record their brews and flavor experiences.</li>
+          <li><span>02</span>Most existing apps are too generic for people who take coffee seriously.</li>
+          <li><span>03</span>They want data tracking and sensory logging in one tool, and nothing feels quite right.</li>
+          <li><span>04</span>They share coffee on social media, but there is no dedicated space for coffee conversations.</li>
+        </ol>
+      </div>
+      <p class="cn-small cn-source">Problem space and designer notes, from the CONO process book.</p>
+    </section>
+
+    <!-- 04 · RESEARCH ============================================================ -->
+    <section class="cn-section cn-research" aria-labelledby="cn-research-title">
+      <p class="cn-num">04 · Research</p>
+      <h2 class="cn-h2" id="cn-research-title">Listening to the routine</h2>
+      <p class="cn-sub">Three people who work with coffee every day were interviewed about how they record it. Each keeps a different kind of record, and two of them still keep it on paper.</p>
+
+      <ul class="cn-people" aria-label="Interviews">
+        <li class="cn-person">
+          <h3>Dyna <span>24 · former barista, brews daily</span></h3>
+          <dl>
+            <div><dt>Records</dt><dd>Tasting notes; comparisons between beans. Once used caffeine-tracking apps, but cares more about flavor than caffeine.</dd></div>
+            <div><dt>Wants</dt><dd>An app that helps him grow as a coffee enthusiast.</dd></div>
+          </dl>
+        </li>
+        <li class="cn-person">
+          <h3>Song <span>32 · specialty coffee shop owner</span></h3>
+          <dl>
+            <div><dt>Records</dt><dd>Roast curves and brewing variables, by hand, while juggling several recipes a day and drinking 4–5 cups.</dd></div>
+            <div><dt>Wants</dt><dd>A dedicated space where professionals record brews and exchange insights on beans, recipes and technique.</dd></div>
+          </dl>
+        </li>
+        <li class="cn-person">
+          <h3>Chao <span>30 · certified coffee roaster</span></h3>
+          <dl>
+            <div><dt>Records</dt><dd>Roast temperature, bean moisture and airflow settings, in paper notebooks.</dd></div>
+            <div><dt>Wants</dt><dd>A structured, reliable digital roast journal to replace messy paper notes.</dd></div>
+          </dl>
+        </li>
+      </ul>
+
+      <div class="cn-research-grid">
+        <div class="cn-landscape">
+          <h3 class="cn-h3">What they use now</h3>
+          <table class="cn-table">
+            <caption class="cn-visually-hidden">Existing tools reviewed, with the verdict from the process book</caption>
+            <thead><tr><th scope="col">Tool</th><th scope="col">Built for</th><th scope="col">Verdict</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">HiCoffee</th><td>Caffeine tracking and a 24-hour metabolism curve, partly paywalled</td><td>“Great for lab-style data, but lacks emotional warmth and creative freedom.”</td></tr>
+              <tr><th scope="row">Caffeine App</th><td>Caffeine’s effect on sleep, with Apple Watch support</td><td>“Strong on wellness, weak on coffee culture.”</td></tr>
+              <tr><th scope="row">Handwritten notebooks</th><td>Free-form roasting and brewing logs</td><td>“Deeply personal, but disconnected and not easily archived or analyzed.”</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="cn-persona" aria-labelledby="cn-persona-name">
+          <p class="cn-label">Persona</p>
+          <h3 class="cn-persona-name" id="cn-persona-name">Irina</h3>
+          <p class="cn-persona-role">Professional barista and part-time graduate student. 2–4 cups a day, often while working; experiments with new beans and keeps notes in paper notebooks.</p>
+          <dl class="cn-needs">
+            <div><dt>Logging</dt><dd>An easy way to record brew settings, bean types and tasting notes.</dd></div>
+            <div><dt>Reflection</dt><dd>Reviewing past brews to notice changing preferences.</dd></div>
+            <div><dt>Sharing</dt><dd>Curious about others’ brews, but not about social networking.</dd></div>
+            <div><dt>Simplicity</dt><dd>Clean, friendly interfaces over technical dashboards.</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05 · INSIGHT TO EXPERIENCE ============================================= -->
+    <section class="cn-section cn-insight" aria-labelledby="cn-insight-title">
+      <p class="cn-num">05 · From insight to experience</p>
+      <h2 class="cn-h2" id="cn-insight-title">One app for the log, the archive and the conversation</h2>
+      <blockquote class="cn-hmw">
+        <p>By combining flexible journaling tools, a searchable record system, and a gentle community space, this app transforms coffee note-taking from a fragmented routine into a meaningful and personalized experience.</p>
+        <cite>How-might-we statement, process book</cite>
+      </blockquote>
+
+      <div class="cn-trace">
+        <div class="cn-trace-head" aria-hidden="true"><span>What the research found</span><span>Where it lands in CONO</span></div>
+        <ul class="cn-trace-list">
+          <li><p>Dyna records flavor and bean comparisons, not caffeine. Both caffeine apps are “weak on coffee culture.”</p><p>The log is built around method, beans, flavor and notes. Caffeine tracking was ruled out.</p></li>
+          <li><p>Song and Chao log brewing and roast variables by hand and want structure.</p><p>Structured sections: Brewing Method, Bean Information (origin, single or blend, process, roast level), Brewing Parameters.</p></li>
+          <li><p>Song juggles several recipes a day.</p><p>Saved Recipes sits on the home screen.</p></li>
+          <li><p>Notebooks are “hard to organize, search, or share — especially across time.”</p><p>Records: every entry on a calendar, searchable by tag.</p></li>
+          <li><p>Irina prefers friendly interfaces to technical dashboards. HiCoffee “lacks emotional warmth.”</p><p>A brew can become a generated image instead of a chart.</p></li>
+          <li><p>Irina is curious about others’ brews, but not about social networking.</p><p>Sharing is opt-in per log, through a “share to community” box. The community is organized by topic: beans, tutorials, homemade, espresso.</p></li>
+        </ul>
+      </div>
+
+      <div class="cn-moscow" aria-labelledby="cn-moscow-title">
+        <h3 class="cn-h3" id="cn-moscow-title">What made the cut</h3>
+        <div class="cn-moscow-grid">
+          <div class="cn-q cn-q--must"><h4>Must have</h4><ul><li>Coffee experience record</li><li>View past records, as a list or calendar</li><li>Community</li></ul></div>
+          <div class="cn-q cn-q--will"><h4>Will have</h4><ul><li>Coffee experience visualization</li><li>Recipe management</li><li>Favorite and edit saved brews</li><li>Keywords and tagging</li><li>Profile and account settings</li></ul></div>
+          <div class="cn-q"><h4>Could have</h4><ul><li>Achievement system</li><li>Voice notes</li><li>Export records as PDF or spreadsheet</li></ul></div>
+          <div class="cn-q cn-q--wont"><h4>Won’t have</h4><ul><li>Caffeine tracking</li><li>Real-time chat</li><li>Bean purchasing</li><li>Non-coffee beverages</li></ul></div>
+        </div>
+        <p class="cn-small">“The app focuses on thoughtful logging, gentle sharing, and personalized growth within the world of specialty coffee. It avoids bloat and distraction.” — feature prioritization, process book.</p>
+      </div>
+    </section>
+
+    <!-- 06 · INTERFACE ============================================================ -->
+    <section class="cn-section cn-interface" aria-labelledby="cn-interface-title">
+      <p class="cn-num">06 · Shaping the interface</p>
+      <h2 class="cn-h2" id="cn-interface-title">Quiet, dark, and easy to fill in</h2>
+      <p class="cn-sub">A near-black ground with beige text and a single lilac family for everything you can tap. The type is Urbanist, rounded and calm. Most of the log form is tapped, not typed.</p>
+
+      <div class="cn-system">
+        <div class="cn-palette" aria-label="CONO colour tokens">
+          <ul>
+            <li style="--c:#FFFFFF"><span></span>White<code>FFFFFF</code></li>
+            <li style="--c:#F5F1E8"><span></span>Light beige<code>F5F1E8</code></li>
+            <li style="--c:#E9E2D7"><span></span>Deep beige<code>E9E2D7</code></li>
+            <li style="--c:#ECDEED"><span></span>Light lilac<code>ECDEED</code></li>
+            <li style="--c:#D4B6D9"><span></span>Lilac<code>D4B6D9</code></li>
+            <li style="--c:#B08AB6"><span></span>Deep lilac<code>B08AB6</code></li>
+            <li style="--c:#5E5B5A"><span></span>Warm grey<code>5E5B5A</code></li>
+            <li style="--c:#4C4C4C"><span></span>Dark grey<code>4C4C4C</code></li>
+            <li style="--c:#202020"><span></span>Near black<code>202020</code></li>
+          </ul>
+          <p class="cn-small">The project’s colour tokens, with deep lilac also used at 75% and 35%.</p>
+        </div>
+        <div class="cn-type">
+          <p class="cn-type-sample" aria-hidden="true">What is In Your COFFEE Cup?</p>
+          <p class="cn-small">Urbanist, the CONO typeface, set in the phrase from the project’s type specimen.</p>
+        </div>
+      </div>
+
+      <ul class="cn-details">
+        <li>
+          <div class="cn-crop cn-crop--method" role="img" aria-label="Detail of the brewing-method picker: six method icons and an add button"></div>
+          <h3>Pick, don’t type</h3>
+          <p>Brewing methods are icons, with + for anything else. Single or blend, process and flavor are toggles and menus.</p>
+        </li>
+        <li>
+          <div class="cn-crop cn-crop--sliders" role="img" aria-label="Detail of the volume and time sliders, each with a number field reading 430 and 35"></div>
+          <h3>Rough or exact</h3>
+          <p>Volume and time are sliders for a quick guess, with a number field beside each for an exact value.</p>
+        </li>
+        <li>
+          <div class="cn-crop cn-crop--calendar" role="img" aria-label="Detail of the records calendar, with recorded, missed and today states"></div>
+          <h3>Gaps are visible</h3>
+          <p>The records calendar marks three states: recorded, missed and today. The archive also shows when you didn’t log.</p>
+        </li>
+        <li>
+          <div class="cn-crop cn-crop--tabs" role="img" aria-label="Detail of the tab bar: Community, Home, Records and Profile"></div>
+          <h3>Four places</h3>
+          <p>Community, Home, Records, Profile: one line-icon set, with the current tab in lilac.</p>
+        </li>
+      </ul>
+      <p class="cn-small cn-source">No wireframes or earlier versions survive in the project files. The sign-in and sign-up screens are exported as “v2”, the only sign of a revision.</p>
+    </section>
+
+    <!-- 07 · RECORD ================================================================ -->
+    <section class="cn-section cn-record" aria-labelledby="cn-record-title">
+      <p class="cn-num">07 · A record of coffee moments</p>
+      <div class="cn-record-grid">
+        <div class="cn-record-text">
+          <h2 class="cn-h2" id="cn-record-title">Every cup leaves a trace</h2>
+          <p class="cn-sub">The process book promises “the unique artwork generated from your brewing data — a poetic memory in motion.” It is the most distinctive idea in CONO: a log you look at, not only read.</p>
+          <p class="cn-text">The marks come from <a class="cn-link" href="coffee.html">What’s in your coffee cup?</a>, a generative project Iris made in the same term, in which each cup’s volume, time, strength and flavor shape a field of particles. The study on the right plots one pour-over from 9 April 2025 against Total Volume and Time to Enjoy, the same two sliders that end the CONO log form. In the clickable prototype the record shows a prepared image of that output.</p>
+        </div>
+        <div class="cn-record-figs">
+          <figure class="cn-record-phone"><img class="cn-screen" src="../assets/projects/cono/ui/record-visual.png" width="440" height="956" loading="lazy" alt="CONO record for 2025.04.09 with the generated pink particle image"><figcaption>In CONO</figcaption></figure>
+          <figure class="cn-record-study"><img src="../assets/projects/cono/visual/coffee-visual.jpg" width="1200" height="1200" loading="lazy" alt="Particle study on white, dated 2025-04-09, Brew: Pour Over, with soft pink marks spread along axes labelled Total Volume in millilitres and Time to Enjoy in minutes"><figcaption>The source study, 2025-04-09, pour over</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · REFLECTION ============================================================ -->
+    <section class="cn-section cn-reflect" aria-labelledby="cn-reflect-title">
+      <p class="cn-num">08 · Reflection</p>
+      <h2 class="cn-h2" id="cn-reflect-title">What CONO explored</h2>
+      <div class="cn-reflect-cols">
+        <p class="cn-text">CONO tries to hold coffee the way the people interviewed already do: in data and in feeling at once. The structure follows what they record, and the generated image is meant to make a routine log worth returning to.</p>
+        <p class="cn-text">No usability testing is documented in the project files. The next step would be to put the log form in front of the baristas and roasters it was designed around, and to have the record image drawn from each user’s own entries rather than a prepared example.</p>
+      </div>
+    </section>
+
+    <!-- 09 · ORIGINAL DOCUMENTATION ============================================== -->
+    <section class="cn-section cn-docs" aria-labelledby="cn-docs-title">
+      <p class="cn-num">09 · Original project documentation</p>
+      <div class="cn-docs-grid">
+        <div>
+          <h2 class="cn-h3" id="cn-docs-title">The 2025 poster</h2>
+          <p class="cn-small">This page is rebuilt from the original final poster, an 18-page process book and a six-minute recording of the clickable prototype. The poster is shown as it was submitted. Its community screens use borrowed images as placeholder content.</p>
+          <p class="cn-small"><a class="cn-link" href="../assets/CONO.png">Open the full poster</a></p>
+        </div>
+        <a class="cn-docs-poster" href="../assets/CONO.png"><img src="../assets/projects/cono/docs/original-poster-2025.jpg" width="1000" height="1500" loading="lazy" alt="Original CONO final poster, 2025: the CONO logo and description on plum, six sections of final screens (onboarding, log new brew, profile, community, share, records), the colour palette, icons, type specimen and designer notes"></a>
+      </div>
     </section>
 
     <p class="project-detail-ending">
@@ -178,5 +343,7 @@
   <script src="../nav-data.js"></script>
   <script src="../footer.js"></script>
   <script src="../header.js"></script>
+  <script src="../assets/projects/cono/page/cono.js"></script>
 </body>
+
 </html>

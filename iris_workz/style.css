@@ -1807,7 +1807,7 @@ body.home-page .home-main {
    not a commercial nav bar. Wraps naturally at narrow widths instead of
    needing a dedicated breakpoint. */
 .archive-site-navigation {
-  margin: clamp(24px, 4vw, 40px) 0 clamp(32px, 5vw, 56px);
+  margin: clamp(24px, 4vw, 40px) 0 clamp(32px, 5vw, 72px);
 }
 
 .archive-site-navigation-list {
@@ -1855,792 +1855,17 @@ body.home-page .home-main {
   max-width: none;
 }
 
-/* Explicit sizing chain — unchanged from the minimal prototype, only the
-   tier/offset *values* below are refined in this pass:
-   grid column (concrete, from minmax(0,1fr)) → .project-archive-item
-   (--bubble-size, width: min(100%, var(--bubble-size))) → .project-entry
-   (width: 100%) → .project-bubble (width: 100%, aspect-ratio: 1).
-   Every level has an explicit, non-percentage-of-auto width — this is
-   what two earlier flex-based attempts got wrong and grid fixes. */
+/* The bubble project system that lived here (circular shell, overlay,
+   idle float) was replaced by the editorial project windows in
+   "Portfolio 2027 — Editorial Archive" at the end of this file. */
 .project-archive-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-items: start;
-  row-gap: clamp(40px, 8vw, 64px);
-  column-gap: clamp(24px, 4vw, 40px);
 }
 
 .project-archive-item {
-  --bubble-size: clamp(184px, 60vw, 244px);
-  width: min(100%, var(--bubble-size));
   min-width: 0;
-}
-
-.project-entry {
-  --project-accent: rgb(66, 34, 10);
-  width: 100%;
-}
-
-/* H3.3: gentle idle floating — deliberately kept on .project-entry, not
-   .project-archive-item (which already owns the H2.2 viewport-reveal
-   transform) and not .project-bubble (which owns H3.2's hover/focus/
-   active scale). Composing transforms live on separate, nested elements
-   this way rather than colliding on one, so none of the three systems
-   can ever overwrite another. Vertical translation only; translate3d is
-   used purely as a compositor hint, not for any perspective/3D effect. */
-@keyframes project-entry-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, var(--project-float-y, -4px), 0);
-  }
-}
-
-/* Desktop/tablet, real-hover devices, motion-allowed only — mirrors the
-   existing gating this codebase already uses elsewhere (e.g. the
-   Corridor's own bubble treatments) rather than inventing a new pattern. */
-@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-entry {
-    animation-name: project-entry-float;
-    animation-duration: var(--project-float-duration, 9s);
-    animation-delay: var(--project-float-delay, 0s);
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    transform-origin: center;
-  }
-
-  /* Six deterministic, hand-assigned rhythms (no runtime randomness) —
-     amplitude/duration/delay all differ enough that the six bubbles
-     drift out of sync with each other, without any one clearly moving
-     "more" than another in a way that reads as importance. Negative
-     delays start each bubble already partway into its own cycle instead
-     of all beginning from the same phase at page load. */
-  .project-archive-item:nth-child(1) .project-entry {
-    --project-float-y: -5px;
-    --project-float-duration: 8.6s;
-    --project-float-delay: -1.4s;
-  }
-
-  .project-archive-item:nth-child(2) .project-entry {
-    --project-float-y: -3px;
-    --project-float-duration: 10.1s;
-    --project-float-delay: -5.2s;
-  }
-
-  .project-archive-item:nth-child(3) .project-entry {
-    --project-float-y: -6px;
-    --project-float-duration: 9.2s;
-    --project-float-delay: -3.1s;
-  }
-
-  .project-archive-item:nth-child(4) .project-entry {
-    --project-float-y: -4px;
-    --project-float-duration: 10.8s;
-    --project-float-delay: -7.3s;
-  }
-
-  .project-archive-item:nth-child(5) .project-entry {
-    --project-float-y: -5px;
-    --project-float-duration: 9.7s;
-    --project-float-delay: -2.6s;
-  }
-
-  .project-archive-item:nth-child(6) .project-entry {
-    --project-float-y: -3.5px;
-    --project-float-duration: 8.9s;
-    --project-float-delay: -6.1s;
-  }
-
-  /* Hovering or keyboard-focusing anywhere inside the project item pauses
-     that bubble's idle motion — it holds at its current position (CSS
-     animation-play-state:paused freezes mid-cycle, it does not reset to
-     0%) rather than snapping back to rest. H3.2's own hover/focus scale
-     on .project-bubble and image clarification are untouched — this only
-     pauses the parent .project-entry's separate animation. */
-  .project-archive-item:hover .project-entry,
-  .project-archive-item:focus-within .project-entry {
-    animation-play-state: paused;
-  }
-}
-
-/* Explicit safeguard, kept separate from the enabling media query above
-   so it always wins regardless of viewport/hover matching: reduced
-   motion always fully disables the idle float, both the animation and
-   any transform it could have left mid-cycle. */
-@media (prefers-reduced-motion: reduce) {
-  .project-entry {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
-/* H3.1: RGB triplets alongside each existing accent hex — needed so the
-   glass shell (below) can tint its edge with rgba(var(--project-accent-
-   rgb), low-opacity) instead of a solid, full-opacity accent border. */
-.project-entry[data-accent="coffee"]   { --project-accent: #8b4513; --project-accent-rgb: 139, 69, 19; }
-.project-entry[data-accent="cono"]     { --project-accent: #3f2b4c; --project-accent-rgb: 63, 43, 76; }
-.project-entry[data-accent="getty"]    { --project-accent: #2a3659; --project-accent-rgb: 42, 54, 89; }
-.project-entry[data-accent="exposure"] { --project-accent: #b8733b; --project-accent-rgb: 184, 115, 59; }
-.project-entry[data-accent="catstar"]  { --project-accent: #101f5d; --project-accent-rgb: 16, 31, 93; }
-.project-entry[data-accent="tech"]     { --project-accent: #243c1e; --project-accent-rgb: 36, 60, 30; }
-
-/* The bubble itself: one anchor, real block-level geometry, no unsized
-   wrapper between it and its three layers (unchanged from the minimal
-   pass). isolation: isolate keeps the shell/media/overlay/highlight
-   stack self-contained. */
-/* H3.2: transition lengthened (0.25s linear ease -> 550ms soft
-   cubic-bezier, no bounce) and hover scale increased slightly
-   (1.035 -> 1.045) to read as a calmer, slightly more deliberate
-   response. This element (not .project-archive-item) is the one meant
-   to keep owning hover/focus scale — H3.3's future idle float belongs on
-   the outer .project-archive-item wrapper instead, so the two never
-   fight over the same transform. */
-.project-bubble {
-  display: block;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  isolation: isolate;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-bubble:hover,
-.project-bubble:focus-visible,
-.project-bubble:focus {
-  transform: scale(1.045);
-}
-
-.project-bubble:focus-visible {
-  outline: 2px solid var(--project-accent);
-  outline-offset: 6px;
-}
-
-/* Restrained press feedback — quick, no native-navigation delay
-   (transition duration only, no preventDefault, no JS). */
-.project-bubble:active {
-  transform: scale(0.985);
-  transition-duration: 100ms;
-}
-
-/* H3.1: internal glass/refraction layer — two very restrained radial
-   gradients suggesting light bending through a curved surface, not a
-   veil over the image. Uses .project-bubble::before (the highlight below
-   already owns ::after), painted above the shell but still under nothing
-   opaque, so it only ever softens, never hides, the media beneath it.
-   The second gradient's pale cyan hint matches the reference's "soap
-   bubble" quality at very low opacity — the site's warm cream page
-   background is untouched; this is strictly an internal bubble effect. */
-.project-bubble::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08) 25%, transparent 52%),
-    radial-gradient(circle at 72% 74%, rgba(175, 215, 220, 0.08), transparent 46%);
-  opacity: 0.82;
-  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-/* H3.2: a modest opacity lift on hover/focus for the glass + both
-   highlight layers — "the membrane and highlights become slightly more
-   visible" — never an animated sweep across the surface, just a static
-   brighten while the interaction state is active. */
-.project-bubble:hover::before,
-.project-bubble:focus-visible::before,
-.project-bubble:focus::before {
-  opacity: 1;
-}
-
-/* A single restrained highlight (Part 7) — generated content on the
-   anchor itself, painted above the shell/media/glass layers (but below
-   the hover overlay, which must stay topmost), suggesting a curved glass
-   surface rather than an opaque decoration. Off-center toward the
-   upper-left, soft white-to-transparent, no animation.
-   H3.1: alternates between two close positions per nth-child so all six
-   bubbles don't carry an identical highlight in the exact same spot. */
-.project-bubble::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 36%);
-  opacity: 0.85;
-  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.project-bubble:hover::after,
-.project-bubble:focus-visible::after,
-.project-bubble:focus::after {
-  opacity: 1;
-}
-
-.project-archive-item:nth-child(even) .project-bubble::after {
-  background: radial-gradient(circle at 36% 20%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 34%);
-}
-
-/* Layer 1 — shell: a membrane, not a solid ring. Transparent through the
-   center, the accent only gathers in the outer ~20% of the circle. The
-   project's own accent color is kept only as a secondary low-opacity
-   tint inside the shell's own gradient — never a full-opacity
-   accent-colored ring. H3.1's original flat white border and its exact
-   outer-bloom value are both superseded below by H5.2A's directional
-   edge and recolored bloom — see that comment for the current values. */
-/* H5.2A: pearlescent shell material — three new background layers
-   (upper-left warm-white light response, faint cool cyan/lavender
-   reflection, and a soft warm-white haze forming the shell's own base)
-   sit in front of the existing H3.1 per-project accent ring (kept, listed
-   last, unchanged) so the shared Archive palette reads as reflected light
-   without erasing each project's own accent identity. The old uniform
-   `border` is removed in favor of the single directional edge on ::before
-   below — this is the one new edge treatment, not a second ring stacked
-   on the old one. The outer box-shadow is recolored from warm brown to a
-   cool-neutral pale tone (atmospheric separation from the optical
-   background, per the approved direction) and gains one very faint
-   zero-offset glow; both inset layers are untouched. */
-.project-bubble-shell {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 28% 22%, rgba(255, 252, 246, 0.36) 0%, rgba(255, 252, 246, 0.16) 30%, rgba(255, 252, 246, 0) 62%),
-    radial-gradient(circle at 74% 68%, rgba(150, 205, 225, 0.12) 0%, rgba(190, 185, 220, 0.06) 34%, rgba(190, 185, 220, 0) 60%),
-    radial-gradient(circle, rgba(255, 250, 244, 0.1) 0%, rgba(255, 250, 244, 0.08) 55%, rgba(255, 250, 244, 0.05) 100%),
-    radial-gradient(circle, transparent 0%, transparent 80%, rgba(var(--project-accent-rgb), 0.32) 100%);
-  opacity: 0.7;
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.55),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.05),
-    0 10px 32px rgba(118, 148, 164, 0.13),
-    0 0 20px rgba(230, 244, 248, 0.14);
-  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* H5.2A: the shell's one directional edge — a thin ring built with the
-   same padding + mask-composite "gradient border" technique already used
-   for .home-nav-bubble::before, reused here rather than inventing a new
-   pattern. Single warm-white hue throughout (never a hue-rotating
-   rainbow) — only alpha varies around the ring, brightest at the
-   upper-left (from 315deg) and dimmest at the opposite, lower-right edge. */
-.project-bubble-shell::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 315deg,
-    rgba(255, 250, 245, 0.62),
-    rgba(255, 250, 245, 0.16) 50%,
-    rgba(255, 250, 245, 0.62) 100%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Optional second, much weaker highlight (Part 11) — a soft curved glow
-   near the lower-right, low opacity, no streak. */
-.project-bubble-shell::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 78% 70%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 30%);
-  opacity: 0.8;
-  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-/* H3.2: membrane slightly more visible + a slightly stronger outer bloom
-   on hover/focus — the accent tint itself is untouched, staying subtle. */
-.project-bubble:hover .project-bubble-shell,
-.project-bubble:focus-visible .project-bubble-shell,
-.project-bubble:focus .project-bubble-shell {
-  opacity: 0.88;
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.6),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.05),
-    0 14px 40px rgba(118, 148, 164, 0.17),
-    0 0 26px rgba(230, 244, 248, 0.18);
-}
-
-.project-bubble:hover .project-bubble-shell::after,
-.project-bubble:focus-visible .project-bubble-shell::after,
-.project-bubble:focus .project-bubble-shell::after {
-  opacity: 1;
-}
-
-/* Layer 2 — media: real img/video, circularly clipped, with a radial
-   mask so the outer edge fades toward transparency instead of ending in
-   a hard crop — the image reads as seen "through" the bubble rather
-   than pasted onto it. A small scale plus the mask/highlight together
-   suggest a gentle lens without any actual distortion. */
-.project-bubble-media {
-  position: absolute;
-  inset: 7%;
-  z-index: 1;
-  display: block;
-  border-radius: 50%;
-  overflow: hidden;
-  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 72%, rgba(0, 0, 0, 0.92) 82%, transparent 100%);
-  mask-image: radial-gradient(circle, #000 0%, #000 72%, rgba(0, 0, 0, 0.92) 82%, transparent 100%);
-}
-
-/* H5.2B: resting image is gently softened (opacity/saturate/contrast all
-   just under 1, brightness ~1) so it feels embedded in the shell rather
-   than pasted at full clarity underneath it — still clearly readable at
-   these values, never blurred/gray/washed out. Scale is unchanged from
-   H3.2 (1.06 rest / 1.07 hover, already restrained); opacity is now
-   included in the shared transition so it fades in step with filter. */
-.project-bubble-media img,
-.project-bubble-media video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.06);
-  opacity: 0.9;
-  filter: saturate(0.92) contrast(0.95) brightness(0.99);
-  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), filter 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* H3.2: hover now brightens the image slightly (was brightness(0.96), a
-   dimming) — the overlay is much more transparent than before (Part 7),
-   so keeping the image clear/bright matters more than it did when a
-   near-opaque white wash sat on top of it regardless.
-   H5.2B: values gently pulled back toward neutral (was brightness(1.045)
-   saturate(1.035) contrast(1.015)) so the hover state reads as "the
-   resting softness lifting" rather than an added enhancement on top of
-   an already-full-clarity image; opacity now completes the return to 1. */
-.project-bubble:hover .project-bubble-media img,
-.project-bubble:hover .project-bubble-media video,
-.project-bubble:focus-visible .project-bubble-media img,
-.project-bubble:focus-visible .project-bubble-media video,
-.project-bubble:focus .project-bubble-media img,
-.project-bubble:focus .project-bubble-media video {
-  transform: scale(1.07);
-  opacity: 1;
-  filter: saturate(1) contrast(1.02) brightness(1.01);
-}
-
-/* H3.2: rebuilt as a bottom-anchored dark wash rather than a near-opaque
-   white disk centered over the whole bubble — the upper part of the
-   image now stays clear at rest and on hover alike; only title/year/
-   keywords need contrast, and they all live in the lower portion. */
-.project-bubble-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  text-align: center;
-  padding:
-    clamp(22px, 2.8vw, 38px)
-    clamp(18px, 2.2vw, 30px)
-    clamp(28px, 3.4vw, 48px);
-  color: rgba(255, 252, 246, 0.98);
-  background:
-    linear-gradient(
-      to top,
-      rgba(42, 29, 22, 0.68) 0%,
-      rgba(42, 29, 22, 0.35) 28%,
-      rgba(42, 29, 22, 0.08) 54%,
-      transparent 72%
-    );
-  opacity: 0;
-  /* H5.2B: 550ms -> 480ms so the information reveal reads as its own,
-     slightly quicker "floating into focus" moment, distinct from the
-     shell's own unchanged 550ms hover response. */
-  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.project-bubble:hover .project-bubble-overlay,
-.project-bubble:focus-visible .project-bubble-overlay,
-.project-bubble:focus .project-bubble-overlay {
-  opacity: 1;
-}
-
-/* H3.2: title is now the primary hover information — larger, on the warm
-   dark wash rather than a white disk, so it needs a real text-shadow
-   (not the old plain dark-on-light text) to stay legible over any
-   thumbnail. */
-.project-bubble-title {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin: 0;
-  max-width: 90%;
-  font-family: 'Helvetica Neue', sans-serif;
-  font-size: clamp(17px, 1.55vw, 24px);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  color: rgba(255, 252, 246, 0.98);
-  text-shadow: 0 2px 10px rgba(25, 16, 12, 0.28);
-  transform: translateY(6px);
-  /* H5.2B: 550ms -> 480ms, matching the overlay's own adjusted timing. */
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* H3.2: year + up to two keywords (see createBubbleMeta() in home.js) —
-   quiet, compact, no pills/borders, clearly secondary to the title. */
-.project-bubble-meta {
-  margin-top: clamp(7px, 0.8vw, 11px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 5px 7px;
-  max-width: 88%;
-  font-family: 'Helvetica Neue', sans-serif;
-  font-size: clamp(10px, 0.78vw, 12px);
-  font-weight: 550;
-  line-height: 1.25;
-  letter-spacing: 0.045em;
-  color: rgba(255, 252, 246, 0.82);
-  transform: translateY(6px);
-  /* H5.2B: 550ms -> 480ms, matching the overlay's own adjusted timing. */
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-bubble-keywords {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.project-bubble-keyword {
-  display: inline-block;
-}
-
-.project-bubble:hover .project-bubble-title,
-.project-bubble:hover .project-bubble-meta,
-.project-bubble:focus-visible .project-bubble-title,
-.project-bubble:focus-visible .project-bubble-meta,
-.project-bubble:focus .project-bubble-title,
-.project-bubble:focus .project-bubble-meta {
-  transform: translateY(0);
-}
-
-/* H3.2: the fuller description stays in the DOM (aria-describedby still
-   points to its unchanged id) but is now always visually-hidden — see
-   the "visually-hidden" class home.js adds alongside this one. The
-   visible hover hierarchy is title -> year/keywords only, keeping the
-   bubble image-led rather than a circular text card. This rule's own
-   line-clamp/color values are harmless leftovers (never visible once
-   .visually-hidden's sizing/clip wins) and are kept only so the class
-   name stays self-descriptive if the treatment ever changes again. */
-.project-bubble-description {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  max-width: 100%;
-  margin: 6px 0 0;
-  font-size: clamp(11px, 1.3vw, 13px);
-  line-height: 1.4;
-  color: rgba(66, 34, 10, 0.85);
-}
-
-/* Touch/no-hover devices: the overlay can't wait for a hover that will
-   never come, so it stays permanently present but restrained — a
-   smaller version of the same bottom gradient, title (and year, when
-   space allows) only. Tapping anywhere still activates the one real
-   link immediately — nothing here intercepts the tap. */
-@media (hover: none) {
-  .project-bubble-overlay {
-    opacity: 1;
-    padding-bottom: clamp(20px, 6vw, 30px);
-    background:
-      linear-gradient(
-        to top,
-        rgba(42, 29, 22, 0.58) 0%,
-        rgba(42, 29, 22, 0.16) 42%,
-        transparent 68%
-      );
-  }
-
-  .project-bubble-title,
-  .project-bubble-meta {
-    transform: translateY(0);
-  }
-
-  /* Compact touch bubbles can't comfortably hold title + year + keywords
-     without crowding — keywords drop first, title and year stay. */
-  .project-bubble-keywords {
-    display: none;
-  }
-
-  .project-bubble-meta-separator {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-bubble,
-  .project-bubble-shell,
-  .project-bubble-shell::after,
-  .project-bubble::before,
-  .project-bubble::after,
-  .project-bubble-media img,
-  .project-bubble-media video,
-  .project-bubble-overlay,
-  .project-bubble-title,
-  .project-bubble-meta {
-    transition: none;
-  }
-
-  /* No transform-based motion, but the information itself must still
-     reach keyboard/focus users immediately — opacity/translate jump to
-     their active-state values with no animation rather than being
-     removed. */
-  .project-bubble:hover,
-  .project-bubble:focus-visible,
-  .project-bubble:focus {
-    transform: none;
-  }
-
-  .project-bubble:hover .project-bubble-media img,
-  .project-bubble:hover .project-bubble-media video,
-  .project-bubble:focus-visible .project-bubble-media img,
-  .project-bubble:focus-visible .project-bubble-media video,
-  .project-bubble:focus .project-bubble-media img,
-  .project-bubble:focus .project-bubble-media video {
-    transform: scale(1.06);
-  }
-}
-
-/* H3.6: 8-column tablet ecosystem, replacing the old uniform 2-column
-   grid — two items per row across three broad rows (same conceptual
-   shape as the H3.4 desktop composition, just narrower), each row
-   leaving generous slack between its two items even where their grid
-   cells are directly adjacent or (row 3) partially overlapping in track
-   allocation — verified at 768px, the narrowest tablet width: row gaps
-   of 140-207px between bubble edges, and a 69px row-gap that comfortably
-   covers focus-outline+bloom+idle-float protrusion (float only applies
-   on a hover-capable device per H3.3's own gating, and hovering a bubble
-   pauses *that* bubble's float, so the true worst case is one hovered
-   bubble's growth against one independently-floating neighbor, well
-   under 69px). DOM/tab order is untouched — only paint position moves. */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .project-archive-list {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    grid-template-rows: repeat(3, auto);
-    column-gap: clamp(16px, 2.5vw, 28px);
-    row-gap: clamp(68px, 9vw, 104px);
-  }
-
-  .project-archive-item:nth-child(1) {
-    grid-row: 1;
-    grid-column: 1 / 5;
-    justify-self: start;
-    margin-top: clamp(12px, 2vw, 26px);
-  }
-
-  .project-archive-item:nth-child(2) {
-    grid-row: 1;
-    grid-column: 5 / 9;
-    justify-self: end;
-    margin-top: clamp(66px, 8vw, 92px);
-  }
-
-  .project-archive-item:nth-child(3) {
-    grid-row: 2;
-    grid-column: 2 / 6;
-    justify-self: start;
-    margin-top: 0;
-  }
-
-  .project-archive-item:nth-child(4) {
-    grid-row: 2;
-    grid-column: 5 / 9;
-    justify-self: end;
-    margin-top: clamp(54px, 7vw, 82px);
-  }
-
-  .project-archive-item:nth-child(5) {
-    grid-row: 3;
-    grid-column: 1 / 5;
-    justify-self: start;
-    margin-top: clamp(38px, 5vw, 64px);
-  }
-
-  .project-archive-item:nth-child(6) {
-    grid-row: 3;
-    grid-column: 4 / 8;
-    justify-self: end;
-    margin-top: 0;
-  }
-
-  /* Same deterministic nth-child mechanism as desktop, tablet-scaled
-     ranges — no runtime randomness, no fourth tier. */
-  .project-archive-item:nth-child(3n+1) { --bubble-size: clamp(230px, 34vw, 300px); } /* large */
-  .project-archive-item:nth-child(3n+2) { --bubble-size: clamp(210px, 31vw, 272px); } /* medium */
-  .project-archive-item:nth-child(3n)   { --bubble-size: clamp(190px, 28vw, 246px); } /* small */
-}
-
-/* H3.4: 12-column ecosystem composition, replacing the old 3-column/
-   2-row grid. Six projects are placed as a controlled vertical path —
-   two per row across three broad rows — each row leaving at least one
-   full empty column track between its two items (verified at 1440/1280/
-   1100/1025px: the narrowest case, row 2, still clears ~366px between
-   bubble edges, far past the ~32px target), so the composition reads as
-   an open field rather than a rigid grid without any risk of overlap
-   under hover scale, idle float, or focus outline. DOM/tab order is
-   untouched — this only changes where each already-ordered item paints.
-   Size tiers (below) and transform ownership (.project-archive-item /
-   .project-entry / .project-bubble) are both unchanged from H3.1/H3.3. */
-@media (min-width: 1025px) {
-  .project-archive-list {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(3, auto);
-    column-gap: clamp(18px, 2.6vw, 42px);
-    row-gap: clamp(92px, 11vw, 158px);
-  }
-
-  .project-archive-item:nth-child(1) {
-    grid-row: 1;
-    grid-column: 1 / 5;
-    justify-self: start;
-    margin-top: clamp(26px, 3vw, 52px);
-  }
-
-  .project-archive-item:nth-child(2) {
-    grid-row: 1;
-    grid-column: 7 / 12;
-    justify-self: end;
-    margin-top: clamp(92px, 8vw, 136px);
-  }
-
-  .project-archive-item:nth-child(3) {
-    grid-row: 2;
-    grid-column: 3 / 7;
-    justify-self: start;
-    margin-top: 0;
-  }
-
-  .project-archive-item:nth-child(4) {
-    grid-row: 2;
-    grid-column: 8 / 13;
-    justify-self: end;
-    margin-top: clamp(70px, 7vw, 116px);
-  }
-
-  .project-archive-item:nth-child(5) {
-    grid-row: 3;
-    grid-column: 1 / 5;
-    justify-self: start;
-    margin-top: clamp(62px, 6vw, 104px);
-  }
-
-  .project-archive-item:nth-child(6) {
-    grid-row: 3;
-    grid-column: 6 / 11;
-    justify-self: end;
-    margin-top: 0;
-  }
-
-  /* H3.1: widened into a clearer large/medium/small rhythm (was a
-     narrower 216-240/232-256/200-216 spread) — still the same
-     deterministic nth-child mechanism, no runtime randomness, and still
-     comfortably under a column's share so hover scaling never clips a
-     neighboring cell. Unchanged in H3.4. */
-  .project-archive-item:nth-child(3n+1) { --bubble-size: clamp(230px, 22vw, 320px); } /* large */
-  .project-archive-item:nth-child(3n+2) { --bubble-size: clamp(205px, 19vw, 280px); } /* medium */
-  .project-archive-item:nth-child(3n)   { --bubble-size: clamp(185px, 17vw, 245px); } /* small */
-}
-
-/* H3.6: single-column vertical archive path — replaces the old uniform
-   centered stack with alternating left/end/center alignment and three
-   size tiers, so mobile still reads as a spatial sequence rather than
-   six identical circles. padding-inline floor raised to 16px (from the
-   originally-considered 10px) specifically to guarantee the ~16px
-   bubble-to-viewport-edge clearance target at the very narrowest tested
-   width (320px: 3vw resolves to 9.6px there, below the target, so the
-   clamp floor does the real work at that end). Idle float never runs
-   here (H3.3 requires hover:hover, which touch devices don't match), so
-   the only clearance need is focus-outline+shell bloom between stacked
-   rows — the 52px row-gap floor comfortably covers that. */
-@media (max-width: 767px) {
-  .project-archive-list {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    row-gap: clamp(52px, 14vw, 84px);
-    padding-inline: clamp(16px, 3vw, 22px);
-    align-items: start;
-  }
-
-  .project-archive-item {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 0;
-  }
-
-  .project-archive-item:nth-child(1) { justify-self: start; }
-  .project-archive-item:nth-child(2) { justify-self: end; }
-  .project-archive-item:nth-child(3) { justify-self: center; }
-  .project-archive-item:nth-child(4) { justify-self: start; }
-  .project-archive-item:nth-child(5) { justify-self: end; }
-  .project-archive-item:nth-child(6) { justify-self: center; }
-
-  /* Same deterministic nth-child mechanism as desktop/tablet — width-
-     based (min(vw,px)) rather than clamp(), matching the preferred
-     mobile direction, but read through the same --bubble-size variable
-     .project-archive-item already consumes. */
-  .project-archive-item:nth-child(3n+1) { --bubble-size: min(82vw, 330px); } /* large */
-  .project-archive-item:nth-child(3n+2) { --bubble-size: min(76vw, 304px); } /* medium */
-  .project-archive-item:nth-child(3n)   { --bubble-size: min(70vw, 278px); } /* small */
-
-  /* The desktop overlay padding/title size were tuned for 230-320px
-     bubbles; the small mobile tier (down to ~252px at narrow phones)
-     can crowd against the same values, so this trims padding and title
-     size slightly — the visible hierarchy (title -> year, keywords
-     already hidden under hover:none) is unchanged, only the numbers. */
-  .project-bubble-overlay {
-    padding: 20px clamp(16px, 5vw, 24px) clamp(24px, 7vw, 34px);
-  }
-
-  .project-bubble-title {
-    font-size: clamp(16px, 4.8vw, 21px);
-    max-width: 88%;
-  }
-
-  .project-bubble-meta {
-    margin-top: 6px;
-    font-size: clamp(10px, 3vw, 12px);
-  }
-}
-
-/* Very narrow phones: cap sizes a bit further so even "large" never
-   crowds a ~320-360px viewport uncomfortably. */
-@media (max-width: 379px) {
-  .project-archive-item:nth-child(3n+1) { --bubble-size: min(84vw, 300px); }
-  .project-archive-item:nth-child(3n+2) { --bubble-size: min(78vw, 276px); }
-  .project-archive-item:nth-child(3n)   { --bubble-size: min(72vw, 252px); }
 }
 
 html {
@@ -3469,128 +2694,6 @@ body {
   letter-spacing: -0.015em;
 }
 
-/* Archive: Selected Work titles readable at rest -------------------------
-   The overlay (title + year) is always visible, on a lighter wash than
-   the old hover-only state. Hover/focus keeps the existing small image
-   clarity and bubble response; nothing new animates. Keywords stay out
-   of the bubble to keep it calm. */
-.project-bubble-overlay {
-  opacity: 1;
-  background:
-    linear-gradient(
-      to top,
-      rgba(42, 29, 22, 0.62) 0%,
-      rgba(42, 29, 22, 0.24) 36%,
-      transparent 64%
-    );
-}
-
-.project-bubble-title,
-.project-bubble-meta {
-  transform: none;
-}
-
-.project-bubble-keywords,
-.project-bubble-meta-separator {
-  display: none;
-}
-
-/* Other Work: simple scalable list below the bubble field ----------------
-   Plain CSS grid, any number of items, no per-item placement, no motion
-   beyond a small hover response. Rendered by home.js only when at least
-   one project has tier: "other". */
-.other-work {
-  position: relative;
-  z-index: 2;
-  margin-top: clamp(72px, 10vw, 128px);
-}
-
-.other-work[hidden] {
-  display: none;
-}
-
-.other-work-heading {
-  margin: 0 0 clamp(18px, 2.5vw, 28px);
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(66, 34, 10, 0.2);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgb(66, 34, 10);
-}
-
-.other-work-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: clamp(24px, 3vw, 36px) clamp(20px, 3vw, 32px);
-}
-
-.other-work-link {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: rgb(66, 34, 10);
-  text-decoration: none;
-  border-radius: 4px;
-}
-
-.other-work-media {
-  display: block;
-  aspect-ratio: 4 / 3;
-  margin-bottom: 10px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: rgba(66, 34, 10, 0.06);
-}
-
-.other-work-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 300ms ease;
-}
-
-.other-work-title {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.other-work-meta {
-  font-size: 13px;
-  line-height: 1.4;
-  color: rgba(66, 34, 10, 0.78);
-}
-
-.other-work-link:hover .other-work-title {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.other-work-link:hover .other-work-media img {
-  transform: scale(1.02);
-}
-
-.other-work-link:focus-visible {
-  outline: 2px solid rgb(66, 34, 10);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .other-work-media img {
-    transition: none;
-  }
-
-  .other-work-link:hover .other-work-media img {
-    transform: none;
-  }
-}
-
 /* Project template support (mdp/_template.html) --------------------------
    New, opt-in classes only; existing project pages are unaffected. */
 .project-detail-lede {
@@ -3665,4 +2768,231 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px 32px;
+}
+
+/* =========================================================================
+   Portfolio 2027 — Editorial Archive
+   -------------------------------------------------------------------------
+   An editorial mosaic. Each project is an image with a small caption
+   beneath (title, then year · category). home.js renders projects in
+   archiveOrder; each archiveSize has a fixed span of the 12-column grid
+   (large 6 at 3:2, tall 3 matched to the large height, support 4 at 4:3),
+   so rows pack in plain DOM order with no per-project placement.
+   Does not touch .floating-archive::before geometry.
+   ========================================================================= */
+
+/* A little wider than the 72rem text measure used elsewhere, so the
+   mosaic has room at 1440px. Only the section's max-width changes; its
+   ::before surface spans 100vw from the centre and is unaffected. */
+.floating-archive {
+  max-width: min(77.5rem, 92vw);
+}
+
+/* The mosaic: twelve columns, fixed spans per archiveSize, filled in
+   DOM (= reading) order. With the homepage set — large, large / large,
+   tall, tall / support ×3 — every row closes at 12 of 12. */
+.project-archive-list {
+  --archive-gap-x: clamp(18px, 2.2vw, 32px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--archive-gap-x);
+  row-gap: clamp(40px, 4.4vw, 64px);
+  align-items: start;
+  container-type: inline-size;
+}
+
+.project-archive-item {
+  grid-column: span 4;
+}
+
+.project-archive-item[data-archive-size="large"] {
+  grid-column: span 6;
+}
+
+.project-archive-item[data-archive-size="tall"] {
+  grid-column: span 3;
+}
+
+/* A tall image takes exactly the height of a 6-column 3:2 image, so it
+   lines up with the large work beside it (its own image is exported at
+   3:4; the difference is a sliver of object-fit: cover). */
+.project-archive-item[data-archive-size="tall"] .project-window-media {
+  aspect-ratio: auto !important;
+  height: calc(((100cqw - 11 * var(--archive-gap-x)) / 2 + 5 * var(--archive-gap-x)) / 1.5);
+}
+
+.project-entry {
+  width: 100%;
+}
+
+.project-window {
+  display: block;
+  color: rgb(66, 34, 10);
+  text-decoration: none;
+}
+
+/* The image plane: no card, no padding — one hairline edge, drawn over
+   the image so light work (LA Footprints, the Cat board) keeps a clean
+   boundary, and a broad, low neutral shadow so every piece sits on the
+   Archive surface the same way. */
+.project-window-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 1px 2px rgba(60, 40, 25, 0.05),
+    0 24px 48px -30px rgba(60, 40, 25, 0.26);
+}
+
+.project-window-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 25, 0.07);
+  pointer-events: none;
+}
+
+.project-window-media img,
+.project-window-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.96) contrast(0.98);
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-window:hover .project-window-media img,
+.project-window:hover .project-window-media video,
+.project-window:focus-visible .project-window-media img,
+.project-window:focus-visible .project-window-media video {
+  transform: scale(1.02);
+  filter: none;
+}
+
+/* Caption rhythm, the same for every entry: image, ~12–16px, title,
+   5px, year · category. */
+.project-window-caption {
+  display: block;
+  margin-top: clamp(12px, 1.1vw, 16px);
+}
+
+.project-window-title {
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 300ms ease;
+}
+
+.project-window:hover .project-window-title,
+.project-window:focus-visible .project-window-title {
+  text-decoration-color: currentColor;
+}
+
+.project-window-meta {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: rgba(66, 34, 10, 0.64);
+}
+
+/* Large work gets a slightly larger title, still editorial in scale. */
+.project-archive-item[data-archive-size="large"] .project-window-title {
+  font-size: clamp(16px, 1.35vw, 20px);
+}
+
+.project-window:focus-visible {
+  outline: 2px solid rgb(66, 34, 10);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-window-media img,
+  .project-window-media video,
+  .project-window-title {
+    transition: none;
+  }
+
+  .project-window:hover .project-window-media img,
+  .project-window:hover .project-window-media video,
+  .project-window:focus-visible .project-window-media img,
+  .project-window:focus-visible .project-window-media video {
+    transform: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .project-archive-list {
+    row-gap: 44px;
+  }
+}
+
+/* Portrait tablet: the pair rows stay; a large image followed by tall
+   work takes the full width, and the tall pieces pair up beneath it. */
+@media (max-width: 900px) {
+  .project-archive-item[data-archive-size="large"]:has(+ .project-archive-item[data-archive-size="tall"]) {
+    grid-column: span 12;
+  }
+
+  .project-archive-item[data-archive-size="tall"] {
+    grid-column: span 6;
+  }
+
+  .project-archive-item[data-archive-size="tall"] .project-window-media {
+    aspect-ratio: 4 / 5 !important;
+    height: auto;
+  }
+}
+
+/* Large phones: large and support work full width, tall work in a pair. */
+@media (max-width: 767px) {
+  .project-archive-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --archive-gap-x: 14px;
+    row-gap: 32px;
+  }
+
+  .project-archive-item,
+  .project-archive-item[data-archive-size="large"],
+  .project-archive-item[data-archive-size="large"]:has(+ .project-archive-item[data-archive-size="tall"]) {
+    grid-column: span 2;
+  }
+
+  .project-archive-item[data-archive-size="tall"] {
+    grid-column: span 1;
+  }
+}
+
+/* Phones: one project per row, full-width artwork. */
+@media (max-width: 479px) {
+  .project-archive-list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 30px;
+  }
+
+  .project-archive-item,
+  .project-archive-item[data-archive-size="large"],
+  .project-archive-item[data-archive-size="large"]:has(+ .project-archive-item[data-archive-size="tall"]),
+  .project-archive-item[data-archive-size="tall"] {
+    grid-column: auto;
+  }
+  /* Square, so tall work does not outweigh the anchors above it. */
+  .project-archive-item[data-archive-size="tall"] .project-window-media {
+    aspect-ratio: 1 / 1 !important;
+  }
 }

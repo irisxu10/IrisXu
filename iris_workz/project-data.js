@@ -7,18 +7,34 @@
 // this data (canvas ecosystem, HTML archive, or mobile/reduced-motion
 // fallback), not to the data itself.
 //
-// tier (optional) — where the project appears in the Archive:
-//   "selected"  large bubble field (max 6; extras fall into Other Work)
-//   "other"     simple Other Work list below the bubbles
-//   "hidden"    not shown
-// Records without a tier are treated as "selected" (or "hidden" when
-// featured is false). For "other" entries, thumbnail: { src, alt } and
-// category: "…" are optional; preview is used when thumbnail is absent.
+// tier (optional) — curatorial grouping. "selected" and "other" both
+//   appear in the one Archive bubble field (selected first, then other,
+//   each by order); "hidden" is not shown. Records without a tier are
+//   "selected" (or "hidden" when featured is false).
+// archiveOrder (optional) — position in the homepage Archive, separate
+//   from order (the project's own sequence). Entries without it follow,
+//   selected work first, then other work, each by order.
+// archiveSize (optional) — "large" | "tall" | "support": the project's
+//   piece in the Archive mosaic (style.css gives each a fixed number of
+//   the 12 columns: 6, 3 and 4). Defaults to "support".
+// archiveRatio (optional) — the Archive image's aspect ratio as "w/h".
+//   The mosaic expects 3/2 for large, 3/4 for tall and 4/3 for support,
+//   and homepage images are exported at those ratios. Defaults to "4/3".
+// archiveFocus (optional) — "top" | "bottom" | "left" | "right" when a
+//   ratio crop should keep that edge rather than the centre.
+// thumbnail (optional) — { src, alt }, the Archive image; preview is used
+//   when it is absent. The layout itself lives in home.js / style.css, so
+//   adding a project needs only a record, a size and an image.
+// For "other" entries, thumbnail: { src, alt } and category: "…" are
+// optional; preview is used when thumbnail is absent.
 
 window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 1,
     id: "coffee-cup",
+    archiveOrder: 3,
+    archiveSize: "large",
+    archiveRatio: "3/2",
     title: "What’s in Your Coffee Cup?",
     shortTitle: "Coffee Cup",
     year: "2025",
@@ -29,8 +45,12 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "Coffee moments—volume, flavor, time, and mood—translated into generative visual patterns and printed onto acrylic and coffee-stained canvas.",
     preview: {
       type: "image",
-      src: "assets/C.jpg",
-      alt: "Coffee Project Preview"
+      src: "assets/projects/coffee/thumb.jpg",
+      alt: "Acrylic pieces on wooden bases, each holding a printed coffee visualization over a real coffee splatter"
+    },
+    thumbnail: {
+      src: "assets/projects/coffee/archive/homepage-hero.jpg",
+      alt: "The finished series installed on a corrugated exhibition wall: sixteen acrylic coffee records on wooden ledges beside the project title card"
     },
     destination: {
       href: "mdp/coffee.html",
@@ -50,6 +70,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 2,
     id: "cono",
+    archiveOrder: 4,
+    archiveSize: "tall",
+    archiveRatio: "3/4",
     title: "CONO",
     shortTitle: "CONO",
     year: "2025",
@@ -63,6 +86,10 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       src: "assets/CONO.png",
       alt: "CONO coffee journaling app case study poster with phone mockup screens"
     },
+    thumbnail: {
+      src: "assets/projects/cono/archive/homepage-hero.jpg",
+      alt: "Two CONO app screens on plum: the home dashboard with its Log Your Brew button, and a saved record whose brew has become a field of soft pink marks"
+    },
     destination: {
       href: "mdp/cono.html",
       external: false
@@ -75,6 +102,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 3,
     id: "artquest-getty",
+    archiveOrder: 2,
+    archiveSize: "large",
+    archiveRatio: "3/2",
     title: "ArtQuest at Getty",
     shortTitle: "ArtQuest",
     year: "2024",
@@ -88,6 +118,10 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       src: "assets/G1.jpg",
       alt: "ArtQuest at Getty task and artwork cards arranged for gameplay on a table"
     },
+    thumbnail: {
+      src: "assets/projects/artquest/archive/homepage-hero.jpg",
+      alt: "The redesigned ArtQuest deck laid out: card box, card backs, artwork cards and colour-coded task cards"
+    },
     destination: {
       href: "mdp/artquest.html",
       external: false
@@ -100,6 +134,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 4,
     id: "sofa-and-i",
+    archiveOrder: 6,
+    archiveSize: "support",
+    archiveRatio: "4/3",
     title: "The Sofa and I",
     shortTitle: "The Sofa and I",
     year: "2025",
@@ -113,6 +150,10 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       src: "assets/S0.jpg",
       alt: "Long exposure self-portrait"
     },
+    thumbnail: {
+      src: "assets/projects/sofa-and-i/archive/homepage-hero.jpg",
+      alt: "Long-exposure self-portrait on a sofa, a hand-drawn light trail crossing the frame beside fading after-images"
+    },
     destination: {
       href: "mdp/exposure.html",
       external: false
@@ -125,6 +166,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 5,
     id: "letter-from-your-cat",
+    archiveOrder: 7,
+    archiveSize: "support",
+    archiveRatio: "4/3",
     title: "A Letter from Your Cat",
     shortTitle: "Letter from Your Cat",
     year: "2024",
@@ -138,6 +182,10 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       src: "assets/Cat.png",
       alt: "A Letter from Your Cat"
     },
+    thumbnail: {
+      src: "assets/projects/letter-from-your-cat/archive/homepage-hero.jpg",
+      alt: "“A letter from your cat” written in the cat-claw script, five blue vertical columns of glyphs, beside a traced claw scratch"
+    },
     destination: {
       href: "mdp/catletter.html",
       external: false
@@ -150,6 +198,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 6,
     id: "creative-tech-playground",
+    archiveOrder: 8,
+    archiveSize: "support",
+    archiveRatio: "4/3",
     title: "Creative Technology Playground",
     shortTitle: "Tech Playground",
     year: "2024–2025",
@@ -163,6 +214,10 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       src: "assets/handpose.mp4",
       alt: "Video demo of a hand-pose creative-technology experiment from the playground archive"
     },
+    thumbnail: {
+      src: "assets/projects/creative-tech-playground/archive/homepage-hero.jpg",
+      alt: "TouchDesigner particle mandala beside purple ring studies and the retro grid of a hand-controlled browser game"
+    },
     destination: {
       href: "https://irisxu10.github.io/XXU_Artcenter/CT2/index.html",
       external: true
@@ -175,6 +230,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 7,
     id: "la-footprints",
+    archiveOrder: 1,
+    archiveSize: "large",
+    archiveRatio: "3/2",
     title: "LA Footprints",
     shortTitle: "LA Footprints",
     year: "2026",
@@ -190,8 +248,8 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       alt: "Four circular badges drawn from the real streets around places in Los Angeles County"
     },
     thumbnail: {
-      src: "assets/projects/la-footprints/thumb.jpg",
-      alt: "Four circular badges drawn from the real streets around places in Los Angeles County"
+      src: "assets/projects/la-footprints/archive/homepage-hero.jpg",
+      alt: "LA Footprints title above four circular badges drawn from the real streets around places in Los Angeles County"
     },
     destination: {
       href: "other-work/la-footprints.html",
@@ -205,6 +263,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 8,
     id: "freeway-frequencies",
+    archiveOrder: 5,
+    archiveSize: "tall",
+    archiveRatio: "3/4",
     title: "Freeway Frequencies",
     shortTitle: "Freeway Frequencies",
     year: "2026",
@@ -220,7 +281,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
     },
     thumbnail: {
-      src: "assets/projects/freeway-frequencies/thumb.jpg",
+      src: "assets/projects/freeway-frequencies/archive/homepage-hero.jpg",
       alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
     },
     destination: {

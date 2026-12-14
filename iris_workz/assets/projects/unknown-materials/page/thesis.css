@@ -1,0 +1,87 @@
+.um {
+  --gap: clamp(24px, 5vw, 90px);
+  padding-top: var(--inner-header-height);
+  background: #fbfbfa;
+  color: #17191c;
+  font: 400 clamp(17px,1.35vw,22px)/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.um :is(h1,h2,h3,h4,p,figure,ol) { margin: 0; padding: 0; font: inherit; color: inherit }
+.um :is(h1,h2,h3,h4) { line-height: 1.05; letter-spacing: -.045em; text-wrap: balance }
+.um h1 { font-size: clamp(40px,7.5vw,135px); line-height:.91; text-transform:uppercase; letter-spacing:-.065em; margin: .35em 0 }
+.um h2 { font-size: clamp(36px,4.6vw,84px); max-width: 28ch; margin-bottom:.55em }
+.um h3 { font-size:clamp(29px,3vw,54px); margin: 2em 0 .85em }
+.um h4 { font-size:clamp(23px,2vw,36px); margin-bottom:.5em }
+.um p { max-width: 62ch; margin-bottom: 1em }
+.um .lead { font-size:clamp(21px,2vw,36px); max-width:49ch; letter-spacing:-.022em; line-height:1.35 }
+.um .label { font-size:12px; text-transform:uppercase; letter-spacing:.11em; margin-bottom:2em; font-weight:500 }
+.um .note,.um figcaption { font-size:14px; line-height:1.45; opacity:.8; margin-top:12px }
+.um :is(img,video,canvas) { display:block; width:100%; height:auto }
+.um :is(a,button) { color:inherit; font:inherit; font-size:16px; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; display:inline-block; padding:12px 0 }
+.um :is(a,button):hover { text-decoration-thickness:2px }
+.um :focus-visible { outline:3px solid #478bd8; outline-offset:4px }
+.um .dark { background:#0a0d11; color:#f4f6fa; color-scheme:dark }
+.um .wrap { width:min(89%,1580px); margin:auto }
+.um .space { padding-block:clamp(68px,8vw,155px) }
+.um :is(.cover,.pair,.end) { display:grid; align-items:center; gap:var(--gap); grid-template-columns:1fr 1fr }
+.um .cover { padding: 3vw 0; grid-template-columns: 46% 51%; gap:3% }
+.um .cover>div { display:flex; flex-direction:column; align-items:start; justify-content:space-between; height:100% }
+.um .cover p { max-width:36ch }
+.um .cover .label { max-width:none }
+.um .cover a { font-size:14px }
+.um .modes,.um .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2vw }
+.um .modes>div,.um .installation,.um .paths>div { border-top:1px solid #bfc3c6; padding-top:22px }
+.um svg { height:80px; stroke:currentColor; stroke-width:1.25; fill:none; margin-bottom:24px }
+.um .modes p { max-width:32ch; font-size:17px }
+.um .pair { grid-template-columns:1.85fr 1fr }
+.um .installation .pair div img { margin-top:2vw }
+.um .film { max-width:1120px; margin:var(--gap) auto 8vw }
+.um #study { scroll-margin-top:75px }
+.um .stage { background:radial-gradient(ellipse at 50% 79%,#263345,transparent 44%), #080b10 }
+.um canvas { aspect-ratio: 1.48; cursor:grab; touch-action:none }
+.um canvas:active { cursor:grabbing }
+.um button { background:none; border:1px solid #8593a4; padding:12px 18px; border-radius:30px; cursor:pointer; text-decoration:none; touch-action:none; user-select:none }
+.um button:active { background:#303a48 }
+.um .collection { display:grid; grid-template-columns:repeat(5,1fr); gap:1vw; margin-bottom:2em }
+.um .collection a { text-decoration:none; text-align:center }
+.um .collection a:hover { text-decoration:underline }
+.um .collection img { margin-bottom:1em }
+.um .comparison { margin:2em 0 }
+.um .comparison img { aspect-ratio:1.25; object-fit:cover; object-position:65% center }
+.um .comparison>div { display:grid; grid-template-columns: 15% 1fr 1fr; gap:1.5vw; margin-bottom:2em; align-items:center }
+.um .system { background:#e9ebed }
+.um .paths>div { padding:20px 0 }
+.um ol { list-style:none; display:flex; align-items:center; font-size:16px }
+.um li { display:flex; align-items:center; flex:1 }
+.um li+li:before { content:'→'; margin:0 1.5vw 0 .5vw; font-size:24px }
+.um .end { grid-template-columns:1.5fr 1fr }
+.um .end figure { max-width:440px; justify-self:end }
+@media(max-width:1000px) {
+  .um .pair { grid-template-columns:1.3fr 1fr }
+  .um .system .pair { grid-template-columns:1fr }
+  .um .system figure { max-width:530px }
+  .um .cover .label { font-size:10px; margin:1em 0 }
+  .um .collection a { font-size:14px }
+}
+@media(max-width:740px) {
+  .um { padding-top:var(--inner-header-height) }
+  .um :is(.cover,.pair,.end,.modes,.steps) { grid-template-columns:1fr; gap:28px }
+  .um .cover { padding:16px 0 32px; gap:12px }
+  .um .cover .label { margin-top:16px; letter-spacing:.07em }
+  .um .cover>div { display:contents }
+  .um .cover>div>a:last-child { order:2 }
+  .um h1 { font-size:14vw }
+  .um .modes>div { display:grid; grid-template-columns:24% 1fr; column-gap:16px }
+  .um svg { grid-row:span 2; width:100%; height:auto }
+  .um .modes p { margin:0 }
+  .um .film { margin:46px 0 68px }
+  .um .collection { grid-template-columns:1fr; gap:0 }
+  .um .collection a { display:flex; align-items:center; gap:20px; border-top:1px solid #333940; font-size:16px }
+  .um .collection img { width:30%; max-width:110px; margin:0 }
+  .um .comparison>div { grid-template-columns:1fr 1fr; gap:12px }
+  .um .comparison h4 { grid-column:1/-1 }
+  .um .comparison figure { align-self:start }
+  .um .comparison img { aspect-ratio:.86; object-position:70% center }
+  .um ol { flex-direction:column; align-items:start }
+  .um li+li:before { content:'↓'; margin-right:12px }
+  .um .end figure { width:80%; justify-self:start }
+}
