@@ -41,7 +41,7 @@
   function getArchiveImage(project) {
     var thumb = project.thumbnail;
     if (thumb && thumb.src) {
-      return { type: thumb.type || "image", src: thumb.src, alt: thumb.alt || "" };
+      return { type: thumb.type || "image", src: thumb.src, alt: thumb.alt || "", mobileSrc: thumb.mobileSrc, mobileRatio: thumb.mobileRatio };
     }
     return project.preview || {};
   }
@@ -75,7 +75,23 @@
       if (ARCHIVE_FOCUS[project.archiveFocus]) {
         el.style.objectPosition = ARCHIVE_FOCUS[project.archiveFocus];
       }
-      media.appendChild(el);
+      // Optional closer composition for narrow screens (thumbnail.mobileSrc,
+      // with its own mobileRatio): a <picture> source, so only one file loads.
+      var mobileRatio = image.mobileSrc && el.tagName === "IMG"
+        ? /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/.exec(image.mobileRatio || "") : null;
+      if (mobileRatio) {
+        var picture = document.createElement("picture");
+        var source = document.createElement("source");
+        source.media = "(max-width: 900px)";
+        source.srcset = image.mobileSrc;
+        picture.appendChild(source);
+        picture.appendChild(el);
+        media.style.setProperty("--archive-mobile-ratio", mobileRatio[1] + " / " + mobileRatio[2]);
+        media.classList.add("has-mobile-image");
+        media.appendChild(picture);
+      } else {
+        media.appendChild(el);
+      }
     }
 
     return media;

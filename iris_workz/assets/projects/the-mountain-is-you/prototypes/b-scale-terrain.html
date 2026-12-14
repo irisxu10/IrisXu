@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype B — Scale / terrain (internal)</title>
+<style>
+  html,body{margin:0;background:#f4f1ec;color:#2b2723;font:13px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:end;max-width:1200px;margin:6vh auto;padding:0 4vw}
+  .view{position:relative;aspect-ratio:3/4;max-height:84vh;overflow:hidden;background:#e7e2da;touch-action:none;cursor:grab}
+  .cam{position:absolute;left:0;top:0;width:1800px;height:2403px;transform-origin:0 0;will-change:transform}
+  .cam img{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
+  .whole{left:0;top:0;width:1800px;height:2403px}
+  .macro{left:318.7px;top:1103.6px;width:1411.4px;height:929.5px;opacity:0;transition:none}
+  .side label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:10px}
+  input[type=range]{width:100%}
+  ol{list-style:none;padding:0;margin:14px 0 0;display:flex;justify-content:space-between;font-size:11px;opacity:.55}
+  .readout{margin-top:28px;font-size:15px;min-height:3em}
+  @media (max-width:760px){.wrap{grid-template-columns:1fr}.view{max-height:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="view" id="view" aria-label="Large painting of mountains over a lake. Use the distance control to move from the whole painting to its surface.">
+    <div class="cam" id="cam">
+      <img class="whole" src="../interactive/landscape-whole.jpg" width="1800" height="2403" alt="">
+      <img class="macro" id="macro" src="../interactive/landscape-macro.jpg" width="3600" height="2372" alt="">
+    </div>
+  </div>
+  <div class="side">
+    <label for="d">Distance</label>
+    <input id="d" type="range" min="0" max="3" step="0.001" value="0">
+    <ol><li>Wall</li><li>Ridge</li><li>Stroke</li><li>Surface</li></ol>
+    <p class="readout" id="r">The whole painting.</p>
+  </div>
+</div>
+<script>
+/* Camera stops in painting pixels (2318 × 3094 corrected photograph).
+   The macro photograph (DSCF2368) is registered at x402 y1408 w1828 by image correlation. */
+const STOPS=[ /* painting px of the 1800 × 2403 whole image; macro = Iris's Lightroom export of DSCF2368, registered */
+  {x:900,y:1201,w:1800,t:'The whole painting.'},
+  {x:916,y:1475,w:854,t:'A ridge above the lake.'},
+  {x:784,y:1336,w:334, t:'Snow becomes a stroke of white.'},
+  {x:765,y:1320,w:163,t:'Canvas weave under the paint.'}];
+const view=document.getElementById('view'),cam=document.getElementById('cam'),macro=document.getElementById('macro'),d=document.getElementById('d'),r=document.getElementById('r');
+let pan=[0,0];
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function camAt(v){const i=Math.min(2,Math.floor(v)),f=ease(v-i),a=STOPS[i],b=STOPS[i+1];
+  /* interpolate width geometrically so zoom speed feels even */
+  return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,w:a.w*Math.pow(b.w/a.w,f),i:Math.round(v)}}
+function render(){const v=+d.value,c=camAt(v),W=view.clientWidth,H=view.clientHeight,s=W/c.w;
+  const maxPan=c.w*.35; const x=c.x+Math.max(-maxPan,Math.min(maxPan,pan[0])), y=c.y+Math.max(-maxPan,Math.min(maxPan,pan[1]));
+  cam.style.transform=`translate(${W/2-x*s}px,${H/2-y*s}px) scale(${s})`;
+  /* macro photograph takes over as soon as the whole photograph runs out of resolution */
+  const dpr=devicePixelRatio||1, density=s*dpr;            /* screen px per painting px */
+  macro.style.opacity=Math.max(0,Math.min(1,(density-0.55)/0.45)).toFixed(3);
+  r.textContent=STOPS[c.i].t}
+d.addEventListener('input',()=>{pan=[0,0];render()});
+let drag=null;
+view.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,pan[0],pan[1]];view.setPointerCapture(e.pointerId);view.style.cursor='grabbing'});
+view.addEventListener('pointermove',e=>{if(!drag)return;const s=view.clientWidth/camAt(+d.value).w;pan=[drag[2]-(e.clientX-drag[0])/s,drag[3]-(e.clientY-drag[1])/s];render()});
+view.addEventListener('pointerup',()=>{drag=null;view.style.cursor='grab'});
+addEventListener('resize',render);render();
+window.__setDistance=v=>{d.value=v;pan=[0,0];render()};
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype C — Contour transition (internal)</title>
+<style>
+  html,body{margin:0;background:#f4f1ec;color:#2b2723;font:13px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+  main{max-width:1200px;margin:6vh auto;padding:0 4vw}
+  .row{display:grid;grid-template-columns:.75fr 2.69fr 2.7fr;gap:28px;align-items:end}
+  figure{margin:0;position:relative}
+  figure img{display:block;width:100%;height:auto}
+  figure svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  figure path{fill:none;stroke:#b3261e;stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.0;transition:opacity .4s}
+  figure.on path{opacity:.9}
+  .line{margin-top:60px;height:180px}
+  .line svg{width:100%;height:100%}
+  .line path{fill:none;stroke:#2b2723;stroke-width:1.2;vector-effect:non-scaling-stroke}
+  input{width:100%;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <div class="row">
+    <figure id="f0"><img src="../paintings/blue-ochre-1200.jpg" width="901" height="1200" alt=""><svg viewBox="0 0 1 1" preserveAspectRatio="none"><path/></svg></figure>
+    <figure id="f1"><img src="../paintings/white-gold-1200.jpg" width="1200" height="447" alt=""><svg viewBox="0 0 1 1" preserveAspectRatio="none"><path/></svg></figure>
+    <figure id="f2"><img src="../paintings/night-1200.jpg" width="1200" height="445" alt=""><svg viewBox="0 0 1 1" preserveAspectRatio="none"><path/></svg></figure>
+  </div>
+  <div class="line"><svg viewBox="0 0 1000 180" preserveAspectRatio="none"><path id="morph"/></svg></div>
+  <input id="s" type="range" min="0" max="2" step="0.001" value="0" aria-label="Move between ridge lines">
+</main>
+<script>
+const KEYS=['blueOchre','whiteGold','night'];
+fetch('../data/ridges.json').then(r=>r.json()).then(R=>{
+  KEYS.forEach((k,i)=>{const c=R[k],n=c.y.length;
+    document.querySelector(`#f${i} path`).setAttribute('d',c.y.map((y,j)=>(j?'L':'M')+(c.x[0]+(c.x[1]-c.x[0])*j/(n-1)).toFixed(4)+' '+y.toFixed(4)).join(' '))});
+  /* each line normalised to its own vertical range, so the shapes — not the positions — are compared */
+  const norm=KEYS.map(k=>{const y=R[k].y,lo=Math.min(...y),hi=Math.max(...y);return y.map(v=>(v-lo)/(hi-lo||1))});
+  const s=document.getElementById('s'),m=document.getElementById('morph');
+  function draw(){const v=+s.value,i=Math.min(1,Math.floor(v)),f=v-i,e=f*f*(3-2*f),a=norm[i],b=norm[i+1],n=a.length;
+    m.setAttribute('d',a.map((y,j)=>(j?'L':'M')+(1000*j/(n-1)).toFixed(1)+' '+(20+140*(y+(b[j]-y)*e)).toFixed(1)).join(' '));
+    KEYS.forEach((k,j)=>document.getElementById('f'+j).classList.toggle('on',Math.abs(v-j)<.35))}
+  s.addEventListener('input',draw);draw();window.__setMorph=v=>{s.value=v;draw()};window.__ready=true;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Mountain Field — Iris Xu</title>
+  <meta name="description" content="An interactive surface built from photographs of Iris Xu's painting series The Mountain Is You. 2026 digital translation.">
+  <script src="../../../../../site-lock.js"></script>
+  <link rel="stylesheet" href="mountain-field.css">
+</head>
+<body>
+  <main class="mf" aria-labelledby="mf-title">
+    <canvas class="mf-canvas" role="img" aria-label="The Mountain Field: an interactive surface built from photographs of the paintings."></canvas>
+
+    <div class="mf-fallback">
+      <div class="mf-fb-frame"><img data-mf-fallback alt=""></div>
+      <label class="mf-fb-scale">Distance <input type="range" min="1" max="3.5" step="0.05" value="1" data-mf-scale></label>
+      <p>This device can't draw the interactive surface. The photographs of the paintings are on the <a href="../../../../other-work/the-mountain-is-you.html">case study page</a>.</p>
+    </div>
+
+    <header class="mf-top">
+      <div class="mf-title">
+        <h1 id="mf-title">The Mountain Field</h1>
+        <a class="mf-back" href="../../../../other-work/the-mountain-is-you.html">← The Mountain Is You</a>
+      </div>
+      <nav class="mf-nav" aria-label="Works in the series">
+        <span class="mf-count" aria-hidden="true"><b data-mf-n>04</b> / 08</span>
+        <ol>
+          <li><button type="button" data-mf-go="1" aria-label="Work 1"><img src="nav/01.jpg" alt="" height="16"><span>01</span></button></li>
+          <li><button type="button" data-mf-go="2" aria-label="Work 2"><img src="nav/02.jpg" alt="" height="16"><span>02</span></button></li>
+          <li><button type="button" data-mf-go="3" aria-label="Work 3"><img src="nav/03.jpg" alt="" height="16"><span>03</span></button></li>
+          <li><button type="button" data-mf-go="4" aria-label="Work 4"><img src="nav/04.jpg" alt="" height="16"><span>04</span></button></li>
+          <li><button type="button" data-mf-go="5" aria-label="Work 5"><img src="nav/05.jpg" alt="" height="16"><span>05</span></button></li>
+          <li><button type="button" data-mf-go="6" aria-label="Work 6"><img src="nav/06.jpg" alt="" height="16"><span>06</span></button></li>
+          <li><button type="button" data-mf-go="7" aria-label="Work 7"><img src="nav/07.jpg" alt="" height="16"><span>07</span></button></li>
+          <li><button type="button" data-mf-go="8" aria-label="Work 8"><img src="nav/08.jpg" alt="" height="16"><span>08</span></button></li>
+        </ol>
+      </nav>
+    </header>
+
+    <canvas class="mf-snap" data-mf-snap aria-hidden="true"></canvas>
+    <svg class="mf-carry" data-mf-carry aria-hidden="true"><path d=""/></svg>
+    <svg class="mf-ridge" data-mf-ridge viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="" vector-effect="non-scaling-stroke"/></svg>
+
+    <footer class="mf-bottom">
+      <p class="mf-meta" data-mf-meta></p>
+      <p class="mf-hint" data-mf-hint aria-live="polite"></p>
+      <div class="mf-tools">
+        <button type="button" data-mf-reset>Reset</button>
+        <button type="button" class="mf-more-btn" aria-expanded="false" aria-controls="mf-more">More</button>
+      </div>
+    </footer>
+
+    <div class="mf-more" id="mf-more" hidden>
+      <dl>
+        <dt>Move</dt><dd>light</dd>
+        <dt>Scroll · pinch · + −</dt><dd>distance</dd>
+        <dt>Press, up close · Space</dt><dd>contact</dd>
+        <dt>Drag</dt><dd>disturb the paint</dd>
+        <dt>Release</dt><dd>the trace holds, then recovers</dd>
+        <dt>1–8 · ← →</dt><dd>another work</dd>
+        <dt>R</dt><dd>reset</dd>
+      </dl>
+      <p>Built from photographs of the paintings. The surface and its response are image-derived interpretations, not a 3D scan. Nothing here changes the paintings.</p>
+      <button type="button" data-mf-save>Save this view as a still</button>
+    </div>
+
+    <div class="mf-intro" data-mf-intro aria-hidden="true">
+      <p class="mf-intro-t">The Mountain Field</p>
+      <p class="mf-intro-s">A responsive translation of eight paintings</p>
+    </div>
+    <div class="mf-cursor" data-mf-cursor aria-hidden="true"></div>
+
+    <p class="mf-sr" aria-live="polite" data-mf-live></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="mountain-field.js"></script>
+</body>
+</html>

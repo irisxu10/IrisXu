@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script src="../site-lock.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Mountain Is You — Iris Xiaomeng Xu</title>
+  <meta name="description" content="The Mountain Is You: a series of eight paintings, installed together in April 2024, and a 2026 digital translation that lets the visitor move closer to the canvas and move light across its surface.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/projects/the-mountain-is-you/page/mountain.css">
+</head>
+
+<body class="project-detail-page tm-page">
+  <header></header>
+
+  <main class="project-detail-main tm">
+
+    <a class="project-detail-back" href="../index.html#floating-archive">&larr; Back to Archive</a>
+
+    <!-- 01 · THE MOUNTAIN IS YOU ======================================================= -->
+    <section class="tm-hero tm-col" aria-labelledby="tm-title">
+      <div class="tm-hero-grid">
+        <div>
+          <p class="tm-label">Painting series · Digital translation</p>
+          <h1 class="tm-title" id="tm-title">The Mountain Is&nbsp;You</h1>
+          <p class="tm-lede">Eight paintings of the same subject, installed together on one wall in April 2024. In 2026 I returned to their photographs and built a way of looking at them more closely&nbsp;— moving toward the canvas until the mountain turns into paint, and moving a light across it until the surface shows its relief.</p>
+          <dl class="tm-facts">
+            <dt>Original</dt><dd>Painting series, 8 works including a triptych. Installed April&nbsp;2024</dd>
+            <dt>Translation</dt><dd>Interactive web piece, 2026</dd>
+            <dt>Made with</dt><dd>Corrected photographs of the paintings, image-derived surface maps, WebGL</dd>
+          </dl>
+        </div>
+        <figure class="tm-hero-art tm-hero-art--portrait">
+          <img src="../assets/projects/the-mountain-is-you/paintings/blue-ochre.jpg" width="1802" height="2400"
+               srcset="../assets/projects/the-mountain-is-you/paintings/blue-ochre-1200.jpg 901w, ../assets/projects/the-mountain-is-you/paintings/blue-ochre.jpg 1802w"
+               sizes="(max-width: 1000px) 92vw, 560px"
+               alt="Vertical painting in three bands: a saturated blue field between two ochre bands. A white, foaming water form fills the lower blue field; a tall ochre mountain drawn in dark line rises on the right.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 · ONE MOUNTAIN, MANY STATES ================================================= -->
+    <section class="tm-chapter" aria-labelledby="tm-states">
+      <div class="tm-col tm-head">
+        <p class="tm-label">01 · The series</p>
+        <h2 id="tm-states">One mountain, many states</h2>
+        <div class="tm-text">
+          <p>The mountain is never painted the same way twice. It is split by a field of blue, scattered across three narrow panels, built up in white relief and metallic gold, sunk into black, set behind river stones, scraped back, turned red.</p>
+          <p class="tm-quiet">Shown below at their relative size, in the order they hung, measured from the installation photograph.</p>
+        </div>
+      </div>
+      <div class="tm-col">
+        <div class="tm-wall" role="list">
+          <a role="listitem" href="#tm-w1"><img style="--h:230" src="../assets/projects/the-mountain-is-you/paintings/blue-ochre-1200.jpg" width="901" height="1200" alt="Blue and ochre painting, work 1" loading="lazy"></a>
+          <a role="listitem" href="#tm-w2"><img style="--h:220" src="../assets/projects/the-mountain-is-you/paintings/triptych-1200.jpg" width="1200" height="1087" alt="Triptych of three narrow vertical panels, work 2" loading="lazy"></a>
+          <a role="listitem" href="#tm-w3"><img style="--h:345" src="../assets/projects/the-mountain-is-you/paintings/large-landscape-1200.jpg" width="899" height="1200" alt="Large painting of mountains above a lake, work 3" loading="lazy"></a>
+          <div class="tm-wall-pair" role="listitem">
+            <a href="#tm-w4"><img style="--h:147" src="../assets/projects/the-mountain-is-you/paintings/white-gold-1200.jpg" width="1200" height="447" alt="White and gold relief painting, work 4" loading="lazy"></a>
+            <a href="#tm-w5"><img style="--h:148" src="../assets/projects/the-mountain-is-you/paintings/night-1200.jpg" width="1200" height="446" alt="Black night landscape, work 5" loading="lazy"></a>
+          </div>
+          <a role="listitem" href="#tm-w6"><img style="--h:183" src="../assets/projects/the-mountain-is-you/paintings/river-rocks-1200.jpg" width="900" height="1200" alt="River stones below a peak, work 6" loading="lazy"></a>
+          <a role="listitem" href="#tm-w7"><img style="--h:180" src="../assets/projects/the-mountain-is-you/paintings/navy-scraped-1200.jpg" width="902" height="1200" alt="Navy and pale scraped painting, work 7" loading="lazy"></a>
+          <a role="listitem" href="#tm-w8"><img style="--h:178" src="../assets/projects/the-mountain-is-you/paintings/red-form-1200.jpg" width="902" height="1200" alt="Red form against blue, work 8" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · ENTER THE PAINTING ======================================================== -->
+    <section class="tm-chapter" aria-labelledby="tm-enter">
+      <div class="tm-col tm-head">
+        <p class="tm-label">02 · Distance</p>
+        <h2 id="tm-enter">Enter the painting</h2>
+        <div class="tm-text">
+          <p>From across the room this is a landscape: peaks, snow, a lake, a line of trees. Keep scrolling and the view moves toward one snowfield. Somewhere on the way it stops being snow.</p>
+        </div>
+      </div>
+      <div class="tm-scroll" data-tm-scroll style="--run: 340vh">
+        <div class="tm-sticky" data-tm-stage="landscape" tabindex="0" role="img"
+             aria-label="The large landscape painting, seen from the whole canvas down to its surface as you scroll. Move the pointer or use the arrow keys to move the light.">
+          <canvas></canvas>
+          <ol class="tm-stops" aria-hidden="true">
+            <li data-tm-stop>Painting</li><li data-tm-stop>Landscape</li><li data-tm-stop>Brushwork</li><li data-tm-stop>Canvas</li>
+          </ol>
+        </div>
+        <div class="tm-static tm-static--pair tm-col">
+          <figure>
+            <img src="../assets/projects/the-mountain-is-you/paintings/large-landscape.jpg" width="1798" height="2400" loading="lazy"
+                 srcset="../assets/projects/the-mountain-is-you/paintings/large-landscape-1200.jpg 899w, ../assets/projects/the-mountain-is-you/paintings/large-landscape.jpg 1798w" sizes="(max-width: 760px) 92vw, 40vw"
+                 alt="Large vertical painting: layered mountains in white, rust, green and violet strokes above a blue lake, with dark trees at the right edge and a red arc in the sky.">
+          </figure>
+          <figure>
+            <img src="../assets/projects/the-mountain-is-you/interactive/landscape-macro-m.jpg" width="2800" height="1845" loading="lazy"
+                 alt="Close photograph of the same painting: snow-white strokes over rust and violet paint, with the canvas weave visible through thin passages.">
+            <figcaption>The lower half of the same painting, photographed close.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · PAINT AS TERRAIN ========================================================== -->
+    <section class="tm-chapter" aria-labelledby="tm-terrain">
+      <div class="tm-col tm-head">
+        <p class="tm-label">03 · Surface</p>
+        <h2 id="tm-terrain">Paint as terrain</h2>
+        <div class="tm-text">
+          <p>Close enough, every painting in the series becomes a landscape of its own: ridges of white relief, crumpled metal, foam built up on the weave, a red stroke dragged through wet blue.</p>
+        </div>
+      </div>
+      <div class="tm-col tm-macro">
+        <figure class="tm-macro-full">
+          <img src="../assets/projects/the-mountain-is-you/details/white-gold-ridge.jpg" width="2400" height="1600" loading="lazy"
+               srcset="../assets/projects/the-mountain-is-you/details/white-gold-ridge-1200.jpg 1200w, ../assets/projects/the-mountain-is-you/details/white-gold-ridge.jpg 2400w" sizes="(max-width: 1300px) 92vw, 1240px"
+               alt="Close, angled view of the white and gold painting: thick white relief forming peaks along the top edge of a field of crumpled gold-coloured metallic material.">
+        </figure>
+        <div class="tm-macro-row">
+          <figure>
+            <img src="../assets/projects/the-mountain-is-you/details/blue-ochre-crest-1200.jpg" width="1200" height="800" loading="lazy"
+                 srcset="../assets/projects/the-mountain-is-you/details/blue-ochre-crest-1200.jpg 1200w, ../assets/projects/the-mountain-is-you/details/blue-ochre-crest.jpg 2400w" sizes="(max-width: 760px) 92vw, 56vw"
+                 alt="Detail of the blue and ochre painting: raised white paint along the crest of the blue field, meeting the ochre band with its dark drawn mountain.">
+          </figure>
+          <figure class="tm-offset">
+            <img src="../assets/projects/the-mountain-is-you/details/night-peak-1200.jpg" width="1200" height="800" loading="lazy"
+                 srcset="../assets/projects/the-mountain-is-you/details/night-peak-1200.jpg 1200w, ../assets/projects/the-mountain-is-you/details/night-peak.jpg 2400w" sizes="(max-width: 760px) 92vw, 40vw"
+                 alt="Detail of the night painting: a dark peak modelled in black, grey and white strokes, with a faint metallic shimmer in the dark ground.">
+          </figure>
+        </div>
+        <div class="tm-macro-row tm-macro-row--flip">
+          <figure class="tm-offset">
+            <img src="../assets/projects/the-mountain-is-you/details/navy-scraped-edge-1200.jpg" width="1200" height="800" loading="lazy"
+                 srcset="../assets/projects/the-mountain-is-you/details/navy-scraped-edge-1200.jpg 1200w, ../assets/projects/the-mountain-is-you/details/navy-scraped-edge.jpg 2400w" sizes="(max-width: 760px) 92vw, 40vw"
+                 alt="Detail of the navy painting: pale linear figures drawn over deep navy, beside a scraped, pale band where the canvas texture shows through.">
+          </figure>
+          <figure>
+            <img src="../assets/projects/the-mountain-is-you/details/red-form-stroke-1200.jpg" width="1200" height="800" loading="lazy"
+                 srcset="../assets/projects/the-mountain-is-you/details/red-form-stroke-1200.jpg 1200w, ../assets/projects/the-mountain-is-you/details/red-form-stroke.jpg 2400w" sizes="(max-width: 760px) 92vw, 56vw"
+                 alt="Detail of the red painting: thick strokes of red, white and black dragged across a pale blue ground.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · LIGHT REVEALS SURFACE ===================================================== -->
+    <section class="tm-room" aria-labelledby="tm-light">
+      <div class="tm-col tm-head">
+        <p class="tm-label">04 · Light</p>
+        <h2 id="tm-light">Light reveals surface</h2>
+        <div class="tm-text">
+          <p>A photograph fixes the white and gold painting under one light. But its surface is relief and metal: ridges that throw small shadows, leaf that is bright from one angle and dull from another. Here the light can move again.</p>
+          <p class="tm-quiet">Move the pointer across the painting to move the light. On a phone, the light follows your finger.</p>
+        </div>
+      </div>
+      <div class="tm-scroll" data-tm-scroll>
+        <div class="tm-sticky" data-tm-stage="gold" tabindex="0" role="img"
+             aria-label="The white and gold relief painting under a moving light. Move the pointer or use the arrow keys to change the light's direction; scroll to move closer.">
+          <canvas></canvas>
+          <ol class="tm-stops" aria-hidden="true">
+            <li data-tm-stop>Painting</li><li data-tm-stop>Ridge</li><li data-tm-stop>Leaf</li>
+          </ol>
+          <p class="tm-hint" aria-hidden="true">Move the light</p>
+        </div>
+        <div class="tm-static tm-col">
+          <figure>
+            <img src="../assets/projects/the-mountain-is-you/paintings/white-gold.jpg" width="2400" height="894" loading="lazy"
+                 srcset="../assets/projects/the-mountain-is-you/paintings/white-gold-1200.jpg 1200w, ../assets/projects/the-mountain-is-you/paintings/white-gold.jpg 2400w" sizes="(max-width: 1300px) 92vw, 1240px"
+                 alt="Wide horizontal painting: a mountain range in heavy white relief across the upper half of a white canvas, its lower slopes covered in crumpled gold-coloured metallic material.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · A MOUNTAIN CHANGES FORM =================================================== -->
+    <section class="tm-chapter" aria-labelledby="tm-ridges">
+      <div class="tm-col tm-head">
+        <p class="tm-label">05 · Line</p>
+        <h2 id="tm-ridges">A mountain changes form</h2>
+        <div class="tm-text">
+          <p>Three ridgelines, taken from three paintings and drawn at the same width: the crest of the blue field, the white skyline of the gold painting, the peak in the night painting.</p>
+          <p class="tm-quiet">The first two were found by analysing the corrected photographs; the third was traced by hand, because its edge is made of brushwork rather than contrast.</p>
+        </div>
+      </div>
+      <div class="tm-col tm-ridges" data-tm-ridges>
+        <figure class="tm-ridge">
+          <div class="tm-ridge-art"><img src="../assets/projects/the-mountain-is-you/paintings/blue-ochre-1200.jpg" width="901" height="1200" alt="" loading="lazy"><svg data-ridge-on="blueOchre" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path/></svg></div>
+          <div class="tm-ridge-line"><svg data-ridge="blueOchre" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Ridgeline from work 1"><path/></svg>
+          <figcaption>Work 1 · crest of the blue field</figcaption></div>
+        </figure>
+        <figure class="tm-ridge">
+          <div class="tm-ridge-art"><img src="../assets/projects/the-mountain-is-you/paintings/white-gold-1200.jpg" width="1200" height="447" alt="" loading="lazy"><svg data-ridge-on="whiteGold" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path/></svg></div>
+          <div class="tm-ridge-line"><svg data-ridge="whiteGold" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Ridgeline from work 4"><path/></svg>
+          <figcaption>Work 4 · white skyline</figcaption></div>
+        </figure>
+        <figure class="tm-ridge">
+          <div class="tm-ridge-art"><img src="../assets/projects/the-mountain-is-you/paintings/night-1200.jpg" width="1200" height="446" alt="" loading="lazy"><svg data-ridge-on="night" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path/></svg></div>
+          <div class="tm-ridge-line"><svg data-ridge="night" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Ridgeline from work 5"><path/></svg>
+          <figcaption>Work 5 · night peak, traced by hand</figcaption></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 07 · THE SERIES ================================================================ -->
+    <section class="tm-chapter" aria-labelledby="tm-series">
+      <div class="tm-col tm-head">
+        <p class="tm-label">06 · Index</p>
+        <h2 id="tm-series">The series</h2>
+        <div class="tm-text">
+          <p>The eight works as installed, left to right. Select an image to see it full size.</p>
+        </div>
+      </div>
+      <div class="tm-col">
+        <ol class="tm-index">
+          <li class="tm-work" id="tm-w1"><a href="../assets/projects/the-mountain-is-you/paintings/blue-ochre.jpg" data-tm-full="Work 1">
+            <img src="../assets/projects/the-mountain-is-you/paintings/blue-ochre-1200.jpg" width="901" height="1200" loading="lazy" alt="Vertical painting: a saturated blue field between two ochre bands, white foam in the blue, a tall drawn mountain on the right."></a>
+            <dl><dt>Work 1</dt><dd>Blue field between two ochre bands; white foam in the blue, a drawn mountain on the right.</dd></dl></li>
+          <li class="tm-work" id="tm-w2"><a href="../assets/projects/the-mountain-is-you/paintings/triptych.jpg" data-tm-full="Work 2 · triptych, 8 × 24 in, three panels">
+            <img src="../assets/projects/the-mountain-is-you/paintings/triptych-1200.jpg" width="1200" height="1087" loading="lazy" alt="Three narrow vertical panels hung side by side, each covered in fast grey, white, ochre and violet strokes."></a>
+            <dl><dt>Work 2 <span>8 × 24 in, three panels</span></dt><dd>Triptych of fast grey, white, ochre and violet strokes.</dd></dl></li>
+          <li class="tm-work" id="tm-w3"><a href="../assets/projects/the-mountain-is-you/paintings/large-landscape.jpg" data-tm-full="Work 3">
+            <img src="../assets/projects/the-mountain-is-you/paintings/large-landscape-1200.jpg" width="899" height="1200" loading="lazy" alt="Large vertical painting of layered mountains above a blue lake, with dark trees at the right."></a>
+            <dl><dt>Work 3</dt><dd>Layered mountains above a blue lake, a red arc in the sky, dark trees at the edge.</dd></dl></li>
+          <li class="tm-work tm-work--wide" id="tm-w4"><a href="../assets/projects/the-mountain-is-you/paintings/white-gold.jpg" data-tm-full="Work 4 · 18 × 48 in">
+            <img src="../assets/projects/the-mountain-is-you/paintings/white-gold-1200.jpg" width="1200" height="447" loading="lazy" alt="Wide painting: white relief mountains over crumpled gold-coloured metallic material."></a>
+            <dl><dt>Work 4 <span>18 × 48 in</span></dt><dd>White relief mountains over crumpled gold-coloured metallic material.</dd></dl></li>
+          <li class="tm-work tm-work--wide" id="tm-w5"><a href="../assets/projects/the-mountain-is-you/paintings/night.jpg" data-tm-full="Work 5 · 18 × 48 in">
+            <img src="../assets/projects/the-mountain-is-you/paintings/night-1200.jpg" width="1200" height="446" loading="lazy" alt="Wide dark painting: a black and grey mountain at night above a dark forest and pale water."></a>
+            <dl><dt>Work 5 <span>18 × 48 in</span></dt><dd>A mountain at night in black, grey and white, above dark forest and pale water.</dd></dl></li>
+          <li class="tm-work" id="tm-w6"><a href="../assets/projects/the-mountain-is-you/paintings/river-rocks.jpg" data-tm-full="Work 6 · 18 × 24 in">
+            <img src="../assets/projects/the-mountain-is-you/paintings/river-rocks-1200.jpg" width="900" height="1200" loading="lazy" alt="Vertical painting: rounded blue-grey river stones in the foreground, a snow peak with a thin orange band of light behind."></a>
+            <dl><dt>Work 6 <span>18 × 24 in</span></dt><dd>River stones in the foreground; a snow peak with a thin band of orange light behind.</dd></dl></li>
+          <li class="tm-work" id="tm-w7"><a href="../assets/projects/the-mountain-is-you/paintings/navy-scraped.jpg" data-tm-full="Work 7">
+            <img src="../assets/projects/the-mountain-is-you/paintings/navy-scraped-1200.jpg" width="902" height="1200" loading="lazy" alt="Vertical painting: deep navy with pale linear figures on the left, a scraped beige band in the centre, a narrow striped navy band on the right."></a>
+            <dl><dt>Work 7</dt><dd>Pale linear figures on navy beside a scraped, pale band.</dd></dl></li>
+          <li class="tm-work" id="tm-w8"><a href="../assets/projects/the-mountain-is-you/paintings/red-form.jpg" data-tm-full="Work 8">
+            <img src="../assets/projects/the-mountain-is-you/paintings/red-form-1200.jpg" width="902" height="1200" loading="lazy" alt="Vertical painting: a large red, white and black form running diagonally through a blue ground."></a>
+            <dl><dt>Work 8</dt><dd>A large red form running through a blue ground.</dd></dl></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 08 · FROM PAINTING TO INTERACTION ============================================== -->
+    <section class="tm-chapter" aria-labelledby="tm-method">
+      <div class="tm-col tm-head">
+        <p class="tm-label">07 · Translation, 2026</p>
+        <h2 id="tm-method">From painting to interaction</h2>
+        <div class="tm-text">
+          <p>Nothing here is a new image. Every picture on this page comes from photographs of the paintings, straightened to the edge of each canvas, and the light and relief are read out of those same photographs.</p>
+          <p class="tm-quiet">The surface is an interpretation, not a measurement: there is no 3D scan. Bright and dark changes in the photograph are treated as small slopes, and that estimate is what the moving light falls on.</p>
+        </div>
+      </div>
+      <div class="tm-col">
+        <ol class="tm-steps">
+          <li><img src="../assets/projects/the-mountain-is-you/process/surface-photograph.jpg" width="600" height="400" loading="lazy" alt="Crop of the white and gold painting as photographed.">
+            <h3>Photograph</h3><p>The painting, corrected to its four corners. White ground neutralised; no other colour change.</p></li>
+          <li><img src="../assets/projects/the-mountain-is-you/process/surface-normal.jpg" width="600" height="400" loading="lazy" alt="The same crop as a surface map in lilac, pink and blue tones showing the direction each point faces.">
+            <h3>Surface</h3><p>An image-derived normal map: which way each point of paint is likely to face.</p></li>
+          <li><img src="../assets/projects/the-mountain-is-you/process/surface-metal.jpg" width="600" height="400" loading="lazy" alt="The same crop as a black and white mask: white where the metallic material is.">
+            <h3>Metal</h3><p>Where the warm metallic material is, so only it reflects like metal.</p></li>
+          <li><div class="tm-dip"><img src="../assets/projects/the-mountain-is-you/process/surface-lit-left.jpg" width="300" height="400" loading="lazy" alt="Half of the crop lit from the left."><img src="../assets/projects/the-mountain-is-you/process/surface-lit-right.jpg" width="300" height="400" loading="lazy" alt="The same half lit from the right: different relief edges and metal facets catch the light."></div>
+            <h3>Light + distance</h3><p>Scroll sets how close you are; the pointer sets where the light comes from.</p></li>
+        </ol>
+        <dl class="tm-tech">
+          <div><dt>Rendering</dt><dd>One WebGL fragment shader, written for this page. No libraries.</dd></div>
+          <div><dt>Images</dt><dd>Photographs from April 2024, cropped and straightened to each canvas. The landscape close-up is aligned to the whole painting by image correlation.</dd></div>
+          <div><dt>Without WebGL</dt><dd>With reduced motion or no WebGL, the same chapters show still photographs.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 09 · ORIGINAL INSTALLATION ===================================================== -->
+    <section class="tm-chapter" aria-labelledby="tm-wall">
+      <div class="tm-col tm-head">
+        <p class="tm-label">08 · Installation</p>
+        <h2 id="tm-wall">Back to the wall</h2>
+        <div class="tm-text"><p>Everything above came from these eight canvases, installed in April 2024.</p></div>
+      </div>
+      <figure class="tm-col tm-install">
+        <img src="../assets/projects/the-mountain-is-you/exhibition/wall-gallery.jpg" width="2400" height="1404" loading="lazy"
+             srcset="../assets/projects/the-mountain-is-you/exhibition/wall-gallery-1200.jpg 1200w, ../assets/projects/the-mountain-is-you/exhibition/wall-gallery.jpg 2400w" sizes="(max-width: 1300px) 92vw, 1240px"
+             alt="A long white gallery wall with a concrete floor. The eight works hang in one row; the white and gold and the night paintings are stacked one above the other in the middle.">
+      </figure>
+      <p class="tm-col tm-ending">
+        <a href="#tm-title">Back to the top</a>
+        <a href="../index.html#floating-archive">&larr; Back to the Floating Archive</a>
+      </p>
+    </section>
+
+    <dialog class="tm-viewer" aria-label="Full painting">
+      <button type="button">Close</button>
+      <figure><img alt=""><p></p></figure>
+    </dialog>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="../nav-data.js"></script>
+  <script src="../footer.js"></script>
+  <script src="../header.js"></script>
+  <script src="../assets/projects/the-mountain-is-you/page/mountain.js"></script>
+</body>
+
+</html>

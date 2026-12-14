@@ -1,0 +1,242 @@
+/* The Mountain Is You — project page.
+   A warm, quiet paper field so the paintings keep their own colour; one dark
+   room for the light. The site's own Helvetica stack, no project webfonts.
+   Every rule is scoped to body.tm-page. */
+
+body.tm-page {
+  --paper: #F4F1EB; --paper-2: #ECE7DF; --ink: #221E1A; --ink-2: #6A6259; --ink-3: #9A9187;
+  --hair: #DAD3C8; --dark: #12100D; --dark-ink: #E9E3D9; --dark-ink-2: #9C9488;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hh: var(--inner-header-height, 80px);
+  --pad: clamp(18px, 4.6vw, 72px);
+  --wide: 1240px;
+  --measure: 36rem;
+  --section: clamp(96px, 12vw, 176px);
+  --project-detail-accent: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+}
+@media (max-width: 760px) { body.tm-page { --hh: var(--inner-header-height-mobile, 100px); } }
+
+body.tm-page .project-detail-main.tm { width: 100%; max-width: none; padding-left: 0; padding-right: 0; color: var(--ink); font: 400 16px/1.62 var(--sans); }
+body.tm-page .tm * { box-sizing: border-box; }
+body.tm-page .tm :where(figure, ol, ul, dl, dd, h1, h2, h3, p) { margin: 0; padding: 0; }
+body.tm-page .tm :where(ol, ul) { list-style: none; }
+body.tm-page .tm img { display: block; max-width: 100%; height: auto; }
+body.tm-page .tm a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+body.tm-page .tm :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+body.tm-page .tm [id] { scroll-margin-top: calc(var(--hh) + 16px); }
+body.tm-page .tm-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* frame ----------------------------------------------------------------------------- */
+body.tm-page .tm-col { width: min(calc(100% - 2 * var(--pad)), var(--wide)); margin-inline: auto; }
+body.tm-page .project-detail-back { margin-left: max(var(--pad), calc((100% - var(--wide)) / 2)); }
+body.tm-page .tm-label { font-size: 11px; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+body.tm-page .tm-chapter { margin-top: var(--section); }
+body.tm-page .tm-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
+body.tm-page .tm-head h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; font-weight: 400; letter-spacing: -.01em; }
+body.tm-page .tm-head .tm-label { padding-top: .55em; }
+body.tm-page .tm-text { max-width: var(--measure); color: var(--ink); }
+body.tm-page .tm-text p + p { margin-top: 1em; }
+body.tm-page .tm-text .tm-quiet { color: var(--ink-2); }
+body.tm-page .tm-head .tm-text { grid-column: 2; }
+body.tm-page figcaption, body.tm-page .tm-cap { font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 12px; }
+
+/* 01 hero ----------------------------------------------------------------------------- */
+body.tm-page .tm-hero { padding-top: clamp(28px, 5vw, 72px); }
+body.tm-page .tm-hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: end; }
+body.tm-page .tm-title { font-size: clamp(44px, 6.4vw, 96px); line-height: .98; font-weight: 400; letter-spacing: -.025em; margin-top: 18px; }
+body.tm-page .tm-lede { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.5; margin-top: clamp(20px, 2.4vw, 32px); max-width: 30rem; }
+body.tm-page .tm-facts { margin-top: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 14px; border-top: 1px solid var(--hair); padding-top: 18px; max-width: 30rem; }
+body.tm-page .tm-facts dt { color: var(--ink-2); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding-top: .25em; }
+body.tm-page .tm-hero-art { margin: 0; }
+body.tm-page .tm-hero-art img { width: 100%; }
+body.tm-page .tm-hero-art--portrait { justify-self: end; width: min(100%, 560px); }
+body.tm-page .tm-hero-wall { margin-top: clamp(40px, 5vw, 72px); }
+
+/* 02 many states — at relative size on the wall -------------------------------------- */
+body.tm-page .tm-wall { --u: .62px; margin-top: clamp(48px, 6vw, 88px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--u) * 46) calc(var(--u) * 38); }
+body.tm-page .tm-wall a { display: block; text-decoration: none; }
+body.tm-page .tm-wall img { height: calc(var(--u) * var(--h)); width: auto; max-width: none; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 24px -18px rgba(40,30,20,.45); transition: transform .4s ease; }
+body.tm-page .tm-wall a:hover img { transform: translateY(-3px); }
+body.tm-page .tm-wall-pair { display: flex; flex-direction: column; gap: calc(var(--u) * 26); }
+body.tm-page .tm-wall-note { text-align: center; margin-top: 28px; }
+@media (min-width: 1400px) { body.tm-page .tm-wall { --u: .68px; } }
+@media (max-width: 1180px) { body.tm-page .tm-wall { --u: .5px; } }
+@media (max-width: 1000px) { body.tm-page .tm-wall { --u: .62px; } }
+@media (max-width: 640px)  { body.tm-page .tm-wall { --u: .5px; } }
+@media (max-width: 400px)  { body.tm-page .tm-wall { --u: .42px; } }
+
+/* 03 + 05 stages ---------------------------------------------------------------------- */
+body.tm-page .tm-scroll { position: relative; margin-top: clamp(40px, 5vw, 64px); }
+body.tm-page .tm-scroll.is-live { height: var(--run, 320vh); }
+body.tm-page .tm-sticky { display: none; }
+body.tm-page .tm-scroll.is-live .tm-sticky { display: block; background: var(--paper); position: sticky; top: var(--hh); height: calc(100vh - var(--hh)); height: calc(100svh - var(--hh)); }
+body.tm-page .tm-scroll.is-live .tm-static { display: none; }
+body.tm-page .tm-sticky canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 52px); display: block; touch-action: pan-y; }
+body.tm-page .tm-stops { position: absolute; left: var(--pad); bottom: 18px; display: flex; gap: 18px; pointer-events: none; }
+body.tm-page .tm-stops li { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); transition: color .3s; }
+body.tm-page .tm-stops li.is-current { color: var(--ink); }
+body.tm-page .tm-stops li.is-current::before { content: ""; display: inline-block; width: 14px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 8px; }
+body.tm-page .tm-hint { position: absolute; right: var(--pad); bottom: 15px; font-size: 13px; color: var(--ink-2); pointer-events: none; }
+body.tm-page .tm-static { display: grid; gap: 16px; }
+body.tm-page .tm-static--pair { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); align-items: end; }
+
+/* dark room for light */
+body.tm-page .tm-room { background: var(--dark); color: var(--dark-ink); margin-top: var(--section); padding-top: var(--section); padding-bottom: clamp(48px, 6vw, 96px); }
+body.tm-page .tm-room .tm-label, body.tm-page .tm-room figcaption, body.tm-page .tm-room .tm-cap { color: var(--dark-ink-2); }
+body.tm-page .tm-room .tm-text { color: var(--dark-ink); }
+body.tm-page .tm-room .tm-text .tm-quiet { color: var(--dark-ink-2); }
+body.tm-page .tm-room .tm-stops li { color: #5E584F; }
+body.tm-page .tm-room .tm-stops li.is-current, body.tm-page .tm-room .tm-hint { color: var(--dark-ink); }
+body.tm-page .tm-room .tm-scroll { --run: 240vh; }
+body.tm-page .tm-room .tm-scroll.is-live .tm-sticky { background: var(--dark); }
+
+/* 04 paint as terrain ----------------------------------------------------------------- */
+body.tm-page .tm-macro { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: clamp(12px, 1.6vw, 24px); }
+body.tm-page .tm-macro-full { width: 100%; }
+body.tm-page .tm-macro-full img { width: 100%; }
+body.tm-page .tm-macro-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
+body.tm-page .tm-macro-row--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+body.tm-page .tm-macro-row .tm-offset { margin-top: clamp(40px, 10vw, 160px); }
+
+/* 06 ridgelines ----------------------------------------------------------------------- */
+body.tm-page .tm-ridges { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: clamp(36px, 4vw, 64px); }
+body.tm-page .tm-ridge { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 64px); align-items: center; }
+body.tm-page .tm-ridge-art { position: relative; justify-self: start; }
+body.tm-page .tm-ridge-art img { height: clamp(150px, 17vw, 240px); width: auto; max-width: 100%; }
+body.tm-page .tm-ridge-art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+body.tm-page .tm-ridge-art path { fill: none; stroke: #D9381E; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+body.tm-page .tm-ridge-line svg { width: 100%; height: clamp(60px, 7vw, 100px); overflow: visible; display: block; }
+body.tm-page .tm-ridge-line path { fill: none; stroke: var(--ink); stroke-width: 1.1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+/* 07 the series ----------------------------------------------------------------------- */
+body.tm-page .tm-index { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) clamp(16px, 2vw, 32px); align-items: end; }
+body.tm-page .tm-work { grid-column: span 4; }
+body.tm-page .tm-work--wide { grid-column: span 6; }
+body.tm-page .tm-work a { display: block; text-decoration: none; }
+body.tm-page .tm-work img { width: 100%; background: var(--paper-2); }
+body.tm-page .tm-work dl { margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+body.tm-page .tm-work dt { color: var(--ink); display: flex; gap: 14px; }
+body.tm-page .tm-work dt span { color: var(--ink-2); }
+body.tm-page .tm-work dd { margin-top: 4px; max-width: 30rem; }
+body.tm-page .tm-index-note { margin-top: 40px; }
+
+/* 08 translation ---------------------------------------------------------------------- */
+body.tm-page .tm-steps { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); counter-reset: s; }
+body.tm-page .tm-steps li { counter-increment: s; }
+body.tm-page .tm-steps img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+body.tm-page .tm-steps .tm-dip { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+body.tm-page .tm-steps .tm-dip img { aspect-ratio: 3 / 4; }
+body.tm-page .tm-steps h3 { font-size: 15px; font-weight: 500; margin-top: 14px; }
+body.tm-page .tm-steps h3::before { content: counter(s, decimal-leading-zero) "  "; color: var(--ink-3); font-weight: 400; white-space: pre; }
+body.tm-page .tm-steps p { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+body.tm-page .tm-tech { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; font-size: 13.5px; border-top: 1px solid var(--hair); padding-top: 20px; }
+body.tm-page .tm-tech dt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+body.tm-page .tm-tech dd { margin-top: 6px; }
+
+/* 09 installation --------------------------------------------------------------------- */
+body.tm-page .tm-install { margin-top: clamp(40px, 5vw, 72px); }
+body.tm-page .tm-install img { width: 100%; }
+body.tm-page .tm-ending { margin-top: var(--section); padding-bottom: 24px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; border-top: 1px solid var(--hair); padding-top: 20px; }
+
+/* viewer ------------------------------------------------------------------------------ */
+body.tm-page .tm-viewer { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: rgba(18, 16, 13, .96); color: var(--dark-ink); }
+body.tm-page .tm-viewer::backdrop { background: rgba(18, 16, 13, .9); }
+body.tm-page .tm-viewer figure { height: 100%; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 56px var(--pad) 24px; }
+body.tm-page .tm-viewer img { max-height: calc(100vh - 140px); max-width: 100%; width: auto; height: auto; object-fit: contain; }
+body.tm-page .tm-viewer button { position: absolute; top: 14px; right: 18px; background: none; border: 1px solid #5E584F; color: inherit; font: 13px var(--sans); padding: 6px 12px; cursor: pointer; }
+body.tm-page .tm-viewer p { font-size: 13px; color: var(--dark-ink-2); margin-top: 12px; }
+
+/* responsive -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  body.tm-page .tm-hero-grid { grid-template-columns: 1fr; }
+  body.tm-page .tm-hero-art--portrait { justify-self: start; width: min(100%, 520px); }
+  body.tm-page .tm-work { grid-column: span 6; }
+  body.tm-page .tm-work--wide { grid-column: span 12; }
+  body.tm-page .tm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  body.tm-page .tm-head { grid-template-columns: 1fr; }
+  body.tm-page .tm-head .tm-text { grid-column: 1; }
+  body.tm-page .tm-macro-row, body.tm-page .tm-macro-row--flip { grid-template-columns: 1fr; }
+  body.tm-page .tm-macro-row .tm-offset { margin-top: 0; }
+  body.tm-page .tm-ridge { grid-template-columns: 1fr; gap: 16px; }
+  body.tm-page .tm-tech { grid-template-columns: 1fr; }
+  body.tm-page .tm-stops { gap: 12px; }
+  body.tm-page .tm-hint { display: none; }
+  body.tm-page .tm-stops li { letter-spacing: .1em; }
+  body.tm-page .tm-static--pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  body.tm-page .tm-work, body.tm-page .tm-work--wide { grid-column: span 12; }
+  body.tm-page .tm-steps { grid-template-columns: 1fr; }
+  body.tm-page .tm-facts { grid-template-columns: 1fr; gap: 2px; }
+  body.tm-page .tm-facts dd + dt { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.tm-page .tm-wall img { transition: none; }
+}
+
+/* ---- Phase 2: The Mountain Field entry, system flow, sub-heads ---- */
+body.tm-page .tm-field { padding-bottom: clamp(56px, 7vw, 112px); }
+body.tm-page .tm-field-poster { position: relative; display: block; margin-top: clamp(32px, 4vw, 56px); color: var(--dark-ink); text-decoration: none; overflow: hidden; }
+body.tm-page .tm-field-poster img { display: block; width: 100%; height: auto; transition: transform .8s ease; }
+body.tm-page .tm-field-poster:hover img { transform: scale(1.015); }
+/* the two live captures, rest and trace, run the work's own cycle: contact, hold, recovery */
+body.tm-page .tm-field-trace { position: absolute; inset: 0; animation: tm-trace 11s ease-in-out infinite; }
+@keyframes tm-trace { 0%, 8% { opacity: 0; } 14%, 52% { opacity: 1; } 88%, 100% { opacity: 0; } }
+body.tm-page .tm-field-enter { position: absolute; left: 0; bottom: 0; padding: 14px 18px; background: var(--dark); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+body.tm-page .tm-field-poster:focus-visible { outline: 1px solid var(--dark-ink); outline-offset: 4px; }
+body.tm-page .tm-gestures { margin-top: 24px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 20px; font-size: 13.5px; border-top: 1px solid rgba(233,228,218,.18); padding-top: 16px; }
+body.tm-page .tm-gestures dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dark-ink-2); }
+body.tm-page .tm-gestures dd { margin: 4px 0 0; }
+body.tm-page .tm-field-note { margin-top: 20px; font-size: 13px; color: var(--dark-ink-2); max-width: 640px; }
+
+body.tm-page .tm-tag { display: inline-block; margin-right: 8px; padding: 2px 7px 1px; border: 1px solid currentColor; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+body.tm-page .tm-steps--six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: clamp(28px, 3vw, 44px); }
+body.tm-page .tm-subhead { margin-top: clamp(56px, 7vw, 104px); }
+body.tm-page .tm-subhead h3 { font-size: clamp(20px, 2vw, 26px); font-weight: 400; letter-spacing: -.01em; }
+
+@media (max-width: 1000px) {
+  body.tm-page .tm-gestures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+@media (max-width: 760px) {
+        body.tm-page .tm-steps--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.tm-page .tm-gestures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) { body.tm-page .tm-steps--six { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { body.tm-page .tm-field-poster img { transition: none; } body.tm-page .tm-field-trace { animation: none; opacity: 1; } }
+
+/* ---- Phase 3: one gesture, four responses; system diagram ---- */
+body.tm-page .tm-gesture { margin: clamp(32px, 4vw, 56px) 0 0; display: flex; align-items: center; gap: 18px; }
+body.tm-page .tm-gesture svg { width: 120px; height: 80px; border: 1px solid var(--hair); background: var(--paper); flex: none; }
+body.tm-page .tm-gesture path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+body.tm-page .tm-gesture figcaption { margin: 0; }
+body.tm-page .tm-informs { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+body.tm-page .tm-informs img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+body.tm-page .tm-informs h3 { margin-top: 14px; font-size: 15px; font-weight: 500; }
+body.tm-page .tm-informs h3 span { margin-left: 8px; font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+body.tm-page .tm-informs p { margin-top: 6px; font-size: 13.5px; color: var(--ink-2); }
+
+body.tm-page .tm-sys { list-style: none; padding: 0; margin: clamp(32px, 4vw, 56px) 0 0; display: grid; grid-template-columns: 1fr 1.15fr 1.5fr 1.15fr 1.15fr; gap: 0; align-items: stretch; }
+body.tm-page .tm-sys > li { position: relative; padding: 14px 26px 14px 0; border-top: 1px solid var(--ink); font-size: 13px; line-height: 1.4; }
+body.tm-page .tm-sys > li::after { content: "→"; position: absolute; right: 8px; top: 12px; color: var(--ink-3); }
+body.tm-page .tm-sys > li:last-child::after { content: none; }
+body.tm-page .tm-sys b { display: block; font-weight: 500; }
+body.tm-page .tm-sys span { display: block; margin-top: 4px; color: var(--ink-2); }
+body.tm-page .tm-sys .tm-sys-pair { display: grid; gap: 10px; }
+body.tm-page .tm-sys .tm-sys-pair div + div { padding-top: 10px; border-top: 1px dashed var(--hair); }
+body.tm-page .tm-sys .tm-sys-pair div + div b::before { content: "+ "; color: var(--ink-3); font-weight: 400; }
+
+@media (max-width: 1000px) {
+  body.tm-page .tm-informs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  body.tm-page .tm-sys { grid-template-columns: 1fr; }
+  body.tm-page .tm-sys > li { padding: 12px 0 18px 22px; border-top: 0; border-left: 1px solid var(--ink); }
+  body.tm-page .tm-sys > li::after { content: "↓"; right: auto; left: -5px; top: auto; bottom: -9px; background: var(--paper); line-height: 1; }
+}
+@media (max-width: 480px) { body.tm-page .tm-informs { grid-template-columns: 1fr; } }
+body.tm-page .tm-steps--six img { outline: 1px solid var(--hair); outline-offset: -1px; }
+body.tm-page .tm-cycle { position: relative; }
+body.tm-page .tm-cycle-after { position: absolute; inset: 0; animation: tm-trace 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { body.tm-page .tm-cycle-after { animation: none; opacity: 1; } }

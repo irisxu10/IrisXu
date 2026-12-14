@@ -6,82 +6,180 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IrisXu_About</title>
+  <meta name="description" content="Iris Xiaomeng Xu is an interaction designer and creative technologist with a Fine Art foundation, working across code, physical making, visual systems, and research through making.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/about/about.css">
 </head>
 
 <body class="about-page">
   <header></header>
 
-  <main class="about-main">
+  <main class="about-main ab">
 
-    <section class="about-hero">
-      <div class="about-hero-copy">
-        <p class="about-eyebrow">About</p>
-        <h1 class="about-title">Iris Xiaomeng Xu</h1>
-        <p class="about-role">Designer, artist, and creative technologist.</p>
-        <p class="about-introduction">
-          I create interactive systems, visual narratives, and physical&ndash;digital experiences that explore how people relate to technology, materials, environments, and one another.
-        </p>
-        <div class="about-context">
-          <p>Based in Los Angeles</p>
-          <p>MFA candidate, Media Design Practices &mdash; ArtCenter College of Design</p>
-        </div>
+    <!-- 01 · Introduction -->
+    <section class="ab-hero" aria-labelledby="ab-name">
+      <div class="ab-hero-copy">
+        <p class="ab-eyebrow">About</p>
+        <h1 class="ab-name" id="ab-name">Iris Xiaomeng Xu</h1>
+        <p class="ab-role">Interaction Designer · Creative Technologist</p>
+        <p class="ab-lede">I&rsquo;m an interaction designer and creative technologist working across code, physical making, visual systems, and research through making.</p>
+        <p class="ab-lede">I began in Fine Art, where I became interested in material, surface, gesture, and the way meaning can emerge without being fully explained. That way of looking still shapes how I design today.</p>
       </div>
-
-      <figure class="about-portrait">
-        <img src="assets/me.jpg" alt="Portrait of Iris Xiaomeng Xu." />
+      <!-- Portrait slot: swap the files in assets/about/ (4:5) without
+           changing the layout. -->
+      <figure class="ab-portrait">
+        <picture>
+          <source media="(max-width: 767px)" srcset="assets/about/portrait-mobile.jpg">
+          <img src="assets/about/portrait.jpg"
+             srcset="assets/about/portrait-640.jpg 640w, assets/about/portrait.jpg 960w"
+             sizes="(max-width: 1100px) 40vw, 480px"
+             width="960" height="1200"
+             alt="Iris Xiaomeng Xu standing on a sunlit lawn in a grey dress, under a large tree, with a dark bronze sculpture of a striding figure behind her.">
+        </picture>
       </figure>
     </section>
 
-    <section class="about-capabilities">
-      <h2>Capabilities</h2>
-      <div class="about-capability-list">
-        <article class="about-capability">
-          <h3>Interaction &amp; Experience Design</h3>
-          <p>Interfaces, user flows, interactive environments, and physical&ndash;digital experiences.</p>
-        </article>
-        <article class="about-capability">
-          <h3>Creative Technology</h3>
-          <p>Creative coding, web prototypes, p5.js, Unity, TouchDesigner, and AI-assisted workflows.</p>
-        </article>
-        <article class="about-capability">
-          <h3>Visual Systems</h3>
-          <p>Identity, editorial design, data visualization, typography, and image-making.</p>
-        </article>
-        <article class="about-capability">
-          <h3>Research &amp; Speculative Design</h3>
-          <p>Nonhuman perspectives, emerging technologies, environmental systems, and future-world building.</p>
-        </article>
+    <!-- 02 · Practice continuum -->
+    <section class="ab-section ab-practice" aria-labelledby="ab-practice-title">
+      <div class="ab-head">
+        <p class="ab-eyebrow">Practice</p>
+        <h2 class="ab-h2" id="ab-practice-title">From Fine Art to responsive systems</h2>
+        <p class="ab-head-note">One way of looking, carried from paint into systems. Each step keeps what came before.</p>
+      </div>
+
+      <div class="ab-cont" data-continuum style="--p: 0">
+        <div class="ab-cont-band" data-continuum-band>
+          <div class="ab-cont-labels" role="group" aria-label="Practice continuum: choose a point">
+            <button type="button" class="ab-cont-label" data-state="0" aria-pressed="true"><span class="ab-cont-num">01</span><span class="ab-cont-word">Painting</span></button>
+            <button type="button" class="ab-cont-label" data-state="1" aria-pressed="false"><span class="ab-cont-num">02</span><span class="ab-cont-word">Material</span></button>
+            <button type="button" class="ab-cont-label" data-state="2" aria-pressed="false"><span class="ab-cont-num">03</span><span class="ab-cont-word">Interaction</span></button>
+            <button type="button" class="ab-cont-label" data-state="3" aria-pressed="false"><span class="ab-cont-num">04</span><span class="ab-cont-word">System</span></button>
+            <button type="button" class="ab-cont-label" data-state="4" aria-pressed="false"><span class="ab-cont-num">05</span><span class="ab-cont-word">Research through making</span></button>
+          </div>
+          <div class="ab-cont-line" aria-hidden="true"><span class="ab-cont-dot"></span></div>
+        </div>
+
+        <div class="ab-cont-stage">
+          <div class="ab-cont-frames" data-continuum-frames>
+            <img class="ab-cont-frame" data-frame="0" src="assets/about/fragments/painting-750.jpg" srcset="assets/about/fragments/painting-750.jpg 750w, assets/about/fragments/painting.jpg 1200w" sizes="(max-width: 899px) 92vw, 56vw" width="1200" height="800" alt="Close detail of a mountain painting: layered strokes of blue, rust, green and white.">
+            <img class="ab-cont-frame" data-frame="1" src="assets/about/fragments/material-750.jpg" srcset="assets/about/fragments/material-750.jpg 750w, assets/about/fragments/material.jpg 1200w" sizes="(max-width: 899px) 92vw, 56vw" width="1200" height="800" loading="lazy" alt="Raking light across thick white relief and crumpled gold-coloured metal: the image-derived surface of The Mountain Field.">
+            <img class="ab-cont-frame" data-frame="2" src="assets/about/fragments/interaction-750.jpg" srcset="assets/about/fragments/interaction-750.jpg 750w, assets/about/fragments/interaction.jpg 1200w" sizes="(max-width: 899px) 92vw, 56vw" width="1200" height="800" loading="lazy" alt="A campfire in a dark clearing; its light reaches a teddy bear, a camera and a book on the grass.">
+            <img class="ab-cont-frame" data-frame="3" src="assets/about/fragments/system-750.jpg" srcset="assets/about/fragments/system-750.jpg 750w, assets/about/fragments/system.jpg 1200w" sizes="(max-width: 899px) 92vw, 56vw" width="1200" height="800" loading="lazy" alt="Part of a diagram: an orientation mark plus a personal colour and radius equals a circular street footprint.">
+            <img class="ab-cont-frame" data-frame="4" src="assets/about/fragments/research-750.jpg" srcset="assets/about/fragments/research-750.jpg 750w, assets/about/fragments/research.jpg 1200w" sizes="(max-width: 899px) 92vw, 56vw" width="1200" height="800" loading="lazy" alt="A hand reaching toward clear glass specimen vessels on a desk, below a screen showing five digital materials.">
+          </div>
+
+          <div class="ab-cont-texts" aria-live="polite">
+            <div class="ab-cont-text" data-text="0">
+              <h3 class="ab-cont-title">Painting</h3>
+              <p class="ab-cont-attn">surface · gesture · image</p>
+              <p class="ab-cont-line-copy">It starts with paint: how a surface holds a gesture, and how an image can carry meaning before anyone explains it.</p>
+              <p class="ab-cont-source"><span>The Mountain Is You, painting detail</span> <a href="other-work/the-mountain-is-you.html">View project&nbsp;&rarr;</a></p>
+            </div>
+            <div class="ab-cont-text" data-text="1" hidden>
+              <h3 class="ab-cont-title">Material</h3>
+              <p class="ab-cont-attn">texture · behavior · physical response</p>
+              <p class="ab-cont-line-copy">Then the surface itself: what it is made of, how it resists, and how it changes when it is pressed.</p>
+              <p class="ab-cont-source"><span>The Mountain Field, the same paintings as a surface you can press</span> <a href="assets/projects/the-mountain-is-you/interactive/mountain-field/index.html">View project&nbsp;&rarr;</a></p>
+            </div>
+            <div class="ab-cont-text" data-text="2" hidden>
+              <h3 class="ab-cont-title">Interaction</h3>
+              <p class="ab-cont-attn">relationship · input · response</p>
+              <p class="ab-cont-line-copy">Then the relationship: what a person does, and what answers back.</p>
+              <p class="ab-cont-source"><span>Night Campsite, where keepsakes show only as much as the firelight reaches</span> <a href="mdp/campsite.html">View project&nbsp;&rarr;</a></p>
+            </div>
+            <div class="ab-cont-text" data-text="3" hidden>
+              <h3 class="ab-cont-title">System</h3>
+              <p class="ab-cont-attn">rules · conditions · interdependence</p>
+              <p class="ab-cont-line-copy">Then the rules underneath: conditions that let one response become many.</p>
+              <p class="ab-cont-source"><span>LA Footprints, where place, streets and a personal choice make one mark</span> <a href="other-work/la-footprints.html">View project&nbsp;&rarr;</a></p>
+            </div>
+            <div class="ab-cont-text" data-text="4" hidden>
+              <h3 class="ab-cont-title">Research through making</h3>
+              <p class="ab-cont-attn">question · prototype · observation</p>
+              <p class="ab-cont-line-copy">Now making is the method: each prototype tests an idea and changes the question.</p>
+              <p class="ab-cont-source"><span>Unknown Materials, an ongoing study of materials people cannot yet name</span> <a href="mdp/thesis.html">View project&nbsp;&rarr;</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ab-bridge">Rather than starting with a specific medium, I usually begin with a question and build toward it&mdash;through prototypes, interfaces, physical experiments, computational systems, or speculative environments.</p>
+    </section>
+
+    <!-- 03 · Method -->
+    <section class="ab-section ab-method" aria-labelledby="ab-method-title">
+      <div class="ab-method-copy">
+        <p class="ab-eyebrow">Method</p>
+        <h2 class="ab-statement" id="ab-method-title">I use making as a way of thinking.</h2>
+        <p class="ab-body">Building something lets me test an idea, notice where my assumptions fail, and allow the behavior of materials, technologies, and people to redirect the question.</p>
+      </div>
+      <div class="ab-loop">
+        <svg class="ab-loop-ring" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <!-- a loop that does not quite close: the question it returns to has moved -->
+          <path d="M 200 52 A 148 148 0 1 1 61 152 A 142 142 0 0 1 184 72" fill="none" />
+          <path class="ab-loop-head" d="M 174 63 L 186 71 L 176 81" fill="none" />
+        </svg>
+        <ol class="ab-loop-steps">
+          <li class="ab-loop-step ab-loop-step--top">Question</li>
+          <li class="ab-loop-step ab-loop-step--right">Make</li>
+          <li class="ab-loop-step ab-loop-step--bottom">Observe</li>
+          <li class="ab-loop-step ab-loop-step--left">Revise the question</li>
+        </ol>
       </div>
     </section>
 
-    <section class="about-practice">
-      <div class="about-approach">
-        <h2>How I Work</h2>
-        <p>
-          My practice begins with close observation. I look at how people interact with objects, environments, technologies, and one another, then translate those relationships into visual systems, interfaces, and material experiences. I am especially interested in work that connects critical research with experimentation and poetic visual language.
-        </p>
-        <ul class="about-principles">
-          <li>Observe relationships</li>
-          <li>Build through experimentation</li>
-          <li>Connect research with form</li>
-        </ul>
+    <!-- 04 · Recurring questions -->
+    <section class="ab-section ab-returning" aria-labelledby="ab-returning-title">
+      <div class="ab-head">
+        <p class="ab-eyebrow">Recurring questions</p>
+        <h2 class="ab-h2" id="ab-returning-title">What I keep returning to</h2>
+        <p class="ab-body ab-returning-lede">My work often explores the moment when something familiar becomes uncertain: how we form expectations around unfamiliar materials, how physical and digital behavior shape interpretation, and how design might move beyond treating humans as the only active participants in a system.</p>
       </div>
+      <ul class="ab-themes">
+        <li class="ab-theme">
+          <h3 class="ab-theme-name">Material <span>+</span> surface</h3>
+          <p class="ab-theme-q">How does something become legible through touch, light, resistance, or change?</p>
+        </li>
+        <li class="ab-theme">
+          <h3 class="ab-theme-name">Behavior <span>+</span> expectation</h3>
+          <p class="ab-theme-q">What do we assume something will do before we understand what it is?</p>
+        </li>
+        <li class="ab-theme">
+          <h3 class="ab-theme-name">Physical <span>+</span> computational</h3>
+          <p class="ab-theme-q">What changes when an interaction moves between object, body, code, and screen?</p>
+        </li>
+        <li class="ab-theme">
+          <h3 class="ab-theme-name">Human <span>+</span> more-than-human</h3>
+          <p class="ab-theme-q">How might design distribute attention beyond the human user?</p>
+        </li>
+      </ul>
+    </section>
 
-      <div class="about-background">
-        <h2>Background</h2>
-        <p>
-          I began in studio art and graphic design, working through painting, drawing, printmaking, and visual communication. My current practice expands that foundation through interaction design, creative technology, critical research, and physical prototyping.
-        </p>
+    <!-- 05 · Currently -->
+    <section class="ab-section ab-now" aria-labelledby="ab-now-title">
+      <div class="ab-now-head">
+        <p class="ab-eyebrow">Currently</p>
+        <h2 class="visually-hidden" id="ab-now-title">Currently</h2>
+      </div>
+      <div class="ab-now-body">
+        <dl class="ab-facts">
+          <div><dt>Study</dt><dd>MFA, Media Design Practices<br>ArtCenter College of Design</dd></div>
+          <div><dt>Based</dt><dd>Los Angeles area</dd></div>
+        </dl>
+        <p class="ab-body">My practice continues to move between physical and computational worlds, with an interest in interaction that feels perceptible, material, open-ended, and a little difficult to name.</p>
+        <p class="ab-small">Tools change from project to project. I work across code, physical computing, prototyping, visual systems, and interaction design.</p>
       </div>
     </section>
 
-    <section class="about-contact">
-      <h2>Let&rsquo;s Connect</h2>
-      <p>For collaborations, creative technology projects, and research-led design inquiries, get in touch.</p>
-      <div class="about-contact-links">
-        <a href="mailto:iris.xxu414@gmail.com">iris.xxu414@gmail.com</a>
-        <a href="mailto:xxu10@inside.artcenter.edu">xxu10@inside.artcenter.edu (ArtCenter)</a>
+    <!-- 06 · Contact -->
+    <section class="ab-section ab-contact" aria-labelledby="ab-contact-title">
+      <div class="ab-now-head">
+        <p class="ab-eyebrow">Contact</p>
+        <h2 class="visually-hidden" id="ab-contact-title">Contact</h2>
+      </div>
+      <div class="ab-contact-links">
+        <a class="ab-contact-primary" href="mailto:iris.xxu414@gmail.com">iris.xxu414@gmail.com</a>
+        <a href="mailto:xxu10@inside.artcenter.edu">xxu10@inside.artcenter.edu <span class="ab-muted">(ArtCenter)</span></a>
         <a href="https://www.instagram.com/irisxu_workz?igsh=NTc4MTIwNjQ2YQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
     </section>
@@ -93,6 +191,7 @@
   <script src="nav-data.js"></script>
   <script src="footer.js"></script>
   <script src="header.js"></script>
+  <script src="assets/about/about.js"></script>
 </body>
 
 </html>

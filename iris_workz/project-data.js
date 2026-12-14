@@ -31,6 +31,8 @@
 // thumbnail (optional) — { src, alt }, the Archive image; preview is used
 //   when it is absent. The layout itself lives in home.js / style.css, so
 //   adding a project needs only a record, a size and an image.
+//   thumbnail.mobileSrc / thumbnail.mobileRatio (optional) — a closer
+//   composition shown at 900px and below, at its own ratio, not a crop.
 // For "other" entries, thumbnail: { src, alt } and category: "…" are
 // optional; preview is used when thumbnail is absent.
 
@@ -140,7 +142,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 4,
     id: "sofa-and-i",
-    archiveOrder: 7,
+    archiveOrder: 8,
     archiveSize: "support",
     archiveRatio: "4/3",
     title: "The Sofa and I",
@@ -172,7 +174,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 5,
     id: "letter-from-your-cat",
-    archiveOrder: 8,
+    archiveOrder: 9,
     archiveSize: "support",
     archiveRatio: "4/3",
     title: "A Letter from Your Cat",
@@ -204,7 +206,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 6,
     id: "creative-tech-playground",
-    archiveOrder: 9,
+    archiveOrder: 10,
     archiveSize: "support",
     archiveRatio: "4/3",
     title: "Creative Technology Playground",
@@ -336,7 +338,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 10,
     id: "night-campsite",
-    archiveOrder: 3,
+    archiveOrder: 7,
     archiveSize: "wide",
     archiveRatio: "3/1",
     title: "Night Campsite",
@@ -359,6 +361,41 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     },
     destination: {
       href: "mdp/campsite.html",
+      external: false
+    },
+    secondaryLinks: [],
+    tier: "other",
+    status: "complete",
+    featured: false
+  },
+  {
+    order: 11,
+    id: "the-mountain-is-you",
+    archiveOrder: 3,
+    archiveSize: "wide",
+    archiveRatio: "3/1",
+    title: "The Mountain Is You",
+    shortTitle: "The Mountain Is You",
+    year: "2024 / 2026",
+    category: "Painting / Interactive Media",
+    section: "other-work",
+    lenses: ["materials", "interfaces"],
+    keywords: ["painting series", "interactive translation", "image-derived surface", "WebGL"],
+    tools: ["WebGL2", "JavaScript", "Python"],
+    description: "Eight paintings of the same subject, installed together in April 2024, and The Mountain Field, a 2026 interactive surface built from their photographs: approach the paint, move the light, press into it, and watch it recover.",
+    preview: {
+      type: "image",
+      src: "assets/projects/the-mountain-is-you/archive/homepage-hero.jpg",
+      alt: "Eight mountain paintings hung in a row on a warm wall, at their own sizes: a blue and ochre portrait, a three-panel triptych, a large landscape, a white and gold relief above a black night painting, river rocks, a scraped navy work and a red form"
+    },
+    thumbnail: {
+      src: "assets/projects/the-mountain-is-you/archive/homepage-hero.jpg",
+      mobileSrc: "assets/projects/the-mountain-is-you/archive/homepage-hero-mobile.jpg",
+      mobileRatio: "2/1",
+      alt: "Eight mountain paintings hung in a row on a warm wall, at their own sizes: a blue and ochre portrait, a three-panel triptych, a large landscape, a white and gold relief above a black night painting, river rocks, a scraped navy work and a red form"
+    },
+    destination: {
+      href: "other-work/the-mountain-is-you.html",
       external: false
     },
     secondaryLinks: [],
