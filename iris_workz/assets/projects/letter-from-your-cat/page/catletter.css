@@ -177,3 +177,7 @@ body.cl-page .cl ~ .site-footer, body.cl-page .project-detail-ending { margin-to
   body.cl-page .cl-key { min-height: 96px; }
   body.cl-page .cl-facts div { grid-template-columns: 6rem 1fr; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.cl) :where(p, li, dd, figcaption) { text-wrap-style: pretty; }

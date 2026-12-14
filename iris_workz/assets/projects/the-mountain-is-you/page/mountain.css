@@ -240,3 +240,7 @@ body.tm-page .tm-steps--six img { outline: 1px solid var(--hair); outline-offset
 body.tm-page .tm-cycle { position: relative; }
 body.tm-page .tm-cycle-after { position: absolute; inset: 0; animation: tm-trace 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { body.tm-page .tm-cycle-after { animation: none; opacity: 1; } }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.tm) :where(p, li, dd, figcaption) { text-wrap-style: pretty; }

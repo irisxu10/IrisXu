@@ -30,6 +30,14 @@
   }
 
   // "w/h" → { css: "w / h", value: w/h }. Anything else falls back to 4/3.
+  // archiveSpan (optional): the piece's share of the 12 desktop columns,
+  // for rows that are not built from the fixed size spans (e.g. 7 + 5).
+  // style.css applies it from 768px up; smaller screens keep the size rules.
+  function getArchiveSpan(project) {
+    var span = Number(project.archiveSpan);
+    return span >= 1 && span <= 12 && Math.floor(span) === span ? span : 0;
+  }
+
   function getArchiveRatio(project) {
     var match = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/.exec(project.archiveRatio || DEFAULT_RATIO);
     if (!match || !(+match[1] > 0) || !(+match[2] > 0)) {
@@ -176,15 +184,20 @@
   }
 
   // One link per project: image and caption are both inside it.
+  // A record without destination.href (a project whose page is not
+  // available) renders the same window without a link, never a guessed one.
   function createProjectLink(project) {
     var destination = project.destination || {};
-    var link = document.createElement("a");
-    link.className = "project-window";
-    link.href = destination.href;
+    var linked = Boolean(destination.href);
+    var link = document.createElement(linked ? "a" : "div");
+    link.className = linked ? "project-window" : "project-window is-unlinked";
+    if (linked) {
+      link.href = destination.href;
+    }
     link.setAttribute("aria-labelledby", "project-title-" + project.id);
 
     var describedBy = project.description ? "project-description-" + project.id : "";
-    if (destination.external) {
+    if (linked && destination.external) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       var externalIndicator = document.createElement("span");
@@ -194,7 +207,11 @@
       link.appendChild(externalIndicator);
       describedBy = (describedBy + " " + externalIndicator.id).trim();
     }
-    if (describedBy) {
+    if (!linked) {
+      // A plain container: naming it would be ignored (generic role), and
+      // its heading and hidden description are read in place anyway.
+      link.removeAttribute("aria-labelledby");
+    } else if (describedBy) {
       link.setAttribute("aria-describedby", describedBy);
     }
 
@@ -209,6 +226,11 @@
     li.dataset.projectId = project.id;
     li.dataset.projectTier = getProjectTier(project);
     li.dataset.archiveSize = getArchiveSize(project);
+    var span = getArchiveSpan(project);
+    if (span) {
+      li.dataset.archiveSpan = String(span);
+      li.style.setProperty("--archive-span", String(span));
+    }
 
     var article = document.createElement("article");
     article.className = "project-entry";

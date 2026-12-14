@@ -310,3 +310,7 @@ body.cc-page .project-detail-ending { margin-top: 48px; }
   body.cc-page .cc *, body.cc-page .cc *::before, body.cc-page .cc *::after { transition: none !important; animation: none !important; }
   body.cc-page .cc-canvas.is-pouring canvas { opacity: 1; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.cc) :where(p, li, dd, dt, figcaption) { text-wrap-style: pretty; }

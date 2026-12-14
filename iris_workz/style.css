@@ -1014,7 +1014,7 @@ body.home-page .home-main {
     width: clamp(120px, 40vw, 220px);
     height: clamp(120px, 40vw, 220px);
     top: -4%;
-    right: -8%;
+    right: 0; /* was -8%: it widened the phone layout viewport (sideways scroll) */
   }
 
   .archive-surface-orb--secondary {
@@ -2550,9 +2550,10 @@ body {
   max-width: min(77.5rem, 92vw);
 }
 
-/* The mosaic: twelve columns, fixed spans per archiveSize, filled in
-   DOM (= reading) order. With the homepage set — flagship / large, large /
-   wide / large, tall, tall / wide / support ×3 — every row closes at 12 of 12. */
+/* The mosaic: twelve columns, fixed spans per archiveSize (or a record's
+   own archiveSpan), filled in DOM (= reading) order. With the homepage set —
+   flagship / large, large / wide / 7 + 5 / wide / support ×3 / 6 + 6 —
+   every row closes at 12 of 12. */
 .project-archive-list {
   --archive-gap-x: clamp(18px, 2.2vw, 32px);
   display: grid;
@@ -2580,6 +2581,30 @@ body {
    between any two complete rows without changing their packing. */
 .project-archive-item[data-archive-size="wide"] {
   grid-column: 1 / -1;
+}
+
+/* archiveSpan (project-data.js): a piece's own share of the 12 columns,
+   for a row that the fixed size spans cannot make (e.g. 7 + 5). The pair's
+   archiveRatio values are chosen so both images share one height. Below
+   768px the size rules further down apply as before. */
+@media (min-width: 768px) {
+  .project-archive-item[data-archive-span] {
+    grid-column: span var(--archive-span);
+  }
+}
+
+/* Alone in a phone row, a spanned piece no longer has a partner to match:
+   it takes the 3:2 frame of large work instead of its pairing ratio. */
+@media (max-width: 767px) {
+  .project-archive-item[data-archive-span] .project-window-media:not(.has-mobile-image) {
+    aspect-ratio: 3 / 2 !important;
+  }
+}
+
+/* A window without a destination (project-data.js destination: null) is
+   shown, not offered: no pointer, no hover response. */
+.project-window.is-unlinked {
+  cursor: default;
 }
 
 /* A tall image takes exactly the height of a 6-column 3:2 image, so it
@@ -2645,6 +2670,12 @@ body {
   filter: none;
 }
 
+.project-window.is-unlinked:hover .project-window-media img,
+.project-window.is-unlinked:hover .project-window-media video {
+  transform: none;
+  filter: saturate(0.96) contrast(0.98);
+}
+
 /* Caption rhythm, the same for every entry: image, ~12–16px, title,
    5px, year · category. */
 .project-window-caption {
@@ -2668,6 +2699,10 @@ body {
 .project-window:hover .project-window-title,
 .project-window:focus-visible .project-window-title {
   text-decoration-color: currentColor;
+}
+
+.project-window.is-unlinked:hover .project-window-title {
+  text-decoration-color: transparent;
 }
 
 .project-window-meta {

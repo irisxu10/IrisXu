@@ -566,3 +566,8 @@ body.um-page .um-end-wrap .um-end-limits { margin-top: 32px; }
   body.um-page .um-path-link a span { transition: none; }
   body.um-page .um-path-link a:hover span { transform: none; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.um) :where(p, li, dd, dt, figcaption, td) { text-wrap-style: pretty; }
+body.um-page .um-qe-now .um-qe-q { text-wrap: balance; }

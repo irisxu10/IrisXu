@@ -504,3 +504,10 @@
 @media (prefers-reduced-motion: reduce) {
   .ab-cont-frame { will-change: auto; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.ab) :where(p, li) { text-wrap-style: pretty; }
+.ab-statement { text-wrap: balance; }
+.ab-practice .ab-head-note { max-width: 38rem; }
+.ab-name, .ab-role { text-wrap: balance; }

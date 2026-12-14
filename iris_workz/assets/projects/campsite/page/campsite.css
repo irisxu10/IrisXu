@@ -198,3 +198,7 @@ body.nc-page .project-detail-ending a { color: var(--ink); }
   body.nc-page .nc-ledger { columns: 2; }
   body.nc-page .nc-code { font-size: 12px; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.nc) :where(p, li, dd, td, figcaption) { text-wrap-style: pretty; }

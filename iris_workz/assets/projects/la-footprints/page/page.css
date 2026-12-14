@@ -423,3 +423,9 @@ body.laf-page .lafp-collective-grid li { margin-bottom: 6px; }
   body.laf-page .lafp-turn > img, body.laf-page .lafp-pm-btn, body.laf-page .lafp-sticker-art, body.laf-page .lafp-step-notes li, body.laf-page .laf-badge svg path, body.laf-page .laf-badge svg circle, body.laf-page .laf-chip .sw { transition: none; }
   body.laf-page .lafp-sticker button:hover .lafp-sticker-art, body.laf-page .lafp-sticker button:focus-visible .lafp-sticker-art, body.laf-page .laf-chip:hover .sw, body.laf-page .lafp-pm-btn:hover { transform: none; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.lafp) :where(p, li, dd, figcaption) { text-wrap-style: pretty; }
+body.laf-page .lafp-more-t { text-wrap-style: auto; }
+body.laf-page .lafp-intro-title { text-wrap: balance; }

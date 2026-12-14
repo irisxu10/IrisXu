@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+  Digital Heritage — case study rebuilt from four surviving documentation pages.
+  Evidence ledger, privacy decisions and open questions:
+  ../assets/projects/digital-heritage/qa/SOURCE-AUDIT.md
+  Linked from the homepage Archive (project-data.js, id "digital-heritage").
+-->
+
+<head>
+  <script src="../site-lock.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Heritage — Iris Xiaomeng Xu</title>
+  <meta name="description" content="Digital Heritage: research into what happens to our digital traces after death, and a VR + projection installation in which one hand gesture changes two views at once.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/projects/digital-heritage/page/dh.css">
+</head>
+
+<body class="project-detail-page dh-page">
+  <header></header>
+
+  <main class="project-detail-main dh">
+
+    <a class="project-detail-back" href="../index.html#floating-archive">&larr; Back to Archive</a>
+
+    <!-- HERO ============================================================================ -->
+    <section class="dh-hero" aria-labelledby="dh-title">
+      <div class="dh-col dh-hero-head">
+        <div>
+          <p class="dh-label">Research · Spatial interaction · VR + projection</p>
+          <h1 class="dh-title" id="dh-title">Digital Heritage</h1>
+        </div>
+        <div class="dh-hero-text">
+          <p class="dh-lede">What happens to the digital traces we leave behind when we are no longer here to manage&nbsp;them?</p>
+        </div>
+      </div>
+      <figure class="dh-col dh-hero-art">
+        <img src="../assets/projects/digital-heritage/images/room-projection.jpg" width="2400" height="1035"
+             srcset="../assets/projects/digital-heritage/images/room-projection-1200.jpg 1200w, ../assets/projects/digital-heritage/images/room-projection.jpg 2400w"
+             sizes="(max-width: 1340px) 94vw, 1240px"
+             alt="A projection fills a dim gallery wall: a long building drawn in dense red vertical lines and thin construction lines on white. At the lower right, a VR headset and a small sensor rest on a white plinth.">
+        <figcaption>The installation. A building drawn in lines is projected on the wall. The headset and a small sensor wait on the&nbsp;plinth.</figcaption>
+      </figure>
+      <div class="dh-col dh-hero-intro">
+        <p>Accounts, photos, chat records, money held in apps: after we die, these become our heritage. The research found that most people have not thought about it. The project answered with an installation in which one hand gesture changes two views at once. A person in a VR headset sees scanned life scenes as point clouds, while the room sees real-world architecture projected as lines on the&nbsp;wall.</p>
+      </div>
+      <dl class="dh-col dh-facts">
+        <div><dt>Research</dt><dd>Desk research, a questionnaire with 210 respondents, four&nbsp;interviews</dd></div>
+        <div><dt>Installation</dt><dd>VR headset, Leap Motion hand tracking, wall&nbsp;projection</dd></div>
+        <div><dt>This page</dt><dd>Rebuilt from the four surviving documentation pages. Diagrams are redrawn from documented content only. The one new piece is marked <a href="#dh-web">Current web interpretation</a>.</dd></div>
+      </dl>
+    </section>
+
+    <!-- 01 · WHAT DO WE LEAVE BEHIND ===================================================== -->
+    <section class="dh-chapter" aria-labelledby="dh-leave">
+      <div class="dh-col dh-head">
+        <p class="dh-label">01 · Definition</p>
+        <h2 id="dh-leave">What do we leave behind?</h2>
+        <div class="dh-text">
+          <p>The research starts from one line: <q>We leave a lot of traces in the virtual world.</q> It defines digital heritage as three overlapping fields: personal information, virtual currency, and digital resources and works. Some traces sit where two fields meet: a personal account, an&nbsp;e-mail.</p>
+          <p class="dh-quiet">Hover over or focus any trace or field to see where it&nbsp;belongs.</p>
+        </div>
+      </div>
+
+      <div class="dh-col dh-venn" data-dh-venn>
+        <svg class="dh-venn-svg" viewBox="0 0 1000 620" aria-hidden="true" focusable="false">
+          <ellipse class="dh-venn-f" data-f="p" cx="262" cy="392" rx="236" ry="200"/>
+          <ellipse class="dh-venn-f" data-f="c" cx="500" cy="184" rx="234" ry="150"/>
+          <ellipse class="dh-venn-f" data-f="w" cx="738" cy="392" rx="236" ry="200"/>
+          <ellipse class="dh-venn-core" cx="500" cy="352" rx="112" ry="78"/>
+        </svg>
+        <p class="dh-venn-core-label" aria-hidden="true">Digital<br>heritage</p>
+        <div class="dh-venn-groups">
+          <div class="dh-venn-group" data-group="p">
+            <h3><button type="button" class="dh-venn-field" data-f="p" style="--x:27%;--y:58%">Personal information</button></h3>
+            <ul>
+              <li><button type="button" class="dh-venn-item" data-f="p" style="--x:15%;--y:43%">Password</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="p" style="--x:9%;--y:61%">Personal file</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="p" style="--x:9%;--y:80%">Browsing record</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="p" style="--x:22%;--y:88%">Shopping record</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="p" style="--x:36%;--y:86%">Trip record</button></li>
+            </ul>
+          </div>
+          <div class="dh-venn-group" data-group="c">
+            <h3><button type="button" class="dh-venn-field" data-f="c" style="--x:50%;--y:39%">Virtual currency</button></h3>
+            <ul>
+              <li><button type="button" class="dh-venn-item" data-f="c" style="--x:39%;--y:18%">WeChat Wallet</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="c" style="--x:50%;--y:12%">Alipay</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="c" style="--x:61%;--y:18%">PayPal</button></li>
+            </ul>
+          </div>
+          <div class="dh-venn-group" data-group="w">
+            <h3><button type="button" class="dh-venn-field" data-f="w" style="--x:73%;--y:58%">Digital resources and works</button></h3>
+            <ul>
+              <li><button type="button" class="dh-venn-item" data-f="w" style="--x:86%;--y:43%">Chat record</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="w" style="--x:90%;--y:63%">Photo</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="w" style="--x:62%;--y:83%">Writing</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="w" style="--x:75%;--y:91%">Video</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="w" style="--x:88%;--y:82%">Audio</button></li>
+            </ul>
+          </div>
+          <div class="dh-venn-group dh-venn-group--overlap" data-group="o">
+            <h3 class="dh-venn-overlap-h">Where two fields meet</h3>
+            <ul>
+              <li><button type="button" class="dh-venn-item" data-f="p c" style="--x:33%;--y:36%">Personal account</button></li>
+              <li><button type="button" class="dh-venn-item" data-f="c w" style="--x:67%;--y:36%">E-mail</button></li>
+            </ul>
+          </div>
+        </div>
+        <p class="dh-venn-readout" aria-live="polite" data-dh-venn-readout>17 traces in three fields.</p>
+      </div>
+      <p class="dh-col dh-source">Rebuilt from the definition diagram in the original desk research. Every trace and its position in the fields are as&nbsp;documented.</p>
+    </section>
+
+    <!-- 02 · THE PLANNING GAP ============================================================ -->
+    <section class="dh-chapter" aria-labelledby="dh-gap">
+      <div class="dh-col dh-head">
+        <p class="dh-label">02 · Questionnaire · 210 respondents</p>
+        <h2 id="dh-gap">The planning gap</h2>
+        <div class="dh-text">
+          <p>The questionnaire asked two things: had people heard of digital heritage, and what would they want done with&nbsp;theirs.</p>
+        </div>
+      </div>
+
+      <div class="dh-col dh-stats">
+        <figure class="dh-stat">
+          <p class="dh-stat-n">70<span>%</span></p>
+          <figcaption>
+            <p class="dh-stat-claim">had never heard of digital&nbsp;heritage.</p>
+            <p class="dh-stat-note">The board's other answers to this question are "a&nbsp;little" (13%) and "grasp" (6%). The remaining 11% is not labelled in the surviving documentation, so no chart is drawn for this question.</p>
+          </figcaption>
+        </figure>
+        <figure class="dh-stat">
+          <p class="dh-stat-n">74<span>%</span></p>
+          <figcaption>
+            <p class="dh-stat-claim">would delete a part and keep the&nbsp;rest.</p>
+            <div class="dh-split" role="img" aria-label="Ways to deal with digital heritage: delete a part, save the rest 74 percent; delete all 21 percent; save all 5 percent.">
+              <span class="dh-split-a" style="--v:74"></span><span class="dh-split-b" style="--v:21"></span><span class="dh-split-c" style="--v:5"></span>
+            </div>
+            <ul class="dh-split-key" aria-hidden="true">
+              <li><i class="dh-split-a"></i>Delete a part, save the rest <b>74%</b></li>
+              <li><i class="dh-split-b"></i>Delete all <b>21%</b></li>
+              <li><i class="dh-split-c"></i>Save all <b>5%</b></li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="dh-col dh-cases-wrap">
+        <h3 class="dh-label">When nothing is planned · from the desk research</h3>
+        <ol class="dh-cases">
+          <li><b>Sold.</b> A blogger's account was sold after her death, and the new owner deleted posts she had written. Followers objected, and once it became a public story the posts were&nbsp;restored.</li>
+          <li><b>Deleted.</b> If someone's important chat history is deleted after they die and was never backed up, it cannot be&nbsp;recovered.</li>
+          <li><b>Broken.</b> If a person's device is damaged and nothing was backed up, its contents are difficult to&nbsp;restore.</li>
+        </ol>
+        <p class="dh-cases-close">The board's conclusion: <q>Our data storage is not reliable.</q></p>
+
+        <div class="dh-platforms">
+          <h3 class="dh-label">How platforms responded · as recorded in the research</h3>
+          <dl>
+            <div><dt>Google</dt><dd>Inactive Account Manager: after a set period, photos, videos or emails are sent to a contact chosen in&nbsp;advance.</dd></div>
+            <div><dt>Microsoft</dt><dd>Next of Kin: with proof, the mailboxes of the deceased are saved to a DVD and sent to the person who&nbsp;asked.</dd></div>
+          </dl>
+          <p class="dh-source">The desk research also noted that many companies offering dedicated digital-heritage services went bankrupt within a few years. Policies are given as the research recorded them and may have changed&nbsp;since.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · RESEARCH SYNTHESIS ========================================================== -->
+    <section class="dh-chapter dh-band" aria-labelledby="dh-said">
+      <div class="dh-col dh-head">
+        <p class="dh-label">03 · Four interviews, anonymised</p>
+        <h2 id="dh-said">Not yet thought about, and not all or&nbsp;nothing</h2>
+        <div class="dh-text">
+          <p>The research ended with two conclusions: most people have not thought about dealing with their digital heritage, and those who have find it troublesome. The interviews add a third point. What people want is selective: keep some things, remove&nbsp;others.</p>
+        </div>
+      </div>
+
+      <div class="dh-col dh-findings">
+        <article class="dh-finding">
+          <p class="dh-finding-n">i</p>
+          <h3>It has not been thought&nbsp;about.</h3>
+          <p class="dh-finding-ev">70% had never heard of digital heritage.</p>
+          <ul class="dh-quotes">
+            <li><q>I never thought about dealing with these things.</q><cite>Participant A</cite></li>
+            <li><q>I never thought, I don't have a lot of dummy information to process.</q><cite>Participant B</cite></li>
+            <li><q>I might not have thought so far.</q><cite>Participant C</cite></li>
+          </ul>
+        </article>
+        <article class="dh-finding">
+          <p class="dh-finding-n">ii</p>
+          <h3>Keeping is selective, not all or&nbsp;nothing.</h3>
+          <p class="dh-finding-ev">74% would delete a part and keep the rest.</p>
+          <ul class="dh-quotes">
+            <li><q>I want to delete the part of my privacy.</q><cite>Participant C</cite></li>
+            <li><q>I want to delete all.</q><cite>Participant A</cite></li>
+          </ul>
+        </article>
+        <article class="dh-finding">
+          <p class="dh-finding-n">iii</p>
+          <h3>Those who have thought about it find it&nbsp;troublesome.</h3>
+          <p class="dh-finding-ev">From the research conclusion.</p>
+          <ul class="dh-quotes">
+            <li><q>I think it's a little troublesome to deal with this.</q><cite>Participant D</cite></li>
+            <li><q>I don't know what to use to save these data, maybe print it out.</q><cite>Participant D</cite></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="dh-col dh-profile-wrap">
+        <aside class="dh-profile" aria-labelledby="dh-profile-h">
+          <p class="dh-label">Research synthesis profile</p>
+          <h3 id="dh-profile-h">A digitally active person</h3>
+          <dl>
+            <div><dt>Has</dt><dd>Several accounts, each with different content. Many photos on a phone, few of them posted. Money spent inside mobile games.</dd></div>
+            <div><dt>Does</dt><dd>Sometimes deletes old posts, but finds it time-consuming. Had no backup when a phone broke, and lost many photos.</dd></div>
+            <div><dt>Wants</dt><dd>To keep some of it and remove the private part.</dd></div>
+            <div><dt>Gap</dt><dd>Has not decided what should happen to any of it.</dd></div>
+          </dl>
+          <p class="dh-profile-note">A composite of the two original personas and the research above. It is not a real person, so it has no name, age or&nbsp;picture.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 04 · FROM REAL ASSETS TO DIGITAL LIFE ============================================ -->
+    <section class="dh-chapter" aria-labelledby="dh-concept">
+      <div class="dh-col dh-head">
+        <p class="dh-label">04 · Concept</p>
+        <h2 id="dh-concept">From real assets to digital&nbsp;life</h2>
+        <div class="dh-text">
+          <p>The project's aim was an event that would make people think about their digital heritage. Its concept sets two lists side by side: what we own in the real world and its virtual counterpart. VR, linkage and interaction sit between&nbsp;them.</p>
+          <p class="dh-quiet">The ideation map already held the words the installation would later be built from: <i>real assets, property, point clouds, architecture, engineering drawing.</i></p>
+        </div>
+      </div>
+
+      <div class="dh-col dh-map" data-dh-map>
+        <p class="dh-map-h dh-map-h--real" aria-hidden="true">Real</p>
+        <p class="dh-map-h dh-map-h--virt" aria-hidden="true">Virtual</p>
+        <div class="dh-map-core" aria-hidden="true"><span>VR</span><span>Linkage</span><span>Interaction</span></div>
+        <ul class="dh-map-rows">
+          <li data-pair="1"><span class="dh-map-side dh-map-side--real"><button type="button" class="dh-map-real">Real world</button><i aria-hidden="true"></i></span><span class="dh-map-side dh-map-side--virt"><i aria-hidden="true"></i><button type="button" class="dh-map-virt">Virtual reality</button></span></li>
+          <li data-pair="2"><span class="dh-map-side dh-map-side--real"><button type="button" class="dh-map-real">Assets</button><i aria-hidden="true"></i></span><span class="dh-map-side dh-map-side--virt"><i aria-hidden="true"></i><button type="button" class="dh-map-virt">Virtual assets</button></span></li>
+          <li data-pair="3"><span class="dh-map-side dh-map-side--real"><button type="button" class="dh-map-real">Real estate</button><i aria-hidden="true"></i></span><span class="dh-map-side dh-map-side--virt"><i aria-hidden="true"></i><button type="button" class="dh-map-virt">Virtual currency</button></span></li>
+          <li data-pair="4"><span class="dh-map-side dh-map-side--real"><button type="button" class="dh-map-real">Life scenes</button><i aria-hidden="true"></i></span><span class="dh-map-side dh-map-side--virt"><i aria-hidden="true"></i><button type="button" class="dh-map-virt">Digital life</button></span></li>
+        </ul>
+        <p class="dh-map-readout" aria-live="polite" data-dh-map-readout>Four pairs, linked through VR.</p>
+      </div>
+      <p class="dh-col dh-source">Rebuilt from the original concept diagram. There, each real-world term and its virtual counterpart meet the centre at the same height, and the pairs are read from that alignment.</p>
+    </section>
+
+    <!-- 05 · ONE INTERACTION, TWO REALITIES (dark) ======================================= -->
+    <section class="dh-room" aria-labelledby="dh-two">
+      <div class="dh-col dh-head">
+        <p class="dh-label">05 · System</p>
+        <h2 id="dh-two">One interaction, two&nbsp;realities</h2>
+        <div class="dh-text">
+          <p>The installation divides one room into two views of a person's assets: virtual inside the headset, real-world on the wall. The person wearing the headset is inside a virtual world of scanned life scenes, rendered as point clouds. Everyone else sees the wall, where real-world architecture is drawn as lines. One hand, read by Leap Motion, changes both at the same&nbsp;time.</p>
+        </div>
+      </div>
+
+      <div class="dh-col">
+        <ol class="dh-sys" aria-label="System: one gesture, two outputs">
+          <li class="dh-sys-node dh-sys-node--in"><span class="dh-sys-k">Input</span><b>A hand gesture</b><span>made in the air by the person wearing the headset</span></li>
+          <li class="dh-sys-node dh-sys-node--read"><span class="dh-sys-k">Read by</span><b>Leap Motion</b><span>"can simultaneously control changes in the VR environment and alterations in the projected images"</span></li>
+          <li class="dh-sys-split">
+            <div class="dh-sys-node dh-sys-node--v"><span class="dh-sys-k">Inside · VR headset</span><b>Virtual assets</b><span>The wearer is immersed in a virtual world and witnesses "the changes in virtual assets".</span><em>Seen by the wearer</em></div>
+            <div class="dh-sys-node dh-sys-node--w"><span class="dh-sys-k">Outside · wall projection</span><b>Real-world assets</b><span>Real-world scenes, processed in TouchDesigner, show "the asset status of people in the physical space" in real time.</span><em>Seen by everyone in the room</em></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="dh-col dh-room-media">
+        <figure class="dh-room-wide">
+          <img src="../assets/projects/digital-heritage/images/room-lines-1200.jpg" width="1200" height="900" loading="lazy"
+               srcset="../assets/projects/digital-heritage/images/room-lines-1200.jpg 1200w, ../assets/projects/digital-heritage/images/room-lines.jpg 2400w"
+               sizes="(max-width: 900px) 94vw, 760px"
+               alt="The projected wall seen from across the room: long red and orange lines run across a white field in perspective. On the plinth at right, the headset rests beside a small sensor connected by a cable.">
+          <figcaption>Outside: the wall, with the headset and sensor on the&nbsp;plinth.</figcaption>
+        </figure>
+        <figure class="dh-room-tall">
+          <img src="../assets/projects/digital-heritage/images/shadow-900.jpg" width="900" height="1262" loading="lazy"
+               srcset="../assets/projects/digital-heritage/images/shadow-900.jpg 900w, ../assets/projects/digital-heritage/images/shadow.jpg 1600w"
+               sizes="(max-width: 900px) 60vw, 420px"
+               alt="The shadow of a person wearing a VR headset falls across the projected lines on the wall.">
+          <figcaption>The wearer's shadow falls into the projection. Both views share one&nbsp;room.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="dh-col dh-sketch">
+        <img src="../assets/projects/digital-heritage/process/sketch-room.jpg" width="1400" height="933" loading="lazy"
+             alt="Original white-line sketch on black: a table holding a headset and a small box, with lines running from the box to a projection on the wall.">
+        <figcaption>From the original sketch: a table with the headset and the sensor, with lines of projection running to the&nbsp;wall.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 06 · INTERACTION GRAMMAR ========================================================= -->
+    <section class="dh-chapter" aria-labelledby="dh-grammar">
+      <div class="dh-col dh-head">
+        <p class="dh-label">06 · Interaction grammar</p>
+        <h2 id="dh-grammar">Tap, grasp, swipe</h2>
+        <div class="dh-text">
+          <p>The documentation defines three Leap Motion gestures. Each is read once and answered twice, and the two views answer differently. The wall is a second representation, not a mirror of the&nbsp;headset.</p>
+        </div>
+      </div>
+
+      <div class="dh-col dh-grammar">
+        <article class="dh-gesture">
+          <svg class="dh-glyph" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="60" cy="62" r="7" class="dh-glyph-fill"/>
+            <circle cx="60" cy="62" r="20" class="dh-glyph-ring"/>
+            <circle cx="60" cy="62" r="34" class="dh-glyph-ring dh-glyph-ring--faint"/>
+            <path d="M60 10v26" class="dh-glyph-line"/><path d="M52 28l8 9 8-9" class="dh-glyph-line"/>
+          </svg>
+          <h3>Tap or click</h3>
+          <dl>
+            <div><dt>In the headset</dt><dd>Switches between the three VR scenes, so the wearer can "freely choose and observe among three different scenarios".</dd></div>
+            <div class="dh-gesture-w"><dt>On the wall</dt><dd>Shifts the perspective of the projected images.</dd></div>
+          </dl>
+        </article>
+        <article class="dh-gesture">
+          <svg class="dh-glyph" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="60" cy="60" r="11" class="dh-glyph-fill"/>
+            <g class="dh-glyph-dots"><circle cx="60" cy="16" r="3"/><circle cx="98" cy="38" r="3"/><circle cx="98" cy="82" r="3"/><circle cx="60" cy="104" r="3"/><circle cx="22" cy="82" r="3"/><circle cx="22" cy="38" r="3"/></g>
+            <path d="M60 24v14M91 42l-12 7M91 78l-12-7M60 96V82M29 78l12-7M29 42l12 7" class="dh-glyph-line"/>
+          </svg>
+          <h3>Grip or grasp</h3>
+          <dl>
+            <div><dt>In the headset</dt><dd>Controls the dispersion of the particle effects in the VR scene.</dd></div>
+            <div class="dh-gesture-w"><dt>On the wall</dt><dd>Influences "the discrete movement of images" on the wall.</dd></div>
+          </dl>
+        </article>
+        <article class="dh-gesture">
+          <svg class="dh-glyph" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <rect x="44" y="40" width="32" height="40" rx="12" class="dh-glyph-ring"/>
+            <path d="M14 60h22M84 60h22" class="dh-glyph-line"/><path d="M22 52l-8 8 8 8M98 52l8 8-8 8" class="dh-glyph-line"/>
+            <path d="M30 44h8M30 76h8M82 44h8M82 76h8" class="dh-glyph-line dh-glyph-line--faint"/>
+          </svg>
+          <h3>Swipe left or right</h3>
+          <dl>
+            <div><dt>In the headset</dt><dd>Changes the perspective in the VR scene.</dd></div>
+            <div class="dh-gesture-w"><dt>On the wall</dt><dd>Regulates the speed at which the projected content moves.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="dh-col dh-flow-wrap">
+        <h3 class="dh-label">User flow · documented steps only</h3>
+        <ol class="dh-flow">
+          <li><span>1</span>Pick up the headset from the plinth</li>
+          <li><span>2</span>Put it on, and you are inside one of three scenes</li>
+          <li><span>3</span>Tap, grasp or swipe in the air</li>
+          <li class="dh-flow-split"><span>4</span><em class="dh-flow-v">The headset view changes</em><em class="dh-flow-w">At the same moment, the wall changes</em></li>
+        </ol>
+      </div>
+
+      <div class="dh-col dh-hands">
+        <figure class="dh-hands-lead">
+          <img src="../assets/projects/digital-heritage/images/headset-hands-900.jpg" width="900" height="764" loading="lazy"
+               alt="Two hands lift a white VR headset from the plinth; the small sensor sits behind it.">
+          <figcaption>Picking up the headset</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/digital-heritage/images/gesture-point-700.jpg" width="700" height="737" loading="lazy"
+               srcset="../assets/projects/digital-heritage/images/gesture-point-700.jpg 700w, ../assets/projects/digital-heritage/images/gesture-point.jpg 1200w" sizes="(max-width: 760px) 46vw, 300px"
+               alt="A hand reaches towards the projected wall with the index finger pointing; the sensor sits on the plinth below.">
+          <figcaption>Pointing</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/digital-heritage/images/gesture-fist-700.jpg" width="700" height="737" loading="lazy"
+               srcset="../assets/projects/digital-heritage/images/gesture-fist-700.jpg 700w, ../assets/projects/digital-heritage/images/gesture-fist.jpg 1200w" sizes="(max-width: 760px) 46vw, 300px"
+               alt="A closed hand held out towards the projected wall above the plinth.">
+          <figcaption>Closed hand</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/digital-heritage/images/gesture-open-700.jpg" width="700" height="737" loading="lazy"
+               srcset="../assets/projects/digital-heritage/images/gesture-open-700.jpg 700w, ../assets/projects/digital-heritage/images/gesture-open.jpg 1200w" sizes="(max-width: 760px) 46vw, 300px"
+               alt="An open hand with spread fingers held towards the wall, where faint red line drawings are projected.">
+          <figcaption>Open hand</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/digital-heritage/images/gesture-flat-700.jpg" width="700" height="737" loading="lazy"
+               srcset="../assets/projects/digital-heritage/images/gesture-flat-700.jpg 700w, ../assets/projects/digital-heritage/images/gesture-flat.jpg 1200w" sizes="(max-width: 760px) 46vw, 300px"
+               alt="A flat hand held just above the sensor on the plinth; dense red line architecture is projected on the wall behind.">
+          <figcaption>Hand over the sensor</figcaption>
+        </figure>
+        <p class="dh-hands-note">Installation photographs, cropped to the hand. The documentation does not say which photograph shows which&nbsp;command.</p>
+      </div>
+    </section>
+
+    <!-- 07 · FROM SCAN TO SCENE (dark) =================================================== -->
+    <section class="dh-room" aria-labelledby="dh-scan">
+      <div class="dh-col dh-head">
+        <p class="dh-label">07 · Making the two views</p>
+        <h2 id="dh-scan">From scan to scene</h2>
+        <div class="dh-text">
+          <p>Based on the research, the project chose three scenarios: a working scene, a home scene and an outdoor scene. Each place was captured with 3D scanning software, which extracted its model and textures. The models were then turned into point clouds in&nbsp;TouchDesigner.</p>
+        </div>
+      </div>
+
+      <div class="dh-col">
+        <div class="dh-matrix" role="table" aria-label="Three scenes, from scan to point cloud to headset view">
+          <div class="dh-matrix-row dh-matrix-row--h" role="row">
+            <span role="columnheader"><span class="dh-vh">Scene</span></span>
+            <span role="columnheader">Scan</span>
+            <span role="columnheader">Point cloud · TouchDesigner</span>
+            <span role="columnheader">In the headset</span>
+          </div>
+          <div class="dh-matrix-row" role="row">
+            <span role="rowheader">Working</span>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/scan-working.jpg" width="1200" height="646" loading="lazy" alt="3D scan of a dim interior lit by a few lamps, its edges ragged where the scan ends."></figure>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/td-working.jpg" width="1200" height="646" loading="lazy" alt="The working scene as a grey-white point cloud with TouchDesigner node boxes overlaid."></figure>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/vr-working-800.jpg" width="800" height="448" loading="lazy" alt="Final VR view of the working scene: pale point-cloud fragments and a few green lights in darkness."></figure>
+          </div>
+          <div class="dh-matrix-row" role="row">
+            <span role="rowheader">Home</span>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/scan-home.jpg" width="1200" height="646" loading="lazy" alt="3D scan of a bedroom: a bed with striped covers, curtains and a window, floating on grey."></figure>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/td-home.jpg" width="1200" height="677" loading="lazy" alt="The bedroom as a point cloud in TouchDesigner, with node boxes overlaid."></figure>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/vr-home-800.jpg" width="800" height="450" loading="lazy" alt="Final VR view of the home scene: red and white point strands of the bedding against a dark wall."></figure>
+          </div>
+          <div class="dh-matrix-row" role="row">
+            <span role="rowheader">Outdoor</span>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/scan-outdoor.jpg" width="1200" height="646" loading="lazy" alt="3D scan of a paved plaza with patches of snow, a bare tree trunk and a hedge with benches."></figure>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/td-outdoor.jpg" width="1200" height="663" loading="lazy" alt="The plaza as a point cloud in TouchDesigner, the hedge green along the top, node boxes overlaid."></figure>
+            <figure role="cell"><img src="../assets/projects/digital-heritage/process/vr-outdoor-800.jpg" width="800" height="446" loading="lazy" alt="Final VR view of the outdoor scene: a wall of pale grey points under a green band of hedge."></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="dh-col dh-head dh-head--sub">
+        <p class="dh-label">The wall</p>
+        <div class="dh-text">
+          <p>For the projection, scene models were built in Blender and brought into TouchDesigner for stylised processing. The documentation explains the choice: <q>I choose a line-based representation to depict the composition of real-world assets.</q></p>
+        </div>
+      </div>
+      <div class="dh-col dh-wallrow">
+        <figure><img src="../assets/projects/digital-heritage/process/blender-model.jpg" width="1400" height="809" loading="lazy" alt="Blender viewport: grey block models of apartment buildings along a street, with a utility pole and a fence."><figcaption>Scene model · Blender</figcaption></figure>
+        <figure><img src="../assets/projects/digital-heritage/process/td-lines.jpg" width="1400" height="804" loading="lazy" alt="TouchDesigner network laid over a red line rendering of a long building façade."><figcaption>Line processing · TouchDesigner</figcaption></figure>
+      </div>
+      <div class="dh-col dh-wallrow dh-wallrow--3">
+        <figure><img src="../assets/projects/digital-heritage/process/projection-a-800.jpg" width="800" height="438" loading="lazy" alt="Projection scene: sparse red and orange lines tracing a roofline on white."></figure>
+        <figure><img src="../assets/projects/digital-heritage/process/projection-b-800.jpg" width="800" height="444" loading="lazy" alt="Projection scene: orange and red lines converge in steep perspective."></figure>
+        <figure><img src="../assets/projects/digital-heritage/process/projection-c-800.jpg" width="800" height="448" loading="lazy" alt="Projection scene: a dense red grid façade receding to the right."></figure>
+        <p class="dh-cap">The three projection scenes, as documented</p>
+      </div>
+
+      <div class="dh-col dh-tech">
+        <h3 class="dh-label">Technical flow · as documented</h3>
+        <div class="dh-lanes">
+          <ol class="dh-lane dh-lane--v" aria-label="Headset track">
+            <li>Three places</li>
+            <li>3D scanning software<small>model + textures</small></li>
+            <li>TouchDesigner<small>point clouds</small></li>
+            <li class="is-planned">Plugin · image transfer<small>TouchDesigner → Unity</small></li>
+            <li class="is-planned">Unity<small>VR scene</small></li>
+            <li>VR headset</li>
+          </ol>
+          <ol class="dh-lane dh-lane--w" aria-label="Wall track">
+            <li>Scene models<small>Blender</small></li>
+            <li>TouchDesigner<small>line-based processing</small></li>
+            <li>Projector</li>
+            <li>Wall</li>
+          </ol>
+          <div class="dh-lane-in"><b>Leap Motion</b> gesture tracking → both tracks, simultaneously<small>How the gesture data reached each program is not documented.</small></div>
+        </div>
+        <div class="dh-tech-note">
+          <figure><img src="../assets/projects/digital-heritage/process/unity-outdoor.jpg" width="1400" height="924" loading="lazy" alt="Unity editor screenshot: the outdoor point cloud in the scene view, with the project hierarchy and asset folders around it."></figure>
+          <p>The dashed steps are written as a plan in the documentation: <q>I found a plugin that enables communication between TouchDesigner and Unity for image transfer. I am considering using Unity to create a VR scene…</q> Editor screenshots show the outdoor point cloud inside Unity. The surviving pages do not show the final build in more&nbsp;detail.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · CURRENT WEB INTERPRETATION (dark) =========================================== -->
+    <section class="dh-room dh-web" id="dh-web" aria-labelledby="dh-web-h">
+      <div class="dh-col dh-head">
+        <p class="dh-label dh-label--new">Current web interpretation</p>
+        <h2 id="dh-web-h">One input, two&nbsp;views</h2>
+        <div class="dh-text">
+          <p>This browser interaction is a current interpretation of the original interaction logic, not the original VR implementation. It rebuilds the documented gesture table: one input is read once and answered differently in two&nbsp;views.</p>
+          <p class="dh-quiet">The left view uses points sampled from the three surviving VR stills. The right view is drawn in the colours of the surviving projection scenes. Nothing in it is personal data.</p>
+        </div>
+      </div>
+
+      <div class="dh-col">
+        <div class="dh-stage" data-dh-stage tabindex="0" role="group" aria-roledescription="interactive" aria-label="One input, two views. Enter: tap. Hold Space: grasp. Left and right arrows: swipe." aria-describedby="dh-stage-help">
+          <div class="dh-view dh-view--v">
+            <p class="dh-view-k">Virtual view · inside the headset</p>
+            <canvas class="dh-canvas" data-dh-virtual aria-hidden="true"></canvas>
+            <img class="dh-stage-fallback" src="../assets/projects/digital-heritage/process/vr-outdoor-800.jpg" width="800" height="446" alt="">
+            <p class="dh-hint" data-dh-hint aria-hidden="true"></p>
+            <p class="dh-view-state" data-dh-vstate>Scene 1 of 3 · outdoor</p>
+          </div>
+          <div class="dh-link" aria-hidden="true"><span></span></div>
+          <div class="dh-view dh-view--w">
+            <p class="dh-view-k">Projected view · on the wall</p>
+            <canvas class="dh-canvas" data-dh-wall aria-hidden="true"></canvas>
+            <img class="dh-stage-fallback" src="../assets/projects/digital-heritage/process/projection-c-800.jpg" width="800" height="448" alt="">
+            <p class="dh-view-state" data-dh-wstate>Perspective A · drifting slowly</p>
+          </div>
+        </div>
+        <div class="dh-stage-bar">
+          <p class="dh-readout" data-dh-readout aria-live="polite">Waiting for a gesture.</p>
+          <div class="dh-stage-keys" role="group" aria-label="Gestures">
+            <button type="button" data-dh-do="tap">Tap</button>
+            <button type="button" data-dh-do="grasp" aria-pressed="false">Grasp</button>
+            <button type="button" data-dh-do="left" aria-label="Swipe left">Swipe ←</button>
+            <button type="button" data-dh-do="right" aria-label="Swipe right">Swipe →</button>
+          </div>
+        </div>
+        <p class="dh-source" id="dh-stage-help">Tap or click to change scene. Press and hold to grasp. Swipe sideways to shift. Keyboard: Enter taps, hold Space to grasp, use the arrow keys to swipe. The buttons do the same.</p>
+      </div>
+    </section>
+
+    <!-- 09 · ORIGINAL PROJECT DOCUMENTATION ============================================== -->
+    <section class="dh-chapter" aria-labelledby="dh-docs">
+      <div class="dh-col dh-head">
+        <p class="dh-label">Original project documentation</p>
+        <h2 id="dh-docs">The surviving pages</h2>
+        <div class="dh-text">
+          <p>The original implementation files are no longer available. This case study has been reconstructed from surviving project documentation: four portfolio&nbsp;pages.</p>
+          <p class="dh-quiet">On these copies, participant names, ages and portraits, the two personas, and the faces in the installation photographs are&nbsp;covered.</p>
+        </div>
+      </div>
+      <ol class="dh-col dh-pages" data-dh-pages>
+        <li><button type="button" data-full="../assets/projects/digital-heritage/archive/page-1.jpg" data-caption="Page 1: title, background and desk research"><img src="../assets/projects/digital-heritage/archive/page-1-800.jpg" width="800" height="283" loading="lazy" alt="Original page 1, thumbnail"><span>1 · Background, desk research</span></button></li>
+        <li><button type="button" data-full="../assets/projects/digital-heritage/archive/page-2.jpg" data-caption="Page 2: questionnaire, interviews, personas and ideation (participant details covered)"><img src="../assets/projects/digital-heritage/archive/page-2-800.jpg" width="800" height="283" loading="lazy" alt="Original page 2, thumbnail"><span>2 · Questionnaire, interviews, ideation</span></button></li>
+        <li><button type="button" data-full="../assets/projects/digital-heritage/archive/page-3.jpg" data-caption="Page 3: moodboard, concept, sketch and scanned scenes"><img src="../assets/projects/digital-heritage/archive/page-3-800.jpg" width="800" height="283" loading="lazy" alt="Original page 3, thumbnail"><span>3 · Concept, sketch, scenes</span></button></li>
+        <li><button type="button" data-full="../assets/projects/digital-heritage/archive/page-4.jpg" data-caption="Page 4: projection scene, gestures and final documentation (faces covered)"><img src="../assets/projects/digital-heritage/archive/page-4-800.jpg" width="800" height="283" loading="lazy" alt="Original page 4, thumbnail"><span>4 · Projection, gestures, final</span></button></li>
+      </ol>
+      <dialog class="dh-viewer" data-dh-viewer aria-label="Original documentation page">
+        <form method="dialog"><button class="dh-viewer-close" type="submit">Close</button></form>
+        <img alt="" data-dh-viewer-img>
+        <p data-dh-viewer-cap></p>
+      </dialog>
+    </section>
+
+    <!-- 10 · OPEN QUESTIONS ============================================================== -->
+    <section class="dh-chapter dh-close" aria-labelledby="dh-open">
+      <div class="dh-col dh-head">
+        <p class="dh-label">Open</p>
+        <h2 id="dh-open">What should be kept?</h2>
+        <div class="dh-text">
+          <p>The project set out to make people notice how many digital-heritage issues they will leave behind. The research leaves three questions&nbsp;open.</p>
+          <ol class="dh-open">
+            <li>What should be kept, and what should be allowed to disappear? <span>74% wanted to delete a part and keep the rest.</span></li>
+            <li>Who decides? <span>A sold account changed what a dead person had published.</span></li>
+            <li>Where should it live? <span>"I don't know what to use to save these data, maybe print it out."</span></li>
+          </ol>
+          <!-- REFLECTION: reserved for Iris's current voice. Nothing here is written on her behalf. -->
+        </div>
+      </div>
+    </section>
+
+    <p class="dh-col project-detail-ending">
+      <a href="../index.html#floating-archive">&larr; Back to the Floating Archive</a>
+    </p>
+
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="../nav-data.js"></script>
+  <script src="../footer.js"></script>
+  <script src="../header.js"></script>
+  <script src="../assets/projects/digital-heritage/page/dh.js" defer></script>
+</body>
+
+</html>

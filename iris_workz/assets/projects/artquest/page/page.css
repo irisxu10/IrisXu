@@ -503,3 +503,10 @@ body.aq-page .aq-ideas-list li + li { padding-left: 12px; }
   body.aq-page .aq-game-board.is-waiting .aq-game-label#aq-hand-h { order: 3; margin: 12px 0 -14px; }
   body.aq-page .aq-game-board.is-waiting .aq-hand { order: 4; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.aq) :where(p, li, dd, figcaption, summary) { text-wrap-style: pretty; }
+body.aq-page .aq-card { text-wrap-style: auto; }
+body.aq-page .aq-convo-out em { text-wrap: balance; }
+body.aq-page .aq-moment-h span { text-wrap: balance; }

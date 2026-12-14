@@ -23,6 +23,11 @@
 //   cue. Any record can use it; keep it to one at a time. Defaults to
 //   "support".
 // method (optional) — a short method line shown in the flagship panel.
+// archiveSpan (optional) — the piece's own share of the 12 desktop columns
+//   (from 768px up), for a row the fixed sizes cannot make, e.g. 7 + 5.
+//   Give the pair archiveRatio values that share one height.
+// destination — { href, external }. null (or no href) shows the piece
+//   without a link, for work whose page is not available.
 // archiveRatio (optional) — the Archive image's aspect ratio as "w/h".
 //   The mosaic expects 3/2 for large, 3/4 for tall and 4/3 for support,
 //   and homepage images are exported at those ratios. Defaults to "4/3".
@@ -42,6 +47,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     id: "coffee-cup",
     archiveOrder: 4,
     archiveSize: "large",
+    archiveSpan: 7,
     archiveRatio: "3/2",
     title: "What’s in Your Coffee Cup?",
     shortTitle: "Coffee Cup",
@@ -78,9 +84,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 2,
     id: "cono",
-    archiveOrder: 5,
-    archiveSize: "tall",
-    archiveRatio: "3/4",
+    archiveOrder: 8,
+    archiveSize: "support",
+    archiveRatio: "4/3",
     title: "CONO",
     shortTitle: "CONO",
     year: "2025",
@@ -95,7 +101,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       alt: "CONO coffee journaling app case study poster with phone mockup screens"
     },
     thumbnail: {
-      src: "assets/projects/cono/archive/homepage-hero.jpg",
+      src: "assets/projects/cono/archive/homepage-hero-support.jpg",
       alt: "Two CONO app screens on plum: the home dashboard with its Log Your Brew button, and a saved record whose brew has become a field of soft pink marks"
     },
     destination: {
@@ -142,9 +148,14 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 4,
     id: "sofa-and-i",
-    archiveOrder: 8,
+    // Shown, but not linked: mdp/exposure.html is now the Afterimage (2026)
+    // case study, and Sofa has no page of its own. Give destination an href
+    // again once it does; never point it at Afterimage.
+    archiveOrder: 5,
     archiveSize: "support",
-    archiveRatio: "4/3",
+    archiveSpan: 5,
+    // the height of Coffee's 3/2 image across 7 columns, at 5 columns
+    archiveRatio: "1.052/1",
     title: "The Sofa and I",
     shortTitle: "The Sofa and I",
     year: "2025",
@@ -162,10 +173,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       src: "assets/projects/sofa-and-i/archive/homepage-hero.jpg",
       alt: "Long-exposure self-portrait on a sofa, a hand-drawn light trail crossing the frame beside fading after-images"
     },
-    destination: {
-      href: "mdp/exposure.html",
-      external: false
-    },
+    destination: null,
     secondaryLinks: [],
     accent: "exposure",
     status: "complete",
@@ -174,7 +182,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 5,
     id: "letter-from-your-cat",
-    archiveOrder: 9,
+    archiveOrder: 7,
     archiveSize: "support",
     archiveRatio: "4/3",
     title: "A Letter from Your Cat",
@@ -208,7 +216,10 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     id: "creative-tech-playground",
     archiveOrder: 10,
     archiveSize: "support",
-    archiveRatio: "4/3",
+    archiveSpan: 6,
+    // 3/2 here (the 4/3 image, centre-cropped) so the closing pair matches
+    // the height of the LA Footprints / ArtQuest pair
+    archiveRatio: "3/2",
     title: "Creative Technology Playground",
     shortTitle: "Tech Playground",
     year: "2024–2025",
@@ -271,9 +282,9 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 8,
     id: "freeway-frequencies",
-    archiveOrder: 6,
-    archiveSize: "tall",
-    archiveRatio: "3/4",
+    archiveOrder: 9,
+    archiveSize: "support",
+    archiveRatio: "4/3",
     title: "Freeway Frequencies",
     shortTitle: "Freeway Frequencies",
     year: "2026",
@@ -289,7 +300,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
       alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
     },
     thumbnail: {
-      src: "assets/projects/freeway-frequencies/archive/homepage-hero.jpg",
+      src: "assets/projects/freeway-frequencies/archive/homepage-hero-support.jpg",
       alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
     },
     destination: {
@@ -338,7 +349,7 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   {
     order: 10,
     id: "night-campsite",
-    archiveOrder: 7,
+    archiveOrder: 6,
     archiveSize: "wide",
     archiveRatio: "3/1",
     title: "Night Campsite",
@@ -396,6 +407,40 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     },
     destination: {
       href: "other-work/the-mountain-is-you.html",
+      external: false
+    },
+    secondaryLinks: [],
+    tier: "other",
+    status: "complete",
+    featured: false
+  },
+  {
+    order: 12,
+    id: "digital-heritage",
+    archiveOrder: 11,
+    archiveSize: "support",
+    archiveSpan: 6,
+    archiveRatio: "3/2",
+    title: "Digital Heritage",
+    shortTitle: "Digital Heritage",
+    // No year, by Iris's decision: this project is not presented by date.
+    category: "VR Interaction / Spatial Systems",
+    section: "mdp",
+    lenses: ["systems", "interfaces"],
+    keywords: ["digital heritage", "VR installation", "point clouds", "gesture interaction"],
+    tools: ["Leap Motion", "TouchDesigner", "Blender", "3D scanning"],
+    description: "A VR installation about what happens to our digital lives: one hand gesture changes two views at once, scanned life scenes inside the headset and real-world architecture drawn as lines on the wall.",
+    preview: {
+      type: "image",
+      src: "assets/projects/digital-heritage/archive/homepage-hero.jpg",
+      alt: "The installation room: a large projection of red line architecture on the wall, and beside it a VR headset and a hand sensor on a white plinth"
+    },
+    thumbnail: {
+      src: "assets/projects/digital-heritage/archive/homepage-hero.jpg",
+      alt: "The installation room: a large projection of red line architecture on the wall, and beside it a VR headset and a hand sensor on a white plinth"
+    },
+    destination: {
+      href: "mdp/digital-heritage.html",
       external: false
     },
     secondaryLinks: [],

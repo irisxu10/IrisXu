@@ -159,3 +159,15 @@ body.af-page .af .project-detail-ending a { color: var(--ink-2); }
   body.af-page .af-table td:nth-of-type(1)::before { content: "The Sofa and I, 2025"; }
   body.af-page .af-table td:nth-of-type(2)::before { content: "Afterimage, 2026"; margin-top: 6px; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.af) :where(p, li, dd, figcaption) { text-wrap-style: pretty; }
+@media (min-width: 640px) {
+  body.af-page .af-table { table-layout: fixed; }
+  body.af-page .af-table tr > :first-child { width: 16%; }
+  body.af-page .af-table tr > :not(:first-child) { width: 42%; }
+  body.af-page .af-table td { text-wrap-style: pretty; }
+}
+/* the generic .af img rule above must not size the stage poster: it covers the stage */
+body.af-page .af .afx-poster { height: 100%; max-width: none; }

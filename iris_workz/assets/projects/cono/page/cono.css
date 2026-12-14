@@ -295,3 +295,7 @@ body.cn-page .project-detail-ending { margin-top: var(--section); }
 @media (prefers-reduced-motion: reduce) {
   body.cn-page .cn-walk-screen .cn-screen, body.cn-page .cn-step, body.cn-page .cn-jump, body.cn-page .cn-button, body.cn-page .cn-docs-poster img { transition: none; }
 }
+
+/* Typography polish: avoid stranded one-word last lines in prose.
+   Zero-specificity, so any text-wrap set above still wins. */
+:where(.cn) :where(p, li, dd, figcaption, td) { text-wrap-style: pretty; }

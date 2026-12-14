@@ -17,7 +17,7 @@ def inline(s):
         href = re.sub(r'^(RESEARCH|METHODOLOGY|SOURCES|DESIGN-SYSTEM)\.md$', '#' + m.group(2)[:-3].lower(), href)
         return '<a href="%s">%s</a>' % (html.escape(href), m.group(1))
     s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, s)
-    s = re.sub(r'(?<![">])(https?://[^\s<|)]+)', r'<a href="\1">\1</a>', s)
+    s = re.sub(r'(?<![">])(https?://[^\s<|)]+?)([.,;:]?)(?=[\s<|)]|$)', r'<a href="\1">\1</a>\2', s)
     return s
 
 def slug(t):
@@ -71,7 +71,7 @@ def convert(md, docid):
     return '\n'.join(out)
 
 CSS = '''body{margin:0;background:#F3EEE4;color:#1E1C18;font:17px/1.6 Georgia,"Times New Roman",serif}
-main{max-width:860px;margin:0 auto;padding:48px 24px 96px}
+main{max-width:860px;margin:0 auto;padding:48px 24px 96px;overflow-wrap:break-word}
 .top{font:13px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;margin-bottom:40px}
 h1{font-weight:400;font-size:40px;line-height:1.1;margin:0 0 8px}
 h2{font-weight:400;font-size:30px;margin:64px 0 12px;padding-top:24px;border-top:1px solid #1E1C18}
