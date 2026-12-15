@@ -1,100 +1,93 @@
-# Adaptive Surfaces — Living Engraving (Gecko master prototype)
+# Adaptive Surfaces
 
-A banknote system shaped by how living surfaces respond to their environments.
-Five denominations, five reptiles, one engraved line system:
+A banknote series shaped by how living surfaces respond to their environments.
+Five denominations, five reptiles, one engraved line system.
 
-| Note | Species | Strategy | Status |
+| Note | Species | Phrase | Habitat → behaviour |
 |---|---|---|---|
-| 1 | Sea Turtle | Protection | in development |
-| 5 | Thorny Devil | Collection | in development |
-| 10 | Chameleon | Camouflage | in development |
-| **20** | **Gecko** | **Grip** | **built — master prototype** |
-| 100 | Snake | Transformation | in development |
+| 1 | Turtle | Shield. Endure. Survive. | seabed under caustic light → current **deflects** around the shell |
+| 5 | Thorny Devil | Collect. Channel. Sustain. | red desert under hard sun → lines **channel** into the grooves |
+| 10 | Chameleon | Sense. Shift. Blend. | canopy in broken light → colour **shifts** region by region |
+| 20 | Gecko | Hold. Release. Move. | vertical stone at night → lines **grip** the contact, then release |
+| 100 | Snake | Shed. Renew. Grow. | low ground in cool light → the surface **sheds** a ghost layer |
 
-Plain HTML / CSS / JavaScript with no build step and no dependencies. Opens from
-the file system. The pitch version is tagged `pitch-v1` (local tag).
+The banknotes are Iris's final artwork (see `assets/source/README.md`). The
+site never alters them.
+
+Plain HTML / CSS / JavaScript, no build step, no dependencies. The only
+external request is Google Fonts (Cormorant Garamond, Jost, IBM Plex Mono);
+without a connection the type falls back to system serif / sans / mono.
+Opens from the file system. A local tag `pitch-v1` marks the earlier
+pitch version.
 
 ## Run
 
-Open `index.html` in Chrome or Safari, or run `python3 -m http.server 8000`.
+Open `index.html` in Chrome, Safari or Firefox, or serve the folder:
+
+```sh
+cd "other works/adaptive-surfaces" && python3 -m http.server 8000   # → http://localhost:8000/
+```
+
+## Page
+
+Opening → System → 1 Turtle → 5 Thorny Devil → 10 Chameleon → 20 Gecko →
+100 Snake → Series → Compare → Security → Final specimens → End.
+
+Each chapter is one scroll-driven sequence: field · approach · surface ·
+behaviour · translation · specimen (the real note prints in) · inspection.
 
 ## Presenting
 
 | Action | Input |
 |---|---|
-| Move through the story | scroll (scroll changes the scale of observation and drives the translation) |
+| Move through the story | scroll |
 | Next / previous stop | → · PageDown / ← · PageUp (clickers work without setup) |
 | Home · last stop | Home or Esc · End (Esc first leaves an inspection mode) |
 | Full screen | F |
 | Start at a stop | `index.html#5` (stops are numbered from 1) |
-| Inspection modes (on the specimen) | 1 Look · 2 Surface · 3 Tilt · 4 Light · 5 Front/Back |
+| Inspection (on the specimen) | 1 Look · 2 Surface · 3 Tilt · 4 Light · 5 Front/Back |
 | Tilt | drag across the note, ← → or the slider |
-| Light | press and hold on the note; with keyboard/touch press 4 again to hold |
-
-Stops: 1 opening · 2 index · 3–9 Gecko (field, approach, surface, behaviour,
-translation, specimen, inspect) · 10 series · 11 closing.
+| Light | press and hold on the note; with keyboard or touch, press 4 again to hold |
+| Detail view (series, compare, specimens) | click a note · ← → other sides · + / − zoom 1 : 1 · Esc |
 
 ## Structure
 
 ```
 index.html
-css/  tokens · typography · base · placeholders · chapter · series
-js/   content.js    all words, slots, phases, feature positions
-      image.js      replaceable image slot (placeholder when missing)
-      field.js      THE ENGRAVED FIELD — one line system, habitat → banknote (LOCK)
-      habitats.js   per-species terrain, light, biological surface, palette (CHANGE)
-      site.js       nav, index, series, opening field, stops, keys
-      chapter.js    species chapter controller (story, grip, inspection)
-assets/            replaceable slots — see assets/README.md
-docs/              01-audit.md · 02-gecko-sprint.md · 03-gecko-visual-gate.md
-                   baseline/ · after/ · review/gecko-gate/
+css/  tokens · typography · base · chapter · series
+js/   content.js    all words, note data, measured feature positions, compare/security regions
+      field.js      the engraved field: one line system, habitat → banknote (LOCK)
+      habitats.js   per-species terrain, light, biological surface, behaviour, palette (CHANGE)
+      site.js       nav, system list, opening field, tone, stops, keys
+      chapter.js    chapter controller: story, behaviour, print pass, inspection
+      series.js     series, compare, security, final specimens, detail view
+assets/specimen/<id>/   web derivatives of the final artwork (assets/README.md)
+tools/extract-notes.swift  renders the notes from the print file
+docs/              audit, gecko sprint, gecko gate, review screenshots
 ```
 
-### The one idea
-
-Every pixel on the chapter stage is the same set of horizontal engraved lines.
-
-- **Natural**: lines ride the wall's relief and swell where light catches the stone.
-  In shadow they thin to nothing.
-- **Contour**: the same lines terrace into measured steps.
-- **Engraved**: inside the note band they resolve into interlaced guilloché that still
-  carries the wall's relief and the foot's pads.
-- **Specimen**: the same paths are printed in ink on paper by a left → right pass.
-
-No crossfades and no photo → vector switch.
-
-### Tuning (all in one place)
+### Tuning
 
 | What | Where |
 |---|---|
-| Phase words, timing (`at`), chapter length | `AS.chapter.gecko` in `js/content.js` |
-| Camera (scale per phase) | `CAM` in `js/chapter.js` |
-| Foot / pads / translation / printing timing | `stateAt()` in `js/chapter.js` |
-| Light pool, terrain, foot, palette | `AS.habitats.gecko` in `js/habitats.js` |
-| Line spacing, weights, guilloché amplitude | `build()` in `js/field.js` |
-| Grip feel (attach / release ms) | `AS.Contacts` options in `js/chapter.js` |
-| Thread / watermark / tactile positions (provisional) | `AS.featureLayout` in `js/content.js` |
-
-## Final artwork hierarchy
-
-- WORLD / TRANSLATION: the procedural environmental engraving.
-- SPECIMEN / LOOK: **Iris's approved master is authoritative**. When
-  `assets/specimen/<id>/front.png` or `back.png` exists, it *replaces* the generated
-  face. It is printed in by the same pass, and LIGHT and SURFACE act on it. The
-  "provisional" caption is dropped for that face.
-- Feature positions (thread, watermark area, tactile marks) are **placeholders**. They are
-  set per note from the masters via `AS.notes[i].features` (see `js/content.js`) and stay
-  labelled "placeholder position" until marked `status: 'aligned'`.
+| Phase words, timing, chapter length | `AS.chapter` in `js/content.js` |
+| Camera per phase, behaviour/print timing | `CAM`, `stateAt()` in `js/chapter.js` |
+| Terrain, light, biological surface, palette, behaviour | `AS.habitats.<id>` in `js/habitats.js` |
+| Line spacing, weights, guilloché | `build()` in `js/field.js` |
+| Watermark / thread / windows / tactile / eye positions | `AS.notes[i].features` in `js/content.js` |
 
 ## Security language (conservative)
 
-Named on screen only: windowed security thread, watermark area, tactile marks
-(positions provisional), guilloché / security linework, micro-pattern language,
-denomination hierarchy, front / back. Nothing else is claimed.
+Named on screen only by category: watermark area, security thread and windows,
+tactile marks, security linework, denomination. TILT and LIGHT are examination
+metaphors; no production process (intaglio, UV, hologram, OVI, microtext…) is
+claimed.
 
 ## Accessibility & performance
 
-- Keyboard for every interaction. Pointer, touch and keyboard paths are equivalent.
-- `prefers-reduced-motion`: each phase becomes a discrete state, with no tweens.
-- Canvases have text descriptions.
-- Canvases render only when something changes and only while on screen; nothing loops when idle.
+- Keyboard for every interaction; pointer, touch and keyboard paths are equivalent.
+  The detail view is a native `<dialog>` and returns focus on close.
+- `prefers-reduced-motion`: each phase becomes a discrete state; no ambient motion.
+- Canvases render only when something changes and only while on screen. Ambient
+  habitats (turtle, chameleon, snake) move at 24 fps for 9 s after input, then stop.
+- Note images lazy-load just before their chapter; srcset 960w / 1600w.

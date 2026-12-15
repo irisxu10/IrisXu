@@ -3,22 +3,22 @@
    --------------------------------------------------------------------------
    Every visible word, every artwork path and every feature position lives
    here. The banknote images are Iris's final artwork, rendered from
-   assets/source/XX_Oberthur [Print1].pdf (see assets/README.md).
+   Iris's source PDF "XX_Oberthur [5bankbotes].pdf" (see assets/source/README.md).
    ========================================================================== */
 
 window.AS = window.AS || {};
 
 /* --------------------------------------------------------------------------
    ARTWORK — one folder per denomination, derived once from the source PDF.
-     <side>-master.png   lossless master (1505 × 860; upright backs 860 × 1505)
-     <side>.jpg          full-size web image
+     <side>-master.jpg   web master, 2998 × 1713 (detail view, loupe)
+     <side>.jpg          desktop, 1600 wide
      <side>-960.jpg      mid / mobile
      <side>-420.jpg      thumbnail
    side = front | back (as printed on the sheet) | back-portrait (upright, to read)
    -------------------------------------------------------------------------- */
 const art = (id) => {
   const set = (s) => ({
-    master: `assets/specimen/${id}/${s}-master.png`,
+    master: `assets/specimen/${id}/${s}-master.jpg`,
     full: `assets/specimen/${id}/${s}.jpg`,
     mid: `assets/specimen/${id}/${s}-960.jpg`,
     thumb: `assets/specimen/${id}/${s}-420.jpg`,
@@ -196,7 +196,7 @@ AS.chapter = {
    -------------------------------------------------------------------------- */
 AS.inspect = {
   modes: [
-    { id: 'look',    key: '1', label: 'Look',         note: 'The final artwork.' },
+    { id: 'look',    key: '1', label: 'Look',         note: '' },
     { id: 'surface', key: '2', label: 'Surface',      note: 'Move the loupe across the note, or choose a detail.' },
     { id: 'tilt',    key: '3', label: 'Tilt',         note: 'Drag across the note, or use ← →. Light glances over the thread windows and tactile marks.' },
     { id: 'light',   key: '4', label: 'Light',        note: 'Press and hold the note against the light: watermark area and security thread.' },
@@ -224,7 +224,7 @@ AS.compare = {
       text: 'The eye side carries the animal’s surface at close range.' },
     { id: 'color',     label: 'Colour',    side: 'front', region: null,
       text: 'One palette per denomination, sampled from the printed note.' },
-    { id: 'watermark', label: 'Watermark', side: 'front', region: { x: 1.5, y: 18, w: 24.5, h: 64 },
+    { id: 'watermark', label: 'Watermark', side: 'front', region: { x: 1.5, y: 21, w: 24.5, h: 58 },
       text: 'The same oval on every note; the image inside it changes.' },
     { id: 'thread',    label: 'Thread',    side: 'front', region: { x: 23.5, y: 0, w: 9.5, h: 100 },
       text: 'One position for the thread; each window carries its own motif.' },
@@ -240,7 +240,7 @@ AS.compare = {
    SECURITY / SURFACE — the shared system, shown across all five notes.
    -------------------------------------------------------------------------- */
 AS.security = [
-  { id: 'watermark', label: 'Watermark area', region: { x: 1.5, y: 18, w: 24.5, h: 64 },
+  { id: 'watermark', label: 'Watermark area', region: { x: 1.5, y: 21, w: 24.5, h: 58 },
     text: 'An oval at the left of every front. The image inside it changes with the animal.' },
   { id: 'thread', label: 'Security thread', region: { x: 23.5, y: 0, w: 9.5, h: 100 },
     text: 'A vertical thread with windows, in the same place on every note.' },
@@ -260,7 +260,7 @@ AS.copy = {
 
   opening: {
     title: 'Adaptive Surfaces',
-    line: 'A banknote series shaped by how living surfaces<br>respond to their environments.',
+    line: 'A banknote series shaped by how living surfaces <br>respond to their environments.',
     cue: 'Scroll',
   },
 

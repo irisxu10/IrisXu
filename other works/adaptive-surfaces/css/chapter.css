@@ -125,7 +125,7 @@
 .note__glow {
   inset: 0;
   mix-blend-mode: screen;
-  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgba(255, 249, 232, 0.5), rgba(255, 246, 226, 0.16) 72%);
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgba(255, 249, 232, 0.3), rgba(255, 246, 226, 0.05) 72%);
 }
 .note__glow::after {
   content: ''; position: absolute; inset: 0;
@@ -308,7 +308,12 @@
 @media (max-width: 760px) and (max-height: 700px) {
   .stage__sentence { display: none; }
 }
+@media (max-width: 420px) {
+  .opening__value .spec { display: none; }
+}
 @media (max-width: 360px) {
+  .nav__item[data-id] span { display: none; }
+  .nav__item i { opacity: 1; margin: 0; }
   .nav__mark { letter-spacing: 0.16em; font-size: 10px; }
   .mode { font-size: 10.5px; letter-spacing: 0.12em; }
   .inspect__modes { gap: 0 12px; }

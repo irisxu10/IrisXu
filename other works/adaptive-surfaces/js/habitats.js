@@ -194,18 +194,18 @@ window.AS = window.AS || {};
       const dune = n(u * 1.25 + 1, v * 1.25 + 3);
       const ph = (u + 0.42 * v) * 58 + 2.6 * n(u * 2.4 - 4, v * 2.4 + 6);
       const ripple = 0.5 + 0.5 * Math.sin(TAU * ph + 0.7 * Math.sin(TAU * ph));   // wind-sorted, asymmetric
-      const crustM = sstep(0.24, 0.44, n(u * 2.1 + 9, v * 2.1 - 2));
+      const crustM = sstep(0.4, 0.56, n(u * 2.1 + 9, v * 2.1 - 2));
       const crust = facets(u + n(u * 20, v * 20) * 0.006, v, 11, seed, 0.045);
       const grain = n(u * 70 + 3, v * 70 - 9) * 0.7 + n(u * 140, v * 140) * 0.3;
       const pebble = sstep(0.62, 0.8, n(u * 26 - 11, v * 26 + 4)) * (1 - crustM);
-      const h = 0.48 * dune + 0.06 * ripple * sstep(-0.3, 0.4, n(u * 4 + 2, v * 4 - 3)) * (1 - crustM) + crustM * (0.12 * crust.plane - 0.22 * crust.frac) + 0.12 * pebble;
+      const h = 0.48 * dune + 0.035 * ripple * sstep(-0.3, 0.4, n(u * 4 + 2, v * 4 - 3)) * (1 - crustM) + crustM * (0.12 * crust.plane - 0.22 * crust.frac) + 0.12 * pebble;
       return { h, crack: crustM * crust.frac * 0.9, grain };
     };
   }
   /* skin: conical spines on a hex lattice, larger along the dorsal ridge,
      with grooves (channels) between the scales */
   function spines(cx, cy, a, b) {
-    const S = 0.03, R3 = Math.sqrt(3);
+    const S = 0.044, R3 = Math.sqrt(3);
     return {
       rk: [0.45, 0.75],
       box: boxer(cx, cy, a * 1.08, b * 1.15),
@@ -231,10 +231,10 @@ window.AS = window.AS || {};
         const ridgeLine = Math.exp(-(ny * ny) / 0.05);
         const size = 0.35 + 0.95 * ridgeLine * (0.6 + 0.4 * hash2(Math.round(bx * 2), Math.round(by), 9));
         // a cone with linear flanks and a point, standing in granular skin
-        const cone = Math.max(0, 1 - best / (0.34 * (0.7 + 0.6 * size)));
+        const cone = Math.max(0, 1 - best / (0.4 * (0.6 + 0.6 * size)));
         const gran = Math.sin(u * 900) * Math.sin(v * 900);
         const groove = sstep(0.08, 0, sec - best);
-        const dome = Math.sqrt(clamp01(1 - e)) * 0.4 + cone * size * 1.5 + 0.04 * gran - groove * 0.14;
+        const dome = Math.sqrt(clamp01(1 - e)) * 0.35 + cone * size * 1.25 + 0.05 * gran - groove * 0.16;
         return { inside, dome, ridge: clamp01(0.42 + cone * 0.75 + 0.12 * gran - groove * 0.45) };
       },
     };
@@ -246,21 +246,30 @@ window.AS = window.AS || {};
   function canopy(seed) {
     const n = AS.noise(seed);
     const SC = 3.4;
+    const cells = new Map();   // leaf parameters per grid cell, computed once
+    const leaf = (a, b) => {
+      const key = a * 4096 + b;
+      let c = cells.get(key);
+      if (!c) {
+        const ang = (hash2(a, b, seed + 2) - 0.5) * 1.6 + 0.3, L = 0.9 + 0.5 * hash2(a, b, seed + 3);
+        c = { ccx: a + 0.5 + 0.5 * (hash2(a, b, seed) - 0.5), ccy: b + 0.5 + 0.5 * (hash2(a, b, seed + 1) - 0.5),
+          ca: Math.cos(ang), sa: Math.sin(ang), L, W: L * (0.27 + 0.1 * hash2(a, b, seed + 4)), z: hash2(a, b, seed + 5) };
+        cells.set(key, c);
+      }
+      return c;
+    };
     return function terrain(u, v) {
       const gx = u * SC, gy = v * SC, xi = Math.floor(gx), yi = Math.floor(gy);
       let top = -1, hgt = -0.42, vein = 0, edge = 0;
       for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
-        const a = xi + i, b = yi + j;
-        const ccx = a + 0.5 + 0.5 * (hash2(a, b, seed) - 0.5), ccy = b + 0.5 + 0.5 * (hash2(a, b, seed + 1) - 0.5);
-        const ang = (hash2(a, b, seed + 2) - 0.5) * 1.6 + 0.3;
-        const L = 0.9 + 0.5 * hash2(a, b, seed + 3), W = L * (0.27 + 0.1 * hash2(a, b, seed + 4));
-        const dx = gx - ccx, dy = gy - ccy;
-        const lx = dx * Math.cos(ang) + dy * Math.sin(ang) + L / 2, ly = -dx * Math.sin(ang) + dy * Math.cos(ang);
-        if (lx < 0 || lx > L) continue;
-        const half = W * Math.pow(Math.sin((Math.PI * lx) / L), 0.8);
-        if (Math.abs(ly) > half) continue;
-        const z = hash2(a, b, seed + 5);
+        const c = leaf(xi + i, yi + j), L = c.L, z = c.z;
         if (z < top) continue;
+        const dx = gx - c.ccx, dy = gy - c.ccy;
+        const lx = dx * c.ca + dy * c.sa + L / 2;
+        if (lx < 0 || lx > L) continue;
+        const ly = -dx * c.sa + dy * c.ca;
+        const half = c.W * Math.pow(Math.sin((Math.PI * lx) / L), 0.8);
+        if (Math.abs(ly) > half) continue;
         top = z;
         const across = ly / half;
         hgt = 0.1 + 0.32 * z - 0.12 * across * across + 0.06 * (lx / L);
@@ -326,10 +335,10 @@ window.AS = window.AS || {};
       const big = n(uu * 1.1 + 4, v * 1.1);
       const sv = (v + 0.12 * n(uu * 1.3, v * 1.3 + 2) + 0.05 * uu) * 10;
       const s = sv - Math.floor(sv), strata = s < 0.85 ? s / 0.85 : (1 - s) / 0.15;
-      const rockM = sstep(0.44, 0.62, n(uu * 2.4 - 6, v * 2.4 + 5));
+      const rockM = sstep(0.52, 0.66, n(uu * 2.4 - 6, v * 2.4 + 5));
       const rock = facets(uu, v, 9, seed, 0.035);
       const grassM = sstep(0.18, 0.45, n(uu * 3.1 + 8, v * 3.1 - 8)) * (1 - rockM);
-      const blade = Math.pow(Math.max(0, n(uu * 34, v * 22 + 3)), 2);      // low tufts
+      const blade = Math.pow(Math.max(0, n(uu * 40, v * 40 + 3)), 2);      // low tufts
       const grain = n(uu * 64 - 2, v * 64 + 2);
       const h = 0.4 * big + 0.22 * strata * (1 - rockM) + rockM * (0.18 * rock.plane - 0.18 * rock.frac) + 0.12 * blade * grassM;
       return { h, crack: rockM * rock.frac * 0.85, grain };
@@ -385,7 +394,7 @@ window.AS = window.AS || {};
       light: { u: 0.18, v: 0.05, r: 1.0, k: 0.86 },
       closeLight: { u: 0.5, v: 0.38, r: 0.42, k: 0.88 },
       shadeK: 0.075,
-      surface: spines(THORNY_C[0], THORNY_C[1], 0.12, 0.065),
+      surface: spines(THORNY_C[0], THORNY_C[1], 0.13, 0.07),
       focus: { u: THORNY_C[0], v: THORNY_C[1] },
       behaviour: 'channel', contactR: 1.4,
       palette: {
@@ -431,7 +440,7 @@ window.AS = window.AS || {};
     },
     snake: {
       terrain: ground(71),
-      light: { u: -0.25, v: 0.5, r: 1.15, k: 1.08 },
+      light: { u: -0.25, v: 0.5, r: 1.15, k: 0.96 },
       closeLight: { u: 0.35, v: 0.5, r: 0.5, k: 1.1 },
       shadeK: 0.085,
       surface: scaleBody(SNAKE_C[0], SNAKE_C[1], 0.05),

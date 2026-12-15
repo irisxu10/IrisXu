@@ -6,14 +6,11 @@
 :root {
   /* ARTIFACT — paper */
   --ivory:   #F7F3EA;
-  --ivory-2: #EFE9DC;
   --ivory-3: #E4DCCA;
-  --paper:   #F4EFE3;
 
-  /* WORLD — habitat ground (Gecko: mineral black / graphite / navy) */
+  /* WORLD — habitat ground (each chapter sets its own --ground) */
   --ground:   #0C1117;
   --graphite: #1A2027;
-  --mineral:  #2B323A;
   --bone:     #D8D6CC;    /* engraved white */
   --bone-2:   #9EA3A3;    /* engraved white, receded */
 
@@ -23,12 +20,7 @@
   --ink-soft: #445260;
   --muted:    #6B6E70;
 
-  /* Line colours (the field translates into these) */
-  --teal:     #0F5560;
-  --teal-ink: #124856;
-  --cyan:     #56A8B2;
-  --violet:   #5D4E8C;
-  --gold:     #A88A4E;
+  /* Line colour */
   --amber:    #C98E42;
 
   /* Hairlines */

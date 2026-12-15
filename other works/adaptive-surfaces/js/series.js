@@ -9,7 +9,6 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const ASPECT = AS.ASPECT;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SIDE_NAME = { front: 'front', back: 'back', upright: 'back' };
 
   /* a window onto a region of an image (region in percent of that image) */
@@ -29,7 +28,7 @@
     return box;
   }
   const responsive = (img, set, sizes) => {
-    img.srcset = `${set.thumb} 420w, ${set.mid} 960w, ${set.full} 1505w`;
+    img.srcset = `${set.thumb} 420w, ${set.mid} 960w, ${set.full} 1600w`;
     img.sizes = sizes; img.src = set.mid;
   };
 
@@ -277,5 +276,4 @@
     gList.appendChild(li);
   });
 
-  void reduce;
 })();

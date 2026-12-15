@@ -119,7 +119,7 @@
         chroma: 0.3 + 0.7 * act,
         front: p < 0.565 ? null : lerp(-0.05, 1.32, clamp01((p - 0.57) / 0.2)),
         paper: clamp01((p - 0.79) / 0.085),
-        outside: 1 - 0.86 * sstep(0.79, 0.9, p),
+        outside: 1 - 0.86 * sstep(0.86, 0.93, p),      // the habitat stays until the note is printed
       };
     }
 
@@ -131,7 +131,7 @@
       if (imgF.src) return;
       [[imgF, note.art.front], [imgB, note.art.back]].forEach(([im, a]) => {
         im.sizes = sizes;
-        im.srcset = `${a.mid} 960w, ${a.full} 1505w`;
+        im.srcset = `${a.mid} 960w, ${a.full} 1600w`;
         im.src = a.full;
       });
     }
@@ -213,7 +213,7 @@
     function setLoupe(xp, yp) {
       ins.lp = { x: Math.max(0, Math.min(100, xp)), y: Math.max(0, Math.min(100, yp)) };
       const r = field.rect, Z = 2.1;
-      const face = ins.turnTo > 1 ? note.art.back.full : note.art.front.full;
+      const face = ins.turnTo > 1 ? note.art.back.master : note.art.front.master;
       loupe.style.backgroundImage = `url("${face}")`;
       loupe.style.left = `${ins.lp.x}%`; loupe.style.top = `${ins.lp.y}%`;
       const D = loupe.offsetWidth || 180;

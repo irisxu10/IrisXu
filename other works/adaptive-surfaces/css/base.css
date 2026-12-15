@@ -51,8 +51,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   pointer-events: none;
 }
 .nav > * { pointer-events: auto; }
+/* Over the page sections (not the fields) the nav gets a quiet fade so it never sits on the artwork. */
+.nav::before {
+  content: ''; position: absolute; inset: 0 0 -18px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--ground) 55%, transparent);
+  opacity: 0; transition: opacity 500ms var(--ease);
+}
+body[data-tone="light"] .nav::before { background: linear-gradient(180deg, var(--ivory) 55%, transparent); }
+body[data-over="page"] .nav::before { opacity: 1; }
 body[data-tone="light"] .nav { color: var(--ink); }
-.nav__mark { letter-spacing: 0.24em; padding: 8px 0; }
+.nav__mark { letter-spacing: 0.24em; padding: 8px 0; white-space: nowrap; }
 .nav__list { display: flex; gap: clamp(14px, 2vw, 28px); align-items: baseline; }
 .nav__item {
   position: relative;
@@ -89,10 +97,15 @@ body[data-tone="light"] .nav { color: var(--ink); }
 
 .noscript { padding: 40vh var(--gutter); font-family: var(--serif); font-size: 22px; color: var(--bone); }
 
-/* ---------- Narrow screens ---------- */
-@media (max-width: 760px) {
+/* ---------- Tablet and phone: the current chapter + an index link ---------- */
+@media (max-width: 1023px) {
   .nav__list .nav__item:not([aria-current="true"]):not(.nav__item--index) { display: none; }
   .nav__item--index { display: inline; }
+  .nav__item--sep { margin-left: 0; }
+  .nav__item--sep::before { display: none; }
+}
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
   .shift { height: 24vh; }
 }
 

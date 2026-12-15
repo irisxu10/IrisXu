@@ -29,7 +29,7 @@
     navList.appendChild(a);
     return a;
   };
-  AS.notes.forEach((n) => link(`#${n.id}`, `<i>${n.value}</i>${n.species}`, '', n.id));
+  AS.notes.forEach((n) => link(`#${n.id}`, `<i>${n.value}</i><span>${n.species}</span>`, '', n.id));
   link('#series', 'Series', 'nav__item--after nav__item--sep', 'series');
   link('#specimens', 'Specimens', 'nav__item--after', 'specimens');
   link('#system', 'Index', 'nav__item--index');
@@ -56,7 +56,7 @@
   function updateTone() {
     toneRaf = 0;
     const y = 28;
-    let tone = document.body.dataset.tone;
+    let tone = document.body.dataset.tone, over = 'field';
     for (const el of toned) {
       const r = el.getBoundingClientRect();
       if (r.top <= y && r.bottom > y) {
@@ -64,10 +64,12 @@
           const k = (y - r.top) / r.height;
           tone = el.classList.contains('shift--light') ? (k > 0.55 ? 'light' : 'dark') : (k > 0.45 ? 'dark' : 'light');
         } else tone = el.dataset.tone;
+        if (!el.classList.contains('chapter') && el.id !== 'top') over = 'page';
         break;
       }
     }
     document.body.dataset.tone = tone;
+    document.body.dataset.over = over;
     const mid = window.innerHeight / 2;
     navList.querySelectorAll('.nav__item[data-id]').forEach((a) => {
       let sec = document.getElementById(a.dataset.id);
