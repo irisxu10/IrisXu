@@ -1,46 +1,51 @@
-# Artwork files
+# Assets: replaceable slots
 
-Drop finished files here with these exact names. Anything missing shows a labelled placeholder.
-Paths can be changed in `js/content.js`.
+The site works with **no files here**: every slot falls back to a quiet
+placeholder or to the procedural engraving. To drop in artwork, use the exact
+path. Paths are defined once in `js/content.js` → `slots(id)`.
 
-## Animal photographs (the five columns)
+`<id>` is `turtle`, `thorny`, `chameleon`, `gecko` or `snake`.
 
-| Animal | File |
-|---|---|
-| Turtle | `turtle-photo.jpg` |
-| Thorny Devil | `thorny-devil-photo.jpg` |
-| Chameleon | `chameleon-photo.jpg` |
-| Gecko | `gecko-photo.jpg` |
-| Snake | `snake-photo.jpg` |
-
-Each photo fills a tall, narrow strip with a 1 : 2.1 ratio (`object-fit: cover`),
-so portrait or tightly cropped images work best. Set `focus` in `js/content.js`
-to the point the photo should zoom into as it becomes the banknote, such as an
-eye, a foot or a patch of skin, for example `'52% 58%'`.
-
-## Banknotes (landscape, front and back)
-
-| Note | Front | Back |
+| Folder | Kind | Shipped |
 |---|---|---|
-| 1 — Turtle — Protection | `turtle-front.png` | `turtle-back.png` |
-| 5 — Thorny Devil — Collection | `thorny-front.png` | `thorny-back.png` |
-| 10 — Chameleon — Camouflage | `chameleon-front.png` | `chameleon-back.png` |
-| 20 — Gecko — Grip | `gecko-front.png` | `gecko-back.png` |
-| 100 — Snake — Transformation | `snake-front.png` | `snake-back.png` |
+| `source-reference/` | research photos and scans with licence notes ([README](source-reference/README.md)) | **never** |
+| `derived-environment/` | redrawn or engraved habitat material, if any replaces the procedural field | yes |
+| `species/<id>/` | biological surface: macro, eye, skin | yes |
+| `specimen/<id>/` | Iris's approved note masters: front and back | yes |
+| `security/<id>/` | security-feature artwork used in inspection | yes |
+| `preview/` | thumbnails or social previews | yes |
 
-The notes are shown at a 2.1 : 1 ratio and the artwork is fitted with `object-fit: contain`.
-Banknotes appear upright in the columns, where the landscape artwork is turned 90°.
-They also appear in the family composition, in the focused view (front and back)
-and in the security demo.
+## Slots per species
 
-## Security demo features
+| Slot | Path | Used in |
+|---|---|---|
+| Front | `specimen/<id>/front.png` | specimen → INSPECT (LOOK, SURFACE, TILT, LIGHT) |
+| Back | `specimen/<id>/back.png` | FRONT / BACK |
+| Animal macro | `species/<id>/macro.jpg` | reserved (biological surface reference) |
+| Eye | `species/<id>/eye.jpg` | reserved |
+| Watermark | `security/<id>/watermark.png` | LIGHT: watermark area, visible only against light |
+| Security thread | `security/<id>/thread-01.png` … `thread-05.png` | TILT: five discrete frames, tall and narrow, transparent |
+| Wave | `security/<id>/wave.svg` | reserved |
+| Guilloché | `security/<id>/guilloche.svg` | reserved |
+| Micro-pattern | `security/<id>/micro-pattern.svg` | reserved |
+| Tactile | `security/<id>/tactile.svg` | SURFACE: tactile marks (positions provisional) |
+| Secondary detail | `security/<id>/detail.png` | reserved |
 
-| File | What it is |
-|---|---|
-| `thread-frame-01.png` … `thread-frame-05.png` | Anima motion thread, five discrete states. Transparent, tall and narrow. |
-| `watermark.png` | Watermark. It is multiplied into the light window, so dark = denser paper. Transparent or white background. |
-| `register-front.png` | Left (front) half of the see-through register. Transparent. |
-| `register-back.png` | Right (back) half of the see-through register. Transparent. |
+Notes are shown at **2.1 : 1**. An approved front/back **replaces** the generated
+specimen on that face (it is not layered under it).
 
-Both register halves are drawn into the same square box. Export them on the same
-canvas so they line up perfectly when the light reaches full strength.
+Feature positions (thread, watermark area, tactile marks) are **placeholders**.
+`AS.featureLayout` in `js/content.js` sets the defaults. To align them to a master,
+measure each feature on the artwork, as percentages of width and height, and set:
+
+```js
+// in AS.notes, on the note
+features: { status: 'aligned', thread: { x, w }, watermark: { x, y, w, h }, tactile: [{ x, y }, …] }
+```
+
+Until `status` is `'aligned'`, the labels on screen say "placeholder position".
+
+Only features documented for the project are named on screen: windowed
+security thread, watermark area, tactile marks, guilloché / security
+linework, micro-pattern language, denomination hierarchy and front / back.
+No other security claims are made.

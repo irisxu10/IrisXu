@@ -5,7 +5,7 @@
   <script src="../site-lock.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Afterimage — Iris Xu</title>
-  <meta name="description" content="Afterimage (2026): an interactive study of time, movement and accumulated light, based on Iris Xu's 2025 long-exposure self-portrait series The Sofa and I.">
+  <meta name="description" content="Afterimage: a photographic question that became an interactive system. It began with The Sofa and I, a long-exposure self-portrait study, and became a field in the browser where movement, stillness and repetition accumulate as exposure.">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../assets/projects/afterimage/interactive/afterimage.css">
   <link rel="stylesheet" href="../assets/projects/afterimage/page/afterimage-page.css">
@@ -19,31 +19,67 @@
     <a class="project-detail-back" href="../index.html#floating-archive">&larr; Back to Archive</a>
     <div class="af-hero-head">
       <div>
-        <p class="af-label">2026 &nbsp;·&nbsp; Interactive work</p>
+        <p class="af-label">Long exposure &nbsp;·&nbsp; Interactive work</p>
         <h1 class="af-title" id="af-title">Afterimage</h1>
       </div>
       <div class="af-hero-text">
-        <p class="af-lede">An interactive study of time, movement and accumulated light.</p>
-        <p class="af-basis">Made in 2026 from <a href="#original">The Sofa and I</a>, a long-exposure self-portrait series from 2025.</p>
+        <p class="af-lede">Time isn’t held in a single moment. It accumulates.</p>
+        <p class="af-basis">The project began with long-exposure self-portraiture and gradually shifted toward the behaviour of exposure itself. It is now a field in the browser that records how long light stays. <a href="#shutter">Open the shutter&nbsp;<span aria-hidden="true">↓</span></a></p>
       </div>
     </div>
   </section>
 
-  <!-- 02 · OPEN THE SHUTTER ========================================================= -->
-  <figure class="af-experience" aria-label="Afterimage, the interactive work">
-    <div class="af-stage" id="af-field">
-      <noscript><p class="af-noscript">Afterimage needs JavaScript. <img src="../assets/projects/afterimage/page/exposure.jpg" alt=""></p></noscript>
+  <!-- 02 · WHERE IT STARTED (The Sofa and I) ======================================== -->
+  <section class="af-origin" id="origin" aria-labelledby="af-origin-title">
+    <div class="af-wrap">
+      <p class="af-label">The Sofa and I &nbsp;·&nbsp; Long-exposure study</p>
+      <h2 class="af-h2" id="af-origin-title">Where it started</h2>
+      <div class="af-origin-grid">
+        <div class="af-origin-text">
+          <p>The project began as <b>The Sofa and I</b>, a long-exposure self-portrait study of body, space and duration.</p>
+          <p>After testing shutter speed, aperture and ISO, Iris settled on a cycle inside a single exposure: about ten seconds moving in the dark with a small light, then ten seconds held still with the room lit, repeated three or four times.</p>
+          <p>The still moments came out as translucent figures stacked on the sofa and the wall behind it; the moving ones as bright, looping light trails.</p>
+        </div>
+        <figure class="af-origin-main">
+          <img src="../assets/projects/afterimage/historical/sofa-and-i-s5.jpg" width="1200" height="1200" decoding="async" alt="Long-exposure self-portrait: two overlapping translucent head-and-shoulder figures against a beige wall, bright light trails looping across a dark sofa below.">
+        </figure>
+        <div class="af-origin-row">
+        <figure><img src="../assets/projects/afterimage/historical/sofa-and-i-s4.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Long-exposure self-portrait: three translucent figures side by side on the sofa, a tangle of light trails drawn across them."></figure>
+        <figure><img src="../assets/projects/afterimage/historical/sofa-and-i-s6.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Long-exposure self-portrait with three overlapping translucent figures on the sofa, quieter, without light trails."></figure>
+        </div>
+      </div>
+      <p class="af-small af-credit">The Sofa and I, 2025. Long-exposure photographs, Fujifilm X-S10.</p>
     </div>
-    <figcaption class="af-wrap af-howto">
-      <p>The pointer is the light. On a touch screen, press and hold. With a keyboard: Enter opens and closes the shutter, the arrow keys move the light, and Space holds it in place.</p>
-      <p class="af-howto-side"><a class="af-out" href="../assets/projects/afterimage/interactive/index.html">Open full screen <span aria-hidden="true">↗</span></a><span>Nothing leaves your browser. Saved exposures are made on your device.</span></p>
-    </figcaption>
-  </figure>
+  </section>
 
-  <!-- 03 · TIME BECOMES VISIBLE ===================================================== -->
-  <section class="af-wrap af-section" id="time" aria-labelledby="af-time-title">
-    <p class="af-label">The idea</p>
-    <h2 class="af-h2" id="af-time-title">Time becomes visible</h2>
+  <!-- 03 · WHAT THE CAMERA WAS ALREADY RECORDING ==================================== -->
+  <section class="af-wrap af-section af-section--near" id="recording" aria-labelledby="af-rec-title">
+    <p class="af-label">Exposure studies</p>
+    <h2 class="af-h2" id="af-rec-title">What the camera was already recording</h2>
+    <p class="af-sub">Before the series came studies, each with the shutter open for twenty-five seconds. Seen together they are less about a face than about time: what stayed clear because it stayed still, what dissolved because it moved, what built up because it came back.</p>
+    <ol class="af-studies" aria-label="Six exposure studies, 25 seconds each">
+      <li><img src="../assets/projects/afterimage/historical/studies/study-25s-still.jpg" width="720" height="720" loading="lazy" decoding="async" alt="A seated figure, face held still and readable, arms blurred."><span>Stillness</span></li>
+      <li><img src="../assets/projects/afterimage/historical/studies/study-25s-moving.jpg" width="720" height="720" loading="lazy" decoding="async" alt="The same seat; the figure moved throughout and has dissolved into a grey haze."><span>Movement</span></li>
+      <li><img src="../assets/projects/afterimage/historical/studies/study-25s-light.jpg" width="720" height="720" loading="lazy" decoding="async" alt="A standing figure almost gone; the small light it carried has left bright looping lines."><span>A path</span></li>
+      <li><img src="../assets/projects/afterimage/historical/studies/study-25s-light-and-still.jpg" width="720" height="720" loading="lazy" decoding="async" alt="A still face, ringed by a circle of light drawn around it."><span>Both at once</span></li>
+      <li><img src="../assets/projects/afterimage/historical/studies/study-25s-repeated.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Several translucent versions of one figure layered in the same place."><span>Repetition</span></li>
+      <li><img src="../assets/projects/afterimage/historical/studies/study-25s-doubled.jpg" width="720" height="720" loading="lazy" decoding="async" alt="In blue light, one face clear and a second, fainter one beside it."><span>Trace</span></li>
+    </ol>
+    <blockquote class="af-quote af-gap-s"><p>“The resulting images are not just portraits, but traces of embodied time.”</p><p class="af-quote-src">From the original project text for The Sofa and I</p></blockquote>
+  </section>
+
+  <!-- 04 · THE QUESTION CHANGED ===================================================== -->
+  <section class="af-wrap af-section af-section--near af-question" id="question" aria-labelledby="af-q-title">
+    <p class="af-label" id="af-q-title">The question changed</p>
+    <p class="af-q-from"><span class="af-q-tag">From</span>How can I photograph myself over time?</p>
+    <p class="af-q-to"><span class="af-q-tag">toward</span>What does it mean to make time visible?</p>
+    <p class="af-sub">The figure stopped being the subject. What stayed interesting was the record itself: where something was, and for how long.</p>
+  </section>
+
+  <!-- 05 · TIME AS MATERIAL ========================================================= -->
+  <section class="af-wrap af-section af-section--near" id="time" aria-labelledby="af-time-title">
+    <p class="af-label">Time as material</p>
+    <h2 class="af-h2" id="af-time-title">Exposure is time, collected</h2>
     <div class="af-split">
       <p class="af-sub">A long exposure doesn’t record an instant. It records everything that happened in front of the lens while the shutter was open: what moved, what stayed, what came back. Afterimage turns that into something you do rather than look at.</p>
       <p class="af-sub">The field records how long the light stayed in each place, not only where it went. Moving quickly leaves almost nothing. Slowing down leaves more. Staying, and returning, leave the most.</p>
@@ -53,8 +89,23 @@
     </p>
   </section>
 
-  <!-- 04 · MOVEMENT / STILLNESS / REPETITION ========================================= -->
-  <section class="af-wrap af-section" id="evidence" aria-labelledby="af-ev-title">
+  <!-- 06 · OPEN THE SHUTTER ========================================================= -->
+  <figure class="af-experience af-section" id="shutter" aria-labelledby="af-shutter-title">
+    <div class="af-wrap af-shutter-head">
+      <p class="af-label">Open the shutter</p>
+      <p class="af-h3" id="af-shutter-title">The pointer is the light. Move, slow down, stay, return.</p>
+    </div>
+    <div class="af-stage" id="af-field">
+      <noscript><p class="af-noscript">Afterimage needs JavaScript. <img src="../assets/projects/afterimage/page/exposure.jpg" alt=""></p></noscript>
+    </div>
+    <figcaption class="af-wrap af-howto">
+      <p>On a touch screen, press and hold. With a keyboard: Enter opens and closes the shutter, the arrow keys move the light, and Space holds it in place.</p>
+      <p class="af-howto-side"><a class="af-out" href="../assets/projects/afterimage/interactive/index.html">Open full screen <span aria-hidden="true">↗</span></a><span>Nothing leaves your browser. Saved exposures are made on your device.</span></p>
+    </figcaption>
+  </figure>
+
+  <!-- 07 · MOVEMENT / STILLNESS / REPETITION ========================================= -->
+  <section class="af-wrap af-section" id="behaviour" aria-labelledby="af-ev-title">
     <p class="af-label">Movement · stillness · repetition</p>
     <h2 class="af-h2" id="af-ev-title">The same light, held differently</h2>
     <p class="af-sub">Each frame below was made by the work itself: the light followed a set path through the field and the result was saved, as Save exposure does.</p>
@@ -75,7 +126,18 @@
     </ol>
     <p class="af-small">The longer it stays, the warmer it gets: in this work colour comes only from the amount of time collected.</p>
 
-    <h3 class="af-h3 af-gap">Afterimage</h3>
+    <h3 class="af-h3 af-gap">Again, on the same frame</h3>
+    <p class="af-sub">After closing the shutter, <em>Expose again</em> opens it on the same frame, as the photographs repeated their cycle inside one exposure. What was there softens a little and turns cooler; the new exposure arrives warm. Earlier moments recede without disappearing.</p>
+    <div class="af-pair">
+      <figure><img src="../assets/projects/afterimage/page/multiple-1.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Two soft warm glows on black, joined by a faint curved line, with a small looping scribble above."><figcaption>Exposure 1, shutter closed</figcaption></figure>
+      <figure><img src="../assets/projects/afterimage/page/multiple-2.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The same frame after a second exposure: the first two glows have turned silver and soft; a new warm glow sits to the right, crossed by faint dashed lines."><figcaption>Exposure 2 on the same frame</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 08 · AFTERIMAGE =============================================================== -->
+  <section class="af-wrap af-section" id="afterimage" aria-labelledby="af-after-title">
+    <p class="af-label">What remains</p>
+    <h2 class="af-h2" id="af-after-title">Afterimage</h2>
     <div class="af-decay">
       <figure><img src="../assets/projects/afterimage/page/decay-0.jpg" width="1200" height="600" loading="lazy" decoding="async" alt="A thin line ending in a bright warm spot."><figcaption>As the light leaves</figcaption></figure>
       <figure><img src="../assets/projects/afterimage/page/decay-2.jpg" width="1200" height="600" loading="lazy" decoding="async" alt="The line has dimmed; the spot remains."><figcaption>2 s later</figcaption></figure>
@@ -85,10 +147,28 @@
     <p class="af-small">With the shutter open, the field slowly forgets. Recent movement fades within a second or two; what was built up over time lasts much longer. Closing the shutter fixes the image as it is.</p>
   </section>
 
-  <!-- 05 · HOW EXPOSURE ACCUMULATES ================================================= -->
-  <section class="af-wrap af-section" id="system" aria-labelledby="af-sys-title">
-    <p class="af-label">The system</p>
-    <h2 class="af-h2" id="af-sys-title">How exposure accumulates</h2>
+  <!-- 09 · FROM PHOTOGRAPHY TO INTERACTION ========================================== -->
+  <section class="af-wrap af-section" id="translation" aria-labelledby="af-tr-title">
+    <p class="af-label">Translation</p>
+    <h2 class="af-h2" id="af-tr-title">From photography to interaction</h2>
+    <p class="af-sub">The photographic logic wasn’t set aside. Each part of the original cycle became a behaviour of the field.</p>
+    <div class="af-pair af-translate">
+      <figure><img src="../assets/projects/afterimage/historical/sofa-and-i-s2.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Long-exposure self-portrait: a figure reading on the sofa under a blanket, bright light trails crossing the frame, layered head shadows on the wall."><figcaption><b>The Sofa and I</b> Figures where the body stayed, lines where the light moved.</figcaption></figure>
+      <figure><img src="../assets/projects/afterimage/page/exposure.jpg" width="2000" height="1250" loading="lazy" decoding="async" alt="An exposure made in Afterimage: soft warm glows on black where the light stayed, thin lines where it moved."><figcaption><b>Afterimage</b> Glows where the light stayed, lines where it moved. No one appears in it.</figcaption></figure>
+    </div>
+    <table class="af-table">
+      <thead><tr><th scope="col"></th><th scope="col">In the photographs</th><th scope="col">In the field</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stillness</th><td>Ten seconds held still under light: a clear figure.</td><td>Staying in one place: a soft presence that grows and warms.</td></tr>
+        <tr><th scope="row">Movement</th><td>Ten seconds moving in the dark with a small light: bright trails, a blurred body.</td><td>Moving: a thin line, fainter the faster it goes.</td></tr>
+        <tr><th scope="row">Repetition</th><td>The dark / lit cycle repeated three or four times in one frame.</td><td>Returning to a place, and <em>Expose again</em>.</td></tr>
+        <tr><th scope="row">Leaving</th><td>Each figure moved on before the shutter closed, and stayed in the frame, translucent.</td><td>The field slowly forgets; what was built up lasts longest.</td></tr>
+        <tr><th scope="row">The shutter</th><td>The camera’s, open for the whole cycle.</td><td>Open shutter, Close shutter.</td></tr>
+        <tr><th scope="row">Who is in it</th><td>Iris, on a sofa: a self-portrait.</td><td>Whoever is holding the light. No one appears in it.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="af-h3 af-gap">How exposure accumulates</h3>
     <p class="af-sub">The light is treated the way a camera would see it: every pixel receives light for exactly as long as the light was over it. Nothing is decided by how far you moved; only by how long you stayed.</p>
     <ol class="af-flow" aria-label="How a frame is made">
       <li><b>The light</b><span>Pointer, finger or keys. Its path is read at full input rate, with time.</span></li>
@@ -102,74 +182,22 @@
       <div><dt>Pointer Events</dt><dd>Mouse, touch and pen share one path, read with every intermediate position and its time, so speed is measured, not guessed.</dd></div>
       <div><dt>Local only</dt><dd>No server, no account, no tracking. Save exposure writes a PNG from the canvas on your device; nothing is kept after the page closes.</dd></div>
     </dl>
-    <p class="af-small af-gap-s">A camera version, in which a body’s presence takes the place of the pointer, was built as a prototype and left out of the work. It hasn’t yet been tried with a person in front of it, and the pointer carries the idea on its own.</p>
-  </section>
-
-  <!-- 06 · MULTIPLE EXPOSURE ======================================================== -->
-  <section class="af-wrap af-section" id="multiple" aria-labelledby="af-multi-title">
-    <p class="af-label">Several moments, one frame</p>
-    <h2 class="af-h2" id="af-multi-title">Multiple exposure</h2>
-    <p class="af-sub">After closing the shutter, <em>Expose again</em> opens it on the same frame. What was there softens a little and turns cooler; the new exposure arrives warm. Earlier moments recede without disappearing.</p>
-    <div class="af-pair">
-      <figure><img src="../assets/projects/afterimage/page/multiple-1.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Two soft warm glows on black, joined by a faint curved line, with a small looping scribble above."><figcaption>Exposure 1, shutter closed</figcaption></figure>
-      <figure><img src="../assets/projects/afterimage/page/multiple-2.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The same frame after a second exposure: the first two glows have turned silver and soft; a new warm glow sits to the right, crossed by faint dashed lines."><figcaption>Exposure 2 on the same frame</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- 08 · FROM PHOTOGRAPHY TO INTERACTION ========================================== -->
-  <section class="af-wrap af-section" id="translation" aria-labelledby="af-tr-title">
-    <p class="af-label">2025 → 2026</p>
-    <h2 class="af-h2" id="af-tr-title">From photography to interaction</h2>
-    <table class="af-table">
-      <thead><tr><th scope="col"></th><th scope="col">The Sofa and I, 2025</th><th scope="col">Afterimage, 2026</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Medium</th><td>Long-exposure photographs, Fujifilm X-S10.</td><td>A live field in the browser.</td></tr>
-        <tr><th scope="row">Who is in it</th><td>Iris, on a sofa: a self-portrait.</td><td>Whoever is holding the light. No one appears in it.</td></tr>
-        <tr><th scope="row">Stillness</th><td>Ten seconds held still under light: a clear figure.</td><td>Staying in one place: a soft presence that grows and warms.</td></tr>
-        <tr><th scope="row">Movement</th><td>Ten seconds moving in the dark with a small light: bright trails, a blurred body.</td><td>Moving: a thin line, fainter the faster it goes.</td></tr>
-        <tr><th scope="row">Repetition</th><td>The dark / lit cycle repeated three or four times in one frame.</td><td>Returning to a place, and <em>Expose again</em>.</td></tr>
-        <tr><th scope="row">The shutter</th><td>The camera’s, open for the whole cycle.</td><td>Open shutter, Close shutter.</td></tr>
-        <tr><th scope="row">The result</th><td>A series of photographs.</td><td>A frame anyone can make and save, different every time.</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- 09 · WHERE IT STARTED ========================================================= -->
-  <section class="af-origin" id="original" aria-labelledby="af-origin-title">
-    <div class="af-wrap">
-      <p class="af-label">The original, 2025</p>
-      <h2 class="af-h2" id="af-origin-title">Where it started</h2>
-      <div class="af-origin-grid">
-        <div class="af-origin-text">
-          <p><b>The Sofa and I</b> is a series of long-exposure self-portraits Iris made in 2025 as an MDP project. After testing shutter speed, aperture and ISO, she settled on a cycle: about ten seconds of moving in darkness with a small light, then ten seconds held still with the room lit, repeated three or four times within a single exposure.</p>
-          <p>The still moments came out as translucent figures stacked on the sofa and the wall behind it; the moving ones as bright, looping light trails.</p>
-          <blockquote class="af-quote"><p>“The resulting images are not just portraits, but traces of embodied time.”</p><p class="af-quote-src">From the project’s 2025 text</p></blockquote>
-        </div>
-        <figure class="af-origin-main">
-          <img src="../assets/projects/afterimage/historical/sofa-and-i-s5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Long-exposure self-portrait: two overlapping translucent head-and-shoulder figures against a beige wall, bright light trails looping across a dark sofa below.">
-        </figure>
-      </div>
-      <div class="af-origin-row">
-        <figure><img src="../assets/projects/afterimage/historical/sofa-and-i-s2.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Long-exposure self-portrait of a figure reading on the sofa under a blanket, bright light trails crossing the frame, layered head shadows on the wall."></figure>
-        <figure><img src="../assets/projects/afterimage/historical/sofa-and-i-s6.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Long-exposure self-portrait with three overlapping translucent figures on the sofa, quieter, without light trails."></figure>
-      </div>
-      <p class="af-small af-gap-s">The Sofa and I, 2025. Long-exposure photographs, Fujifilm X-S10.</p>
-    </div>
+    <p class="af-small af-gap-s">A camera version, in which a body’s presence over time takes the place of the pointer, was built as a prototype and left out of the work. It hasn’t yet been tried with a person in front of it, and the pointer carries the idea on its own.</p>
   </section>
 
   <!-- 10 · REFLECTION =============================================================== -->
   <section class="af-wrap af-section af-close" aria-labelledby="af-close-title">
-    <p class="af-label">Looking back</p>
-    <h2 class="af-h2" id="af-close-title">Returning to it</h2>
+    <p class="af-label">Reflection</p>
+    <h2 class="af-h2" id="af-close-title">What carried over</h2>
     <ul class="af-notes">
-      <li><b>What carried over</b> The cycle of moving and staying, the small light, the single frame that holds several moments, and the shutter as the beginning and end of a piece.</li>
-      <li><b>What changed</b> The figure left the picture. What remains is the record the photographs were already making: where someone was, and for how long.</li>
+      <li>The cycle of moving and staying, the small light, the single frame that holds several moments, and the shutter as the beginning and end of a piece. What left was the figure; what remains is the record the photographs were already making.</li>
       <li class="af-slot">
-        <b>Why I came back to it</b>
+        <b>In Iris’s words</b>
         A reflection from Iris will be added here.
-        <!-- IRIS-REFLECTION: replace the line above with 2–4 sentences, in Iris's own words: why she
-             returned to The Sofa and I, what changed in her understanding of exposure, and why a
-             self-portrait became a record of presence and time. Not to be written by anyone else. -->
+        <!-- IRIS-REFLECTION: replace the line above with 2–4 sentences in Iris's own words. Prompts:
+             What became more interesting than the self-portrait? What did long exposure reveal about
+             time? Why did interaction become a better medium for the question?
+             Not to be written by anyone else. -->
       </li>
     </ul>
   </section>

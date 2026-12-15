@@ -1,295 +1,315 @@
 /* ==========================================================================
-   ADAPTIVE SURFACES — CONTENT
+   ADAPTIVE SURFACES — CONTENT (the single source)
    --------------------------------------------------------------------------
-   All presentation text, artwork file paths and feature positions live here.
-   Edit this file to change wording or to point a placeholder at real artwork.
-   Nothing else needs to change when you drop your PNGs into /assets.
+   Every visible word, every artwork path and every feature position lives
+   here. The banknote images are Iris's final artwork, rendered from
+   assets/source/XX_Oberthur [Print1].pdf (see assets/README.md).
    ========================================================================== */
 
 window.AS = window.AS || {};
 
 /* --------------------------------------------------------------------------
-   PRESENTATION SETTINGS
+   ARTWORK — one folder per denomination, derived once from the source PDF.
+     <side>-master.png   lossless master (1505 × 860; upright backs 860 × 1505)
+     <side>.jpg          full-size web image
+     <side>-960.jpg      mid / mobile
+     <side>-420.jpg      thumbnail
+   side = front | back (as printed on the sheet) | back-portrait (upright, to read)
    -------------------------------------------------------------------------- */
-AS.config = {
-  scrollSpeed: 1,      // how far one wheel / trackpad movement travels. 0.7 = slower, 1.3 = faster
-  glide: 0.075,        // camera easing per frame (0.05 = slower and softer, 0.12 = quicker)
-  snapRange: 0.22,     // when scrolling stops within this distance of a stop (in screen
-                       // widths), the camera settles onto it. 0 = never settle.
-  featured: 'snake',   // which note the security demo opens with: turtle | thorny | chameleon | gecko | snake
+const art = (id) => {
+  const set = (s) => ({
+    master: `assets/specimen/${id}/${s}-master.png`,
+    full: `assets/specimen/${id}/${s}.jpg`,
+    mid: `assets/specimen/${id}/${s}-960.jpg`,
+    thumb: `assets/specimen/${id}/${s}-420.jpg`,
+  });
+  return { front: set('front'), back: set('back'), upright: set('back-portrait') };
 };
 
+/* the note's true proportion: 378 × 216 pt (5.25 × 3 in) */
+AS.ASPECT = 1.75;
+
 /* --------------------------------------------------------------------------
-   THE WORLD — one continuous horizontal surface.
-   All positions are in screen widths (1 = one full viewport width).
+   FEATURES — measured on the final artwork, in percent of the note's width
+   and height (front, as printed). The back mirrors the front (the sheet
+   turns about its vertical axis), so its watermark sits on the right.
+   Only the categories documented for the project are named on screen.
    -------------------------------------------------------------------------- */
-AS.WORLD = {
-  // Where each zone sits along the surface. w = its width.
-  frames: {
-    opening:   { x: 0,     w: 1 },
-    concept:   { x: 1.05,  w: 1.5 },
-    columns:   { x: 2.75,  w: 1 },
-    respond:   { x: 8.05,  w: 1 },
-    translate: { x: 9.4,   w: 1 },
-    closing:   { x: 10.7,  w: 1 },
-  },
-
-  // The five-column zone is held in place for `length` while the camera keeps
-  // travelling. That travel drives the animal → banknote → family sequence.
-  pin: { frame: 'columns', start: 2.75, length: 4.0 },
-  transform: { start: 0.3, every: 0.5, span: 0.4 },   // strip i transforms over [start + i·every, + span]
-  release:   { start: 3.0, span: 0.9 },               // the five columns open into the family
-
-  // Presentation stops: → / ← move between these. Scrolling glides freely and
-  // settles on the nearest one when close (snapRange).
-  stops: [
-    0,        // opening
-    1.05,     // concept
-    1.8,      // "What if a banknote could behave the same way?"
-    2.75,     // five animals — pause
-    3.5,      // turtle → banknote
-    4.0,      // thorny devil → banknote
-    4.5,      // chameleon → banknote
-    5.0,      // gecko → banknote
-    5.5,      // snake → banknote (family complete)
-    6.75,     // family composition
-    8.05,     // interactive security
-    9.4,      // biology → security
-    10.7,     // closing
-  ],
-
-  // Chapter label shown above the progress line, from this position onward
-  chapters: [
-    [0,    'origin'],
-    [2.3,  'adaptation'],
-    [3.2,  'surface'],
-    [5.9,  'family'],
-    [7.5,  'security'],
-    [10.2, 'family'],
-  ],
-
-  // Recurring security-thread motif: camera positions at which a thin thread
-  // crosses the centre of the screen (placed between zones, never over text at a stop)
-  // A number, or [position, opacity] for a fainter one (default opacity 0.38).
-  threads: [0.5, 2.15, 7.4, [8.75, 0.16], [10.05, 0.16]],
+const FRONT_COMMON = {
+  watermark: { x: 3.5, y: 25, w: 20.5, h: 50 },
+  thread: { x: 28.2, band: { x: 25, w: 7 } },     // centre line of the windows; the light band around them
 };
 
-/* --------------------------------------------------------------------------
-   CHAPTERS — small label above the progress line
-   -------------------------------------------------------------------------- */
-AS.chapters = {
-  origin: 'Origin',
-  adaptation: 'Adaptation',
-  surface: 'Surface',
-  family: 'Family',
-  security: 'Security',
-};
-
-/* --------------------------------------------------------------------------
-   THE FIVE NOTES
-   ARTWORK: replace front / back paths here (or keep the names and drop the
-   files into /assets). Missing files automatically show a labelled placeholder.
-   -------------------------------------------------------------------------- */
 AS.notes = [
   {
-    id: 'turtle', value: '1', code: '01',
-    species: 'Turtle', strategy: 'Protection', verb: 'Protect',
-    response: 'Layered / concealed information',
-    accent: '#0F5560',                       // deep teal
-    front: 'assets/turtle-front.png',
-    back:  'assets/turtle-back.png',
-    // Five-column zone: animal photography and its short line
-    photo: 'assets/turtle-photo.jpg',
-    line: 'Carry your own protected space.',
-    idea: 'The shell creates a portable boundary between the body and its environment.',   // not shown at the moment (kept for later use)
-    focus: '58% 46%',      // point the photo zooms into as it becomes the banknote
+    id: 'turtle', value: '1', species: 'Turtle', phrase: 'Shield. Endure. Survive.',
+    sentence: 'It carries its protection with it through the open water.',
+    palette: ['#056042', '#093F2B', '#178365', '#529F80', '#91B797', '#D8E0D5'],
+    art: art('turtle'),
+    features: {
+      ...FRONT_COMMON,
+      windows: [[3, 21], [30, 48], [48, 65.5], [79, 96]],
+      tactile: [{ x: 96.8, y: 7 }],
+      eye: { x: 75.5, y: 53 },
+      skin: { x: 50, y: 36, label: 'Head scutes' },
+      watermarkImage: 'Shell plates',
+      windowMotif: 'Clustered plates',
+    },
   },
   {
-    id: 'thorny', value: '5', code: '05',
-    species: 'Thorny Devil', strategy: 'Collection', verb: 'Collect',
-    response: 'Information gathered through interaction',
-    accent: '#A88A4E',                       // metallic gold
-    front: 'assets/thorny-front.png',
-    back:  'assets/thorny-back.png',
-    // Five-column zone: animal photography and its short line
-    photo: 'assets/thorny-devil-photo.jpg',
-    line: 'The surface collects and guides resources.',
-    idea: 'Microscopic channels across the skin help collect and transport water.',   // not shown at the moment (kept for later use)
-    focus: '46% 52%',      // point the photo zooms into as it becomes the banknote
+    id: 'thorny', value: '5', species: 'Thorny Devil', phrase: 'Collect. Channel. Sustain.',
+    sentence: 'In a dry land, its skin gathers moisture and channels it.',
+    palette: ['#835328', '#AA692C', '#643717', '#A2845D', '#CF8C45', '#E4DBD0'],
+    art: art('thorny'),
+    features: {
+      ...FRONT_COMMON,
+      windows: [[3, 21], [32.5, 49.5], [50, 67.5], [79, 96]],
+      tactile: [{ x: 96.8, y: 7 }, { x: 96.8, y: 17 }],
+      eye: { x: 72.7, y: 51 },
+      skin: { x: 61, y: 21, label: 'Spines' },
+      watermarkImage: 'Spined crest',
+      windowMotif: 'Converging channels',
+    },
   },
   {
-    id: 'chameleon', value: '10', code: '10',
-    species: 'Chameleon', strategy: 'Camouflage', verb: 'Camouflage',
-    response: 'Color and optical change',
-    accent: '#3B98A8',                       // cyan
-    front: 'assets/chameleon-front.png',
-    back:  'assets/chameleon-back.png',
-    // Five-column zone: animal photography and its short line
-    photo: 'assets/chameleon-photo.jpg',
-    line: 'Change in response to the environment.',
-    idea: 'Color, vision, and surface become tools for adapting to changing conditions.',   // not shown at the moment (kept for later use)
-    focus: '62% 48%',      // point the photo zooms into as it becomes the banknote
+    id: 'chameleon', value: '10', species: 'Chameleon', phrase: 'Sense. Shift. Blend.',
+    sentence: 'It reads its surroundings and shifts its colour, region by region.',
+    palette: ['#5A356D', '#492457', '#745888', '#A2648D', '#923D5D', '#DDD5D9'],
+    art: art('chameleon'),
+    features: {
+      ...FRONT_COMMON,
+      windows: [[3, 21], [32, 49.5], [50.5, 67], [79, 96]],
+      tactile: [{ x: 93.2, y: 12 }, { x: 96.8, y: 7 }, { x: 96.8, y: 17 }],
+      eye: { x: 75, y: 45 },
+      skin: { x: 50, y: 66, label: 'Scale field' },
+      watermarkImage: 'Coiled spiral',
+      windowMotif: 'Dot matrix',
+    },
   },
   {
-    id: 'gecko', value: '20', code: '20',
-    species: 'Gecko', strategy: 'Grip', verb: 'Grip',
-    response: 'Tactile surface',
-    accent: '#5D4E8C',                       // violet
-    front: 'assets/gecko-front.png',
-    back:  'assets/gecko-back.png',
-    // Five-column zone: animal photography and its short line
-    photo: 'assets/gecko-photo.jpg',
-    line: 'Find support and hold on.',
-    idea: 'Microscopic structures on the feet allow the gecko to attach to surfaces.',   // not shown at the moment (kept for later use)
-    focus: '52% 58%',      // point the photo zooms into as it becomes the banknote
+    id: 'gecko', value: '20', species: 'Gecko', phrase: 'Hold. Release. Move.',
+    sentence: 'It holds sheer surfaces through countless small points of contact.',
+    palette: ['#8B090D', '#B22D1D', '#6E0309', '#DE4D19', '#CB644E', '#E8D7D1'],
+    art: art('gecko'),
+    features: {
+      ...FRONT_COMMON,
+      windows: [[3, 21], [32, 49.5], [50.5, 67], [78, 95.5]],
+      tactile: [{ x: 93.6, y: 7 }, { x: 96.8, y: 7 }, { x: 93.6, y: 17 }, { x: 96.8, y: 17 }],
+      eye: { x: 75.5, y: 45 },
+      skin: { x: 50, y: 42, label: 'Granular scales' },
+      watermarkImage: 'Gecko foot',
+      windowMotif: 'Toe-pad ridges',
+    },
   },
   {
-    id: 'snake', value: '100', code: '100',
-    species: 'Snake', strategy: 'Transformation', verb: 'Transform',
-    response: 'Motion and shifting security',
-    accent: '#132840',                       // navy
-    front: 'assets/snake-front.png',
-    back:  'assets/snake-back.png',
-    // Five-column zone: animal photography and its short line
-    photo: 'assets/snake-photo.jpg',
-    line: 'Change through shedding and movement.',
-    idea: 'The body contracts, expands, sheds, and continuously transforms.',   // not shown at the moment (kept for later use)
-    focus: '44% 40%',      // point the photo zooms into as it becomes the banknote
+    id: 'snake', value: '100', species: 'Snake', phrase: 'Shed. Renew. Grow.',
+    sentence: 'It grows by leaving behind the surface it has outgrown.',
+    palette: ['#0D4F5C', '#1D737F', '#2A9EAC', '#54857F', '#7FAFB1', '#DAE3E2'],
+    art: art('snake'),
+    features: {
+      ...FRONT_COMMON,
+      windows: [[20.5, 38], [55, 72.5], [79, 96]],
+      tactile: [{ x: 96.5, y: 7 }, { x: 96.5, y: 15 }, { x: 96.5, y: 30 }, { x: 96.5, y: 39.5 }, { x: 96.5, y: 70 }],
+      eye: { x: 70.5, y: 46 },
+      skin: { x: 86, y: 62, label: 'Overlapping scales' },
+      watermarkImage: 'Scale field',
+      windowMotif: 'Paired loops',
+    },
   },
+];
+AS.note = (id) => AS.notes.find((n) => n.id === id);
+
+/* --------------------------------------------------------------------------
+   CHAPTERS — one grammar for all five (LOCK):
+   field → approach → surface → behaviour → translation → specimen → inspect.
+   `at` = where each phase begins (0–1 of the chapter's scroll length).
+   Only the words and the habitat change (CHANGE).
+   -------------------------------------------------------------------------- */
+const PHASE_AT = { field: 0.00, approach: 0.12, surface: 0.29, behaviour: 0.43, translation: 0.56, specimen: 0.79, inspect: 0.90 };
+const LABEL = { field: 'Field', approach: 'Approach', surface: 'Surface', behaviour: 'Behaviour', translation: 'Translation', specimen: 'Specimen', inspect: 'Inspection' };
+const phases = (t) => Object.keys(PHASE_AT).map((id) => ({ id, at: PHASE_AT[id], label: LABEL[id], text: t[id] || '' }));
+const SPECIMEN_LINE = 'The line becomes<br>the banknote.';
+
+AS.chapter = {
+  length: 8,                 // scroll length of every chapter, in viewport heights
+  turtle: {
+    phases: phases({
+      field: 'Open water. The light arrives<br>filtered, and never stops moving.',
+      approach: 'Over the sand the light<br>breaks into a moving net.',
+      surface: 'A shell —<br>plates fitted edge to edge.',
+      behaviour: 'Shield.<br>The current parts around a protected space.',
+      translation: 'The curves of the light are measured,<br>then engraved.',
+      specimen: SPECIMEN_LINE,
+    }),
+    hint: { pointer: 'Move through the water', touch: 'Touch and hold the water' },
+  },
+  thorny: {
+    phases: phases({
+      field: 'Red earth under a hard sun.<br>Nothing here is wasted.',
+      approach: 'Closer, the ground is grain,<br>ridge and dry channel.',
+      surface: 'A skin of spines,<br>with grooves between them.',
+      behaviour: 'Collect. Channel.<br>The grooves lead moisture inward.',
+      translation: 'Ridges become contours;<br>channels become engraved line.',
+      specimen: SPECIMEN_LINE,
+    }),
+    hint: { pointer: 'Draw across the ground', touch: 'Touch and hold the ground' },
+  },
+  chameleon: {
+    phases: phases({
+      field: 'Under the canopy,<br>light comes through in pieces.',
+      approach: 'Leaves resolve into planes,<br>veins and branches.',
+      surface: 'A coiled tail;<br>a field of small scales.',
+      behaviour: 'Sense. Shift.<br>Colour moves slowly, one region at a time.',
+      translation: 'Vein, branch and scale<br>become one engraved network.',
+      specimen: SPECIMEN_LINE,
+    }),
+    hint: { pointer: 'Rest on a leaf', touch: 'Touch and hold a leaf' },
+  },
+  gecko: {
+    phases: phases({
+      field: 'Night. A vertical surface of stone,<br>lit from one side.',
+      approach: 'Closer, the wall resolves into grain,<br>fracture and points of contact.',
+      surface: 'A gecko holds on —<br>through many small points of contact.',
+      behaviour: 'Hold. Release. Move.<br>Many small contacts, never one grip.',
+      translation: 'The surface is measured,<br>then engraved.',
+      specimen: SPECIMEN_LINE,
+    }),
+    hint: { pointer: 'Move across the surface', touch: 'Touch and hold the surface' },
+  },
+  snake: {
+    phases: phases({
+      field: 'Low ground — rock and grass<br>in a cool, low light.',
+      approach: 'The terrain runs<br>in long, unbroken contours.',
+      surface: 'Scale after scale,<br>in continuous rows.',
+      behaviour: 'Shed. Renew.<br>The surface leaves an old layer behind.',
+      translation: 'Contour, scale and lateral line<br>become one security rhythm.',
+      specimen: SPECIMEN_LINE,
+    }),
+    hint: { pointer: 'Move along the ground', touch: 'Touch and drag along the ground' },
+  },
+};
+
+/* --------------------------------------------------------------------------
+   INSPECTION — the same five modes for every denomination (LOCK).
+   TILT and LIGHT are ways of looking at the printed image; they do not
+   claim a production technology.
+   -------------------------------------------------------------------------- */
+AS.inspect = {
+  modes: [
+    { id: 'look',    key: '1', label: 'Look',         note: 'The final artwork.' },
+    { id: 'surface', key: '2', label: 'Surface',      note: 'Move the loupe across the note, or choose a detail.' },
+    { id: 'tilt',    key: '3', label: 'Tilt',         note: 'Drag across the note, or use ← →. Light glances over the thread windows and tactile marks.' },
+    { id: 'light',   key: '4', label: 'Light',        note: 'Press and hold the note against the light: watermark area and security thread.' },
+    { id: 'turn',    key: '5', label: 'Front / Back', note: 'One sheet, two designed surfaces.' },
+  ],
+  holdKey: 'Press 4 again to hold the light.',
+  labels: {
+    front: 'Front',
+    back: 'Back',
+    thread: 'Security thread',
+    windows: 'Thread windows',
+    watermark: 'Watermark area',
+    tactile: 'Tactile marks',
+    eye: 'Eye',
+  },
+};
+
+/* --------------------------------------------------------------------------
+   COMPARE — two denominations at a time, one category at a time.
+   Regions are percent of the front (or of the upright back).
+   -------------------------------------------------------------------------- */
+AS.compare = {
+  categories: [
+    { id: 'surface',   label: 'Surface',   side: 'front', region: 'eye',
+      text: 'The eye side carries the animal’s surface at close range.' },
+    { id: 'color',     label: 'Colour',    side: 'front', region: null,
+      text: 'One palette per denomination, sampled from the printed note.' },
+    { id: 'watermark', label: 'Watermark', side: 'front', region: { x: 1.5, y: 18, w: 24.5, h: 64 },
+      text: 'The same oval on every note; the image inside it changes.' },
+    { id: 'thread',    label: 'Thread',    side: 'front', region: { x: 23.5, y: 0, w: 9.5, h: 100 },
+      text: 'One position for the thread; each window carries its own motif.' },
+    { id: 'pattern',   label: 'Pattern',   side: 'front', region: { x: 30, y: 58, w: 36, h: 42 },
+      text: 'Transparent linework, drawn from each habitat’s own geometry.' },
+    { id: 'strategy',  label: 'Biological strategy', side: 'upright', region: null,
+      text: 'The full-body side: three words for one way of meeting the world.' },
+  ],
+  defaults: ['gecko', 'snake'],
+};
+
+/* --------------------------------------------------------------------------
+   SECURITY / SURFACE — the shared system, shown across all five notes.
+   -------------------------------------------------------------------------- */
+AS.security = [
+  { id: 'watermark', label: 'Watermark area', region: { x: 1.5, y: 18, w: 24.5, h: 64 },
+    text: 'An oval at the left of every front. The image inside it changes with the animal.' },
+  { id: 'thread', label: 'Security thread', region: { x: 23.5, y: 0, w: 9.5, h: 100 },
+    text: 'A vertical thread with windows, in the same place on every note.' },
+  { id: 'tactile', label: 'Tactile marks', region: { x: 89, y: 0, w: 11, h: 76 },
+    text: 'One to five marks at the upper right: one more for each step in value.' },
+  { id: 'linework', label: 'Security linework', region: { x: 34, y: 60, w: 30, h: 40 },
+    text: 'Fine, transparent linework that crosses the animal and its ground.' },
+  { id: 'numeral', label: 'Denomination', region: { x: 0, y: 0, w: 26, h: 26 },
+    text: 'The value at upper left and lower right, in one typeface across the series.' },
 ];
 
 /* --------------------------------------------------------------------------
-   SECURITY-FEATURE ARTWORK (security demo)
-   ARTWORK: thread frames should be transparent PNGs, tall and narrow.
-   -------------------------------------------------------------------------- */
-AS.assets = {
-  thread: [
-    'assets/thread-frame-01.png',
-    'assets/thread-frame-02.png',
-    'assets/thread-frame-03.png',
-    'assets/thread-frame-04.png',
-    'assets/thread-frame-05.png',
-  ],
-  watermark:     'assets/watermark.png',
-  registerFront: 'assets/register-front.png',  // left / front half of the see-through register
-  registerBack:  'assets/register-back.png',   // right / back half
-};
-
-/* --------------------------------------------------------------------------
-   FEATURE POSITIONS ON THE FEATURED NOTE (security demo)
-   All values are percentages of the note's width (x, w) and height (y, h).
-   Adjust these to line up with your final artwork.
-   -------------------------------------------------------------------------- */
-AS.featureLayout = {
-  thread:    { x: 64, w: 4.2 },
-  watermark: { x: 5,  y: 16, w: 19, h: 68 },
-  register:  { x: 80, y: 12, w: 9,  h: 19 },
-  touchZones: [
-    { x: 4,  y: 8,  w: 17, h: 30, label: 'Raised numeral' },
-    { x: 30, y: 62, w: 30, h: 13, label: 'Intaglio text' },
-    { x: 70, y: 52, w: 25, h: 38, label: 'Raised species motif' },
-    { x: 1.2, y: 60, w: 2.4, h: 32, label: 'Edge marks' },
-  ],
-};
-
-/* --------------------------------------------------------------------------
-   TEXT — every line on screen. HTML (<br>, <em>) is allowed.
+   TEXT
    -------------------------------------------------------------------------- */
 AS.copy = {
   mark: 'Adaptive Surfaces',
 
   opening: {
     title: 'Adaptive Surfaces',
-    subtitle: 'Reptiles, Protection, and Transformation',
-    line: '“We all adapt to the world in different ways.”',
-    begin: 'Begin',
+    line: 'A banknote series shaped by how living surfaces<br>respond to their environments.',
+    cue: 'Scroll',
   },
 
-  idea: {
-    kicker: 'The Idea',
-    statement: 'A surface is never passive.',
-    sentence: 'Reptiles survive through surfaces that sense, protect, change, grip, and respond to their environments.',
-    question: 'What if a banknote could behave the same way?',
+  system: {
+    kicker: 'One format · five surfaces',
+    title: 'Five animals.<br>One system.',
+    lock: '<b>Shared</b> format, denomination hierarchy, watermark area, thread, tactile marks, inspection.',
+    change: '<b>Adapts</b> habitat, light, line, colour, surface.',
+    grammar: ['Field', 'Approach', 'Surface', 'Behaviour', 'Translation', 'Specimen', 'Inspection'],
   },
 
-  columns: {
-    kicker: 'Five Animal Strategies',
-    kickerNotes: 'Animal → Banknote',
-    captionAnimals: 'Five species. Five strategies of adaptation.',
-    captionNotes: 'Each banknote grows out of a biological strategy.',
-    flip: 'Flip',
+  series: {
+    kicker: 'The series',
+    title: 'One family',
+    front: 'Fronts',
+    back: 'Backs',
+    lock: '<b>Shared</b> size, layout, watermark, thread, numerals.',
+    change: '<b>Adapts</b> animal, palette, linework, the motif in each window.',
+  },
+
+  compare: {
+    kicker: 'Compare',
+    title: 'Two at a time',
+    a: 'First note',
+    b: 'Second note',
+  },
+
+  security: {
+    kicker: 'Security · surface',
+    title: 'One shared system',
+    note: 'Features are named by category only. No production process is implied by the images.',
+  },
+
+  specimens: {
+    kicker: 'Final specimens',
+    title: 'Ten surfaces',
+  },
+
+  detail: {
     close: 'Close',
-    layers: {
-      toggle: 'Explore layers',
-      assemble: 'Reassemble',
-      listLabel: 'Banknote feature layers',
-      items: [
-        { id: 'substrate', title: 'Paper substrate', detail: 'The base material that carries the note.' },
-        { id: 'thread', title: 'Embedded security', detail: 'A security thread integrated into the paper.' },
-        { id: 'light', title: 'Light-revealed features', detail: 'Watermark and register appear in transmitted light.' },
-        { id: 'print', title: 'Printed artwork', detail: 'The visible image, denomination and fine linework.' },
-        { id: 'relief', title: 'Tactile surface', detail: 'Raised details add a layer that can be felt.' },
-      ],
-    },
+    zoom: 'Zoom in',
+    fit: 'Fit',
+    prev: 'Previous',
+    next: 'Next',
+    hint: 'Drag or arrow keys to move · + / − to zoom · Esc to close',
   },
 
-  family: {
-    kicker: 'The Banknote Family',
-  },
-
-  respond: {
-    kicker: 'The Banknote Responds',
-    featuredLabel: 'Featured note',
-    idle: {
-      title: 'Four ways to read the surface',
-      sub: 'Touch · Tilt · Light · Flip',
-      text: 'Just as reptiles respond to their environment, the banknote responds to how it is handled.',
-    },
-    modes: {
-      touch: {
-        label: 'Touch',
-        title: 'Intaglio',
-        sub: 'Tactile identification',
-        text: 'Information can be read through touch as well as sight.',
-      },
-      tilt: {
-        label: 'Tilt',
-        title: 'Anima Motion Thread',
-        sub: 'Move across the note',
-        text: 'Movement reveals transformation.',
-      },
-      light: {
-        label: 'Light',
-        title: 'Hold to Light',
-        sub: 'Watermark · See-through register',
-        text: 'Hidden structures align and become visible.',
-      },
-      flip: {
-        label: 'Flip',
-        title: 'Front / Back',
-        sub: 'Click the note to turn it',
-        text: 'Each note tells its story across two sides.',
-      },
-    },
-    flipSides: {
-      front: { name: 'Front', desc: 'Close-up / sensing' },
-      back:  { name: 'Back',  desc: 'Behavior / adaptation' },
-    },
-    lightLabel: 'Light',
-    lightHint: 'Press and hold the note, or drag',
-    frameLabel: 'Frame',
-  },
-
-  translate: {
-    kicker: 'From Biology to Security',
-    left: 'Biological strategy',
-    right: 'Banknote response',
-    statement: 'The security feature is not added to the story.<br><em>It becomes part of the story.</em>',
-  },
-
-  final: {
-    title: 'Adaptive Surfaces',
-    lines: 'Five species.<span class="sep"></span>Five strategies.<span class="sep"></span>One connected banknote family.',
+  closing: {
     quote: '“Adaptation is not about becoming the same —<br>it is about finding your own way to belong.”',
+    values: '1 · 5 · 10 · 20 · 100',
   },
 };

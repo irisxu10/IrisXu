@@ -1,0 +1,316 @@
+/* ==========================================================================
+   OPENING + SPECIES CHAPTER (stage, captions, the note, inspection)
+   The structure here is the LOCK shared by all five chapters; only
+   --hue (from the habitat) changes per chapter.
+   ========================================================================== */
+
+/* ---------- Opening — five habitats in one field ---------- */
+.opening { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.opening__field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.opening__text {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  translate: 0 -62%;
+  max-width: min(760px, 100% - 2 * var(--gutter));
+  pointer-events: none;
+}
+.opening__title {
+  font-size: clamp(40px, 7vw, 112px);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #EDEAE0;
+}
+.opening__line { margin-top: clamp(18px, 2.4vh, 28px); color: var(--bone-2); max-width: 30em; }
+
+/* the five values, printed in one after another under their habitats */
+.opening__values {
+  position: absolute;
+  left: var(--gutter); right: var(--gutter);
+  bottom: clamp(28px, 7vh, 72px);
+  margin: 0; padding: 0; list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(10px, 2vw, 32px);
+}
+.opening__value a {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hue);
+  color: var(--bone);
+  min-height: 44px;
+}
+.opening__num { font-family: var(--serif); font-size: clamp(26px, 3vw, 44px); line-height: 1; color: #EDEAE0; }
+.opening__value .spec { color: var(--bone-2); }
+.opening__value a:hover .spec, .opening__value a:focus-visible .spec { color: var(--bone); }
+
+/* ---------- Chapter: tall section, pinned stage ---------- */
+.chapter { position: relative; height: calc(var(--len, 8) * 100vh); height: calc(var(--len, 8) * 100svh); }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ground);
+}
+.stage__field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+
+/* the chapter's title: value, animal, phrase, one sentence — then the field speaks */
+.stage__title {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--nav-h) + clamp(20px, 6vh, 64px));
+  max-width: min(520px, 100% - 2 * var(--gutter));
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+  pointer-events: none;
+}
+.stage.is-title .stage__title { opacity: 1; }
+.stage__value { font-family: var(--serif); font-weight: 500; font-size: clamp(56px, 8vw, 128px); line-height: 0.9; color: #EDEAE0; }
+.stage__species { margin-top: 10px; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.6vw, 40px); letter-spacing: 0.16em; text-transform: uppercase; color: #EDEAE0; }
+.stage__phrase { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 1.65vw, 25px); color: var(--hue); }
+.stage__sentence { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--bone-2); max-width: 30em; }
+
+/* phase caption — lives in the negative space, printed in */
+.stage__phase {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(40px, 9vh, 96px);
+  max-width: min(460px, 100% - 2 * var(--gutter));
+  z-index: 3;
+  transition: opacity 600ms var(--ease);
+}
+.stage__phase-label { display: block; color: var(--hue); margin-bottom: 10px; }
+.stage__phase-text { color: var(--bone); }
+.stage.is-printing .stage__phase { opacity: 0; }
+
+.stage__hint {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(40px, 9vh, 96px);
+  color: var(--bone-2);
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+.stage__hint::before { content: ''; display: inline-block; width: 18px; height: 1px; margin-right: 10px; vertical-align: middle; background: currentColor; }
+.stage.is-behaviour .stage__hint { opacity: 1; }
+
+/* ---------- The note — Iris's artwork, laid exactly over the canvas rect ---------- */
+.specimen {
+  position: absolute;
+  left: var(--nx); top: var(--ny);
+  width: var(--nw); height: var(--nh);
+  z-index: 2;
+  visibility: hidden;
+}
+.stage.is-printing .specimen { visibility: visible; }
+.note {
+  position: absolute; inset: 0;
+  transform-origin: 50% 50%;
+  /* paper, with restraint: a hairline edge and a short contact shadow — no gloss, no float */
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px -8px rgba(0, 0, 0, 0.55);
+}
+.note__face { position: absolute; inset: 0; background: var(--hue); }
+.note__face img { display: block; width: 100%; height: 100%; user-select: none; }
+.note__back { visibility: hidden; }
+.stage.is-back .note__front { visibility: hidden; }
+.stage.is-back .note__back { visibility: visible; }
+
+/* LIGHT — the sheet held against light: transmitted glow, paper fibre, the
+   watermark area brightening in place, the thread read as one dark line */
+.note__glow, .note__wm, .note__thread, .note__sheen, .note__glints { position: absolute; pointer-events: none; opacity: 0; }
+.note__glow {
+  inset: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgba(255, 249, 232, 0.5), rgba(255, 246, 226, 0.16) 72%);
+}
+.note__glow::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+.note__wm {
+  left: var(--wx); top: var(--wy); width: var(--ww); height: var(--wh);
+  mix-blend-mode: soft-light;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0) 100%);
+}
+.note__thread {
+  top: 0; bottom: 0;
+  left: var(--tx); width: 0.6%;
+  translate: -50% 0;
+  mix-blend-mode: multiply;
+  background: linear-gradient(90deg, rgba(20, 18, 16, 0.2), rgba(20, 18, 16, 0.75) 35% 65%, rgba(20, 18, 16, 0.2));
+}
+.stage[data-mode="light"] .note__glow { opacity: var(--light, 0); }
+.stage[data-mode="light"] .note__wm { opacity: var(--light, 0); }
+.stage[data-mode="light"] .note__thread { opacity: calc(var(--light, 0) * 0.85); }
+
+/* TILT — a visual examination: one soft band of glancing light crosses the
+   sheet; the thread windows and tactile marks catch it as it passes */
+.note__sheen {
+  inset: 0;
+  mix-blend-mode: soft-light;
+  background: linear-gradient(100deg, transparent calc(var(--tilt, 0.5) * 100% - 22%), rgba(255, 255, 255, 0.7) calc(var(--tilt, 0.5) * 100%), transparent calc(var(--tilt, 0.5) * 100% + 22%));
+}
+.note__glints { inset: 0; }
+.glint { position: absolute; opacity: 0; transition: opacity 300ms var(--ease); }
+.glint--window { mix-blend-mode: screen; background: linear-gradient(90deg, transparent, rgba(255, 246, 220, 0.55) 50%, transparent); }
+.glint--tactile {
+  width: 2.8%; aspect-ratio: 1; translate: -50% -50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 238, 196, 0.9), rgba(255, 238, 196, 0) 70%);
+}
+.stage[data-mode="tilt"] .note__sheen,
+.stage[data-mode="tilt"] .note__glints { opacity: 1; }
+.stage.is-back .note__glints { display: none; }
+
+/* SURFACE — a loupe on the real artwork */
+.loupe {
+  position: absolute;
+  width: clamp(120px, 14vw, 200px); aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px rgba(237, 234, 224, 0.75), 0 8px 24px -6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+.stage[data-mode="surface"] .loupe { opacity: 1; }
+
+/* feature labels — specimen voice, small, beside the feature (outside the note) */
+.feature-label {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+  pointer-events: none;
+}
+.feature-label::before { content: ''; display: inline-block; width: 14px; height: 1px; margin-right: 8px; vertical-align: middle; background: currentColor; opacity: 0.6; }
+.feature-label--thread, .feature-label--windows { left: var(--tx); top: -24px; translate: -7px 0; }
+.feature-label--watermark { left: var(--wx); bottom: -24px; }
+.feature-label--tactile { right: 0; top: -24px; }
+.stage[data-mode="light"] .feature-label--thread,
+.stage[data-mode="light"] .feature-label--watermark,
+.stage[data-mode="tilt"]:not(.is-back) .feature-label--windows,
+.stage[data-mode="tilt"]:not(.is-back) .feature-label--tactile { opacity: 0.9; }
+
+/* ---------- Meta + inspection ---------- */
+.specimen-meta {
+  position: absolute;
+  left: var(--nx); top: calc(var(--ny) - 34px);
+  display: flex; gap: 14px; align-items: baseline;
+  color: var(--bone);
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+  pointer-events: none;
+}
+.specimen-meta span:first-child { color: var(--bone-2); }
+.specimen-meta b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 16px; letter-spacing: 0.02em; text-transform: none; color: var(--hue); margin-left: 6px; }
+.stage.is-specimen .specimen-meta { opacity: 1; }
+.stage.is-specimen[data-mode="light"] .specimen-meta,
+.stage.is-specimen[data-mode="tilt"] .specimen-meta { opacity: 0; }
+
+.inspect {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ny) + var(--nh) + clamp(34px, 5.5vh, 64px));
+  translate: -50% 0;
+  width: min(100% - 2 * var(--gutter), 780px);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 900ms var(--ease), visibility 0s linear 900ms;
+}
+.stage.is-inspect .inspect { visibility: visible; opacity: 1; transition: opacity 900ms var(--ease), visibility 0s; }
+.inspect__modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(18px, 3vw, 40px); }
+.mode {
+  min-height: 44px;
+  padding: 10px 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+  transition: color 500ms var(--ease);
+  touch-action: manipulation;
+}
+.mode i { font-style: normal; font-weight: 400; font-size: 9px; opacity: 0.6; }
+.mode:hover { color: var(--bone); }
+.mode[aria-pressed="true"] { color: var(--hue); }
+.mode[aria-pressed="true"] i { opacity: 1; }
+.inspect__note { font-size: 12.5px; line-height: 1.5; color: var(--bone-2); text-align: center; max-width: 46em; min-height: 1.5em; }
+
+.inspect__details { display: none; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+.stage[data-mode="surface"]:not(.is-back) .inspect__details { display: flex; }
+.detail-btn {
+  min-height: 40px; padding: 8px 0;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--bone-2);
+  border-bottom: 1px solid transparent;
+}
+.detail-btn:hover { color: var(--bone); }
+.detail-btn[aria-pressed="true"] { color: var(--bone); border-bottom-color: var(--hue); }
+
+.inspect__tilt { display: none; align-items: center; gap: 14px; color: var(--bone-2); }
+/* the slider is the keyboard / assistive path; pointer and touch drag the note itself */
+.stage[data-mode="tilt"] .inspect__tilt { display: flex; opacity: 0; height: 0; overflow: hidden; }
+.stage[data-mode="tilt"] .inspect__tilt:focus-within { opacity: 1; height: auto; overflow: visible; }
+.inspect__tilt input { -webkit-appearance: none; appearance: none; width: min(260px, 52vw); height: 28px; background: transparent; cursor: ew-resize; }
+.inspect__tilt input::-webkit-slider-runnable-track { height: 1px; background: var(--hair-dark); }
+.inspect__tilt input::-moz-range-track { height: 1px; background: var(--hair-dark); }
+.inspect__tilt input::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 9px; margin-top: -4px; background: var(--hue); border: 0; border-radius: 0; }
+.inspect__tilt input::-moz-range-thumb { width: 9px; height: 9px; background: var(--hue); border: 0; border-radius: 0; }
+
+.stage.is-inspect[data-mode="tilt"] .specimen { cursor: ew-resize; }
+.stage.is-inspect[data-mode="light"] .specimen { cursor: pointer; }
+.stage.is-inspect[data-mode="surface"] .specimen { cursor: none; }
+.stage.is-inspect[data-mode="turn"] .specimen { cursor: pointer; }
+
+/* ---------- Narrow screens: same sequence, vertical composition ---------- */
+@media (max-width: 760px) {
+  .opening__text { top: 40%; }
+  .opening__line br { display: none; }
+  .opening__values { grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 8px; }
+  .opening__value .spec { font-size: 8.5px; letter-spacing: 0.08em; }
+  .stage__title { top: calc(var(--nav-h) + 8px); }
+  .stage__sentence { font-size: 13px; }
+  .stage__phase { bottom: 28px; right: var(--gutter); }
+  .stage__phase-text { font-size: 19px; }
+  .stage__hint { left: var(--gutter); right: auto; bottom: auto; top: calc(var(--nav-h) + 22px); }
+  .stage.is-title .stage__hint { opacity: 0; }
+  .specimen-meta { top: calc(var(--ny) - 30px); }
+  .specimen-meta b { font-size: 14px; }
+  .inspect { top: calc(var(--ny) + var(--nh) + 40px); }
+  .inspect__modes { gap: 0 18px; }
+  .feature-label { font-size: 8.5px; }
+  .feature-label--tactile { display: none; }
+  .stage.is-back .feature-label--thread { left: auto; right: 0; translate: 0 0; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .stage__sentence { display: none; }
+}
+@media (max-width: 360px) {
+  .nav__mark { letter-spacing: 0.16em; font-size: 10px; }
+  .mode { font-size: 10.5px; letter-spacing: 0.12em; }
+  .inspect__modes { gap: 0 12px; }
+  .specimen-meta b { display: none; }
+}

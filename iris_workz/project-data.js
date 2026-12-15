@@ -147,33 +147,38 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
   },
   {
     order: 4,
-    id: "sofa-and-i",
-    // Shown, but not linked: mdp/exposure.html is now the Afterimage (2026)
-    // case study, and Sofa has no page of its own. Give destination an href
-    // again once it does; never point it at Afterimage.
+    id: "afterimage",
+    // One project: The Sofa and I (2025 long-exposure self-portraits) is the
+    // origin chapter of Afterimage, inside mdp/exposure.html#origin. Sofa is
+    // not a separate public project; don't give it a record of its own.
+    // Its old card image stays at assets/projects/sofa-and-i/archive/.
     archiveOrder: 5,
     archiveSize: "support",
     archiveSpan: 5,
     // the height of Coffee's 3/2 image across 7 columns, at 5 columns
     archiveRatio: "1.052/1",
-    title: "The Sofa and I",
-    shortTitle: "The Sofa and I",
-    year: "2025",
+    title: "Afterimage",
+    shortTitle: "Afterimage",
+    year: "2025–2026",
+    category: "Long Exposure / Interactive Media",
     section: "mdp",
-    lenses: ["materials"],
-    keywords: ["long exposure", "memory", "embodiment", "time", "self-portraiture"],
-    tools: [],
-    description: "A long-exposure self-portrait series alternating motion and stillness to let multiple versions of the self appear in one frame.",
+    lenses: ["materials", "playful-tools"],
+    keywords: ["time", "long exposure", "interaction", "exposure", "self-portraiture"],
+    tools: ["Fujifilm X-S10", "WebGL2", "JavaScript"],
+    description: "A long-exposure self-portrait study that became an interactive field: movement, stillness and repetition accumulate as exposure, and fade into an afterimage.",
     preview: {
       type: "image",
-      src: "assets/S0.jpg",
-      alt: "Long exposure self-portrait"
+      src: "assets/projects/afterimage/archive/homepage-hero.jpg",
+      alt: "Long-exposure photograph from The Sofa and I: two translucent overlapping figures against a wall, bright light trails looping across the sofa"
     },
     thumbnail: {
-      src: "assets/projects/sofa-and-i/archive/homepage-hero.jpg",
-      alt: "Long-exposure self-portrait on a sofa, a hand-drawn light trail crossing the frame beside fading after-images"
+      src: "assets/projects/afterimage/archive/homepage-hero.jpg",
+      alt: "Long-exposure photograph from The Sofa and I: two translucent overlapping figures against a wall, bright light trails looping across the sofa"
     },
-    destination: null,
+    destination: {
+      href: "mdp/exposure.html",
+      external: false
+    },
     secondaryLinks: [],
     accent: "exposure",
     status: "complete",

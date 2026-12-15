@@ -1,45 +1,51 @@
 /* ==========================================================================
    TOKENS — colour, type, motion
+   WORLD (dark habitat field) and ARTIFACT (warm ivory paper) alternate.
    ========================================================================== */
 
 :root {
-  /* Substrate */
-  --ivory:   #FBF8F0;   /* bright warm ivory — never pure white */
-  --ivory-2: #F3EEE2;
-  --ivory-3: #E7DFCC;
-  --ivory-rgb: 251, 248, 240;
+  /* ARTIFACT — paper */
+  --ivory:   #F7F3EA;
+  --ivory-2: #EFE9DC;
+  --ivory-3: #E4DCCA;
+  --paper:   #F4EFE3;
+
+  /* WORLD — habitat ground (Gecko: mineral black / graphite / navy) */
+  --ground:   #0C1117;
+  --graphite: #1A2027;
+  --mineral:  #2B323A;
+  --bone:     #D8D6CC;    /* engraved white */
+  --bone-2:   #9EA3A3;    /* engraved white, receded */
 
   /* Ink */
-  --navy:     #0E2238;   /* major titles */
-  --ink:      #17283A;   /* primary text */
-  --ink-soft: #445260;   /* supporting text — lighter, never faded */
-  --muted:    #6B6E70;   /* quiet UI */
+  --navy:     #0E2238;
+  --ink:      #17283A;
+  --ink-soft: #445260;
+  --muted:    #6B6E70;
 
-  /* Secondary tones */
-  --teal:   #0F5560;
-  --cyan:   #3B98A8;
-  --violet: #5D4E8C;
-  --gold:   #A88A4E;
-  --gold-soft: #CBB27C;
-  --amber:  #C98E42;     /* orange-gold, micro accents only */
-  --aqua:   #48ACA8;
-  --lavender: #968AC4;
+  /* Line colours (the field translates into these) */
+  --teal:     #0F5560;
+  --teal-ink: #124856;
+  --cyan:     #56A8B2;
+  --violet:   #5D4E8C;
+  --gold:     #A88A4E;
+  --amber:    #C98E42;
 
   /* Hairlines */
   --hair:        rgba(19, 40, 64, 0.16);
   --hair-strong: rgba(19, 40, 64, 0.34);
+  --hair-dark:   rgba(216, 214, 204, 0.18);
 
-  /* Type */
-  --serif: 'Cormorant Garamond', 'Cormorant', 'Iowan Old Style', Georgia, serif;
-  --sans:  'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
-  --mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Type — three voices */
+  --serif: 'Cormorant Garamond', 'Cormorant', 'Iowan Old Style', Georgia, serif;   /* narrative */
+  --sans:  'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;                   /* information */
+  --mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;              /* specimen */
 
-  /* Motion — ease-out and ease-in-out only. No overshoot anywhere. */
-  --ease:    cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --t-reveal: 1400ms;
+  /* Motion — ease-out / in-out only, slow, no overshoot */
+  --ease:    cubic-bezier(0.25, 0.6, 0.3, 1);
+  --ease-io: cubic-bezier(0.6, 0, 0.3, 1);
+  --t-pass:  1100ms;     /* printing pass */
 
-  /* Layout */
-  --gutter: 6vw;
-  --controls-h: 64px;
+  --gutter: clamp(16px, 4.5vw, 72px);
+  --nav-h: 56px;
 }

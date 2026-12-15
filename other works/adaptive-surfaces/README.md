@@ -1,158 +1,100 @@
-# Adaptive Surfaces — interactive pitch
+# Adaptive Surfaces — Living Engraving (Gecko master prototype)
 
-One continuous horizontal surface, built for a 2–3 minute live pitch. The browser
-window acts as a camera gliding across a single long piece of security-printed
-paper. The surface has no slides and no page changes, and the background never
-resets.
+A banknote system shaped by how living surfaces respond to their environments.
+Five denominations, five reptiles, one engraved line system:
 
-Plain HTML / CSS / JavaScript with no build step and no dependencies.
+| Note | Species | Strategy | Status |
+|---|---|---|---|
+| 1 | Sea Turtle | Protection | in development |
+| 5 | Thorny Devil | Collection | in development |
+| 10 | Chameleon | Camouflage | in development |
+| **20** | **Gecko** | **Grip** | **built — master prototype** |
+| 100 | Snake | Transformation | in development |
+
+Plain HTML / CSS / JavaScript with no build step and no dependencies. Opens from
+the file system. The pitch version is tagged `pitch-v1` (local tag).
 
 ## Run
 
-Open `index.html` in Chrome or Safari. It also works straight from the file system.
-For a local server: `python3 -m http.server 8000`, then visit `http://localhost:8000`.
+Open `index.html` in Chrome or Safari, or run `python3 -m http.server 8000`.
 
 ## Presenting
 
 | Action | Input |
 |---|---|
-| Travel | mouse wheel or trackpad, vertical or horizontal. When you stop close to a stop, the camera settles onto it |
-| Next stop | → · Space · PageDown · → button |
-| Previous stop | ← · PageUp · ← button |
-| Back to the beginning | "Adaptive Surfaces" (bottom left) · Home · Esc |
-| Last stop | End |
-| Full screen | F (in full screen, the browser uses the first Esc to exit full screen) |
-| Look closely at a banknote | click a column once it has become a note, or a note in the family. FLIP turns it; Explore layers separates its feature layers. Esc, an arrow or a click outside closes it |
-| Security demo modes | 1 Touch · 2 Tilt · 3 Light · 4 Flip (press again to clear) |
-| Start at a stop for rehearsal | add `#4` to the URL |
+| Move through the story | scroll (scroll changes the scale of observation and drives the translation) |
+| Next / previous stop | → · PageDown / ← · PageUp (clickers work without setup) |
+| Home · last stop | Home or Esc · End (Esc first leaves an inspection mode) |
+| Full screen | F |
+| Start at a stop | `index.html#5` (stops are numbered from 1) |
+| Inspection modes (on the specimen) | 1 Look · 2 Surface · 3 Tilt · 4 Light · 5 Front/Back |
+| Tilt | drag across the note, ← → or the slider |
+| Light | press and hold on the note; with keyboard/touch press 4 again to hold |
 
-Presentation clickers send PageUp and PageDown, so they work without setup.
+Stops: 1 opening · 2 index · 3–9 Gecko (field, approach, surface, behaviour,
+translation, specimen, inspect) · 10 series · 11 closing.
 
-## The journey
-
-| Stop | What is on screen | Chapter |
-|---|---|---|
-| 1 | Opening: Adaptive Surfaces | Origin |
-| 2 | A surface is never passive: the five strategies | Origin |
-| 3 | "What if a banknote could behave the same way?" | Origin |
-| 4 | The five animal columns, all visible (pause) | Adaptation |
-| 5–9 | Turtle → Thorny Devil → Chameleon → Gecko → Snake, each becoming its banknote | Surface |
-| 10 | The columns release into the family composition | Family |
-| 11 | Interactive security: Touch · Tilt · Light · Flip | Security |
-| 12 | From biology to security | Security |
-| 13 | Closing | Family |
-
-**The five-column zone is held in place while the camera keeps moving.** Travelling
-forward drives the transformation directly, and scrolling back plays it in reverse.
-For each column:
-
-1. The photo zooms toward its `focus` point.
-2. The animal's micro-pattern surfaces.
-3. The strategy word and fine guilloché pass through.
-4. The banknote opens from the centre.
-
-After the snake, the columns turn and spread into the family. Then the zone moves on.
-
-## The surface
-
-The surface is built from four layers, each moving at its own speed:
-
-| Layer | What it is | Speed | File |
-|---|---|---|---|
-| Paper | warm ivory with fine grain and faint engraved lines | 0.4× | `css/world.css` |
-| Curves | fine guilloché lines and translucent ribbons, slowly moving | 0.6× | `js/curves.js` |
-| Micro-patterns | turtle scutes → thorny-devil channels → chameleon cells → gecko hexagons and lamellae → snake scale lattice | 0.85× | `js/patterns.js` |
-| Content | text, animals, banknotes | 1× | `index.html` |
-
-The curves are calculated from the position on the surface, not from the screen,
-so they run unbroken from the opening to the closing. Along the way their spread,
-amplitude, fine detail, opacity and colour change gradually. They become densest
-around the security zone. To tune this character, edit `KEYS` in `js/curves.js`.
-
-The field breathes along the journey. Three rows of `KEYS` control this:
-
-- `dens`: how many of the lines are visible.
-- `quiet`: how strongly the lines keep to a central band, fade toward the
-  edges and dissolve before they cross the screen.
-- `acc`: how strong the colour accents are.
-
-Most lines are muted. The colour comes from one cyan line group, one lavender
-edge and small orange-gold dots.
-
-**Text protection.** Add `data-haze` to any element, optionally with a strength
-such as `data-haze="0.6"`. The lines then fade softly behind that element,
-with no visible box, and the effect follows it as it travels and reveals.
-
-Colours and ink tones are in `css/tokens.css`.
-
-The reptile patterns emerge from the curves as each animal transforms and dissolve
-back into them. The same pattern also appears inside each column during its
-transformation.
-
-**The recurring thread:** thin, windowed, iridescent vertical lines cross the
-surface between zones. In the security demo, a thread of the same kind runs
-through the note's ANIMA thread. In TILT mode it widens to the real thread's
-width, which reveals what those lines were.
-
-## Tuning
-
-All of these are in `js/content.js`:
-
-- `AS.config` sets scroll speed, camera glide, and how strongly the camera settles onto stops.
-- `AS.WORLD.frames` sets where each zone sits along the surface, in screen widths.
-- `AS.WORLD.pin`, `.transform` and `.release` set how long the column zone is held
-  and how much travel each transformation and the family release take.
-- `AS.WORLD.stops` lists the presentation stops, and `AS.WORLD.chapters` the chapter labels.
-- `AS.WORLD.threads` sets where the thread motif crosses the screen. Write an
-  entry as `[position, opacity]` to make that thread fainter.
-
-The family composition is in `FAMILY` at the top of `js/columns.js`.
-
-The focused view's layer separation is a conceptual feature breakdown, not a
-literal manufacturing cross-section: for example, the security thread is
-embedded in the substrate, while watermarks are formed by paper density.
-
-## Replacing artwork
-
-1. Export your photos (JPG) and banknote artwork (PNG) with the filenames listed in [`assets/README.md`](assets/README.md).
-2. Drop them into `assets/`.
-3. Reload. Each placeholder is replaced automatically.
-
-To use a different filename, change the path in **`js/content.js`**:
-`AS.notes[].photo`, `.front` and `.back`, and `AS.assets` for the thread
-frames, watermark and register. Every image goes through one component,
-`AS.image()` in `js/image.js`, which shows a labelled placeholder until the file exists.
-
-To line the security features up with your final artwork, edit
-`AS.featureLayout` in `js/content.js`. It sets the thread position, the
-watermark window, the register and the touch zones, all as percentages of the note.
-
-## Files
+## Structure
 
 ```
-index.html            surface layers, the track and its zones (text comes from content.js)
-css/tokens.css        colours, fonts, easing curves
-css/typography.css    type styles
-css/layout.css        zone headers, presentation controls
-css/world.css         surface layers, track, micro-pattern and thread styles, reveals
-css/placeholders.css  image component and placeholder look
-css/scenes.css        opening, concept, biology → security, closing
-css/columns.css       five columns → banknotes → family; the focused view
-css/banknote.css      security demo: the interactive note, its modes, the thread
-js/content.js         ALL TEXT, image paths, world layout, stops, settings
-js/image.js           AS.image(): the reusable image component
-js/glyphs.js          line glyphs for the five strategies
-js/patterns.js        reptile micro-patterns + midground layer
-js/curves.js          the continuous curve field
-js/scenes.js          fills text; builds the concept words and the biology → security rows
-js/columns.js         the column zone, driven by the camera
-js/banknote.js        security demo interactions
-js/world.js           the camera: travel, stops, parallax, reveals, chapters
+index.html
+css/  tokens · typography · base · placeholders · chapter · series
+js/   content.js    all words, slots, phases, feature positions
+      image.js      replaceable image slot (placeholder when missing)
+      field.js      THE ENGRAVED FIELD — one line system, habitat → banknote (LOCK)
+      habitats.js   per-species terrain, light, biological surface, palette (CHANGE)
+      site.js       nav, index, series, opening field, stops, keys
+      chapter.js    species chapter controller (story, grip, inspection)
+assets/            replaceable slots — see assets/README.md
+docs/              01-audit.md · 02-gecko-sprint.md · 03-gecko-visual-gate.md
+                   baseline/ · after/ · review/gecko-gate/
 ```
 
-`data-reveal="ms"` on an element makes it fade in that long after it comes into
-view from the right. It resets when it leaves to the right, so travelling back
-and forward again replays it.
+### The one idea
 
-Reduced-motion settings are respected: the camera moves without easing, the
-surface stops drifting, and reveals are shortened.
+Every pixel on the chapter stage is the same set of horizontal engraved lines.
+
+- **Natural**: lines ride the wall's relief and swell where light catches the stone.
+  In shadow they thin to nothing.
+- **Contour**: the same lines terrace into measured steps.
+- **Engraved**: inside the note band they resolve into interlaced guilloché that still
+  carries the wall's relief and the foot's pads.
+- **Specimen**: the same paths are printed in ink on paper by a left → right pass.
+
+No crossfades and no photo → vector switch.
+
+### Tuning (all in one place)
+
+| What | Where |
+|---|---|
+| Phase words, timing (`at`), chapter length | `AS.chapter.gecko` in `js/content.js` |
+| Camera (scale per phase) | `CAM` in `js/chapter.js` |
+| Foot / pads / translation / printing timing | `stateAt()` in `js/chapter.js` |
+| Light pool, terrain, foot, palette | `AS.habitats.gecko` in `js/habitats.js` |
+| Line spacing, weights, guilloché amplitude | `build()` in `js/field.js` |
+| Grip feel (attach / release ms) | `AS.Contacts` options in `js/chapter.js` |
+| Thread / watermark / tactile positions (provisional) | `AS.featureLayout` in `js/content.js` |
+
+## Final artwork hierarchy
+
+- WORLD / TRANSLATION: the procedural environmental engraving.
+- SPECIMEN / LOOK: **Iris's approved master is authoritative**. When
+  `assets/specimen/<id>/front.png` or `back.png` exists, it *replaces* the generated
+  face. It is printed in by the same pass, and LIGHT and SURFACE act on it. The
+  "provisional" caption is dropped for that face.
+- Feature positions (thread, watermark area, tactile marks) are **placeholders**. They are
+  set per note from the masters via `AS.notes[i].features` (see `js/content.js`) and stay
+  labelled "placeholder position" until marked `status: 'aligned'`.
+
+## Security language (conservative)
+
+Named on screen only: windowed security thread, watermark area, tactile marks
+(positions provisional), guilloché / security linework, micro-pattern language,
+denomination hierarchy, front / back. Nothing else is claimed.
+
+## Accessibility & performance
+
+- Keyboard for every interaction. Pointer, touch and keyboard paths are equivalent.
+- `prefers-reduced-motion`: each phase becomes a discrete state, with no tweens.
+- Canvases have text descriptions.
+- Canvases render only when something changes and only while on screen; nothing loops when idle.

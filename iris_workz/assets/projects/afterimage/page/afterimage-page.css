@@ -1,4 +1,6 @@
-/* Afterimage — portfolio page (scoped to body.af-page).
+/* Afterimage — portfolio page (scoped to body.af-page). Order: hero, where it
+   started (The Sofa and I), the studies, the question, time as material, the
+   field, behaviour, afterimage, translation, reflection.
    The shared shell (header, margins, type family, pacing) around a darkroom:
    warm black, silver-white type, and one accent taken from the work's own
    colour for deep exposure. */
@@ -57,8 +59,10 @@ body.af-page .af-out:hover { text-decoration-color: var(--warm); }
 body.af-page .af-hero-head { margin-top: clamp(24px, 3.4vw, 48px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap) clamp(32px, 5vw, 80px); align-items: end; }
 body.af-page .af-hero-text { padding-bottom: .4em; }
 
-/* 02 · the work */
-body.af-page .af-experience { margin: clamp(28px, 3.6vw, 52px) 0 0; }
+/* 06 · open the shutter: the work itself */
+body.af-page .af-experience { margin: var(--section) 0 0; }
+body.af-page .af-shutter-head { margin-bottom: clamp(20px, 2.6vw, 32px); }
+body.af-page .af-shutter-head .af-h3 { margin-top: 10px; color: var(--ink-2); }
 body.af-page .af-stage {
   width: min(calc(100% - 2 * clamp(12px, 2.4vw, 40px)), 1480px);
   margin-inline: auto;
@@ -73,13 +77,13 @@ body.af-page .af-howto { margin-top: 16px; display: flex; flex-wrap: wrap; justi
 body.af-page .af-howto > p:first-child { max-width: 42rem; }
 body.af-page .af-howto-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
 
-/* 03 · the idea */
+/* 05 · time as material */
 body.af-page .af-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 80px); }
 body.af-page .af-equation { margin-top: clamp(36px, 4.4vw, 60px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font: 300 clamp(20px, 2.2vw, 30px)/1.3 var(--sans); color: var(--ink-2); }
 body.af-page .af-equation i { font-style: normal; color: var(--ink-3); }
 body.af-page .af-equation b { font-weight: 400; color: var(--warm); }
 
-/* 04 · evidence */
+/* 07 · movement / stillness / repetition, 08 · afterimage */
 body.af-page .af-behaviours { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) var(--gap); }
 body.af-page .af-behaviours img, body.af-page .af-decay img, body.af-page .af-pair img, body.af-page .af-strip img { width: 100%; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); background: #090807; }
 body.af-page .af-behaviours figcaption, body.af-page .af-decay figcaption, body.af-page .af-pair figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-3); max-width: 32rem; }
@@ -89,7 +93,7 @@ body.af-page .af-strip span { display: block; margin-top: 8px; font-size: 13px; 
 body.af-page .af-decay { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 body.af-page .af-decay figcaption { font-size: 13px; }
 
-/* 05 · system */
+/* 09 · how exposure accumulates */
 body.af-page .af-flow { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: af; }
 body.af-page .af-flow li { position: relative; padding: 18px 22px 20px 0; border-top: 1px solid var(--line); counter-increment: af; }
 body.af-page .af-flow li + li { padding-left: 22px; border-left: 1px solid var(--line); }
@@ -100,11 +104,20 @@ body.af-page .af-tech { margin-top: clamp(36px, 4.4vw, 60px); display: grid; gri
 body.af-page .af-tech div { padding: 16px 0 18px; border-top: 1px solid var(--line); }
 body.af-page .af-tech dt { font-weight: 500; font-size: 15.5px; color: var(--ink); }
 body.af-page .af-tech dd { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 34rem; }
+@media (min-width: 1100px) {
+  body.af-page .af-tech { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 36px); margin-top: clamp(28px, 3vw, 40px); }
+  body.af-page .af-tech dd { font-size: 14px; line-height: 1.55; color: var(--ink-3); }
+}
 
-/* 06 · multiple exposure */
+/* 07 · again, on the same frame */
 body.af-page .af-pair { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 
-/* 08 · translation table */
+/* 09 · translation: photograph beside field, one shared frame */
+body.af-page .af-translate img { aspect-ratio: 4 / 3; object-fit: cover; }
+body.af-page .af-translate b { font-weight: 500; color: var(--ink); margin-right: .4em; }
+body.af-page .af-translate + .af-table { margin-top: clamp(40px, 5vw, 64px); }
+
+/* 09 · translation table */
 body.af-page .af-table { margin-top: clamp(28px, 3.4vw, 44px); width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
 body.af-page .af-table th, body.af-page .af-table td { padding: 13px 20px 13px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
 body.af-page .af-table thead th { border-top: 0; padding-top: 0; font: 500 10.5px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
@@ -112,19 +125,38 @@ body.af-page .af-table tbody th { width: 16%; font-weight: 500; color: var(--ink
 body.af-page .af-table td { width: 42%; color: var(--ink-3); }
 body.af-page .af-table td:last-child { color: var(--ink); }
 
-/* 09 · where it started — the photographs' own daylight colours, in a lighter band */
-body.af-page .af-origin { margin-top: var(--section); padding: clamp(64px, 8vw, 110px) 0; background: #17140F; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+/* 02 · where it started — the photographs' own daylight colours, in a lighter band */
+body.af-page .af-origin { margin-top: clamp(56px, 7vw, 104px); padding: clamp(56px, 7vw, 96px) 0; background: #17140F; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 body.af-page .af-origin-grid { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap) clamp(32px, 5vw, 80px); align-items: start; }
 body.af-page .af-origin-text { display: grid; gap: 16px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 32rem; }
 body.af-page .af-origin-text b { font-weight: 500; color: var(--ink); }
 body.af-page .af-origin img { width: 100%; border-radius: 3px; }
-body.af-page .af-origin-row { margin-top: var(--gap); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); max-width: calc(6 / 11 * 100% + 0px); margin-left: auto; }
-body.af-page .af-quote { margin-top: 8px; padding-left: 18px; border-left: 1px solid var(--warm); }
+body.af-page .af-origin-grid { grid-template-rows: auto 1fr; }
+body.af-page .af-origin-main { grid-column: 2; grid-row: 1 / span 2; }
+body.af-page .af-origin-row { grid-column: 1; grid-row: 2; align-self: end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--gap) * .6); }
+body.af-page .af-credit { margin-top: 14px; max-width: none; text-align: right; }
+body.af-page .af-quote { margin-top: 8px; max-width: 40rem; padding-left: 18px; border-left: 1px solid var(--warm); }
 body.af-page .af-quote p { font: 300 clamp(18px, 1.5vw, 21px)/1.45 var(--sans); color: var(--ink); }
 body.af-page .af-quote .af-quote-src { margin-top: 8px; font: 400 13px/1.5 var(--sans); color: var(--ink-3); }
 
+/* 03 · what the camera was already recording: a contact sheet of studies */
+body.af-page .af-section--near { margin-top: clamp(72px, 8vw, 120px); }
+body.af-page .af-studies { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+body.af-page .af-studies img { width: 100%; }
+body.af-page .af-studies span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+body.af-page .af-studies + .af-quote { margin-top: clamp(36px, 4.4vw, 60px); }
+
+/* 04 · the question changed: one typographic moment, no image */
+body.af-page .af-question { padding-top: clamp(8px, 1vw, 16px); }
+body.af-page .af-q-from, body.af-page .af-q-to { max-width: 24ch; font: 300 clamp(26px, 3.6vw, 52px)/1.12 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+body.af-page .af-q-from { margin-top: clamp(20px, 2.6vw, 32px); color: var(--ink-3); }
+body.af-page .af-q-to { margin-top: clamp(14px, 1.8vw, 24px); margin-left: clamp(0px, 8vw, 140px); color: var(--ink); }
+body.af-page .af-q-tag { display: block; margin-bottom: 6px; font: 400 12px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+body.af-page .af-q-to .af-q-tag { color: var(--warm); }
+body.af-page .af-question .af-sub { margin-left: clamp(0px, 8vw, 140px); }
+
 /* 10 · reflection */
-body.af-page .af-notes { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) clamp(28px, 4vw, 56px); }
+body.af-page .af-notes { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) clamp(28px, 4vw, 56px); }
 body.af-page .af-notes li { padding-top: 16px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
 body.af-page .af-notes b { display: block; margin-bottom: 8px; font-weight: 500; color: var(--ink); }
 body.af-page .af-slot { border-top-color: var(--warm) !important; color: var(--ink-3) !important; }
@@ -136,7 +168,9 @@ body.af-page .af .project-detail-ending a { color: var(--ink-2); }
   body.af-page .af-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.af-page .af-flow li:nth-child(3) { padding-left: 0; border-left: 0; }
   body.af-page .af-decay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body.af-page .af-origin-row { max-width: none; }
+  body.af-page .af-origin-grid { grid-template-rows: none; }
+  body.af-page .af-origin-main, body.af-page .af-origin-row { grid-column: auto; grid-row: auto; }
+  body.af-page .af-studies { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
   body.af-page .af-howto-side { align-items: flex-start; text-align: left; }
 }
 
@@ -156,8 +190,9 @@ body.af-page .af .project-detail-ending a { color: var(--ink-2); }
   body.af-page .af-table th, body.af-page .af-table td { border: 0; padding: 2px 0; }
   body.af-page .af-table tbody th { width: auto; margin-bottom: 4px; }
   body.af-page .af-table td::before { display: block; font: 500 10px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-  body.af-page .af-table td:nth-of-type(1)::before { content: "The Sofa and I, 2025"; }
-  body.af-page .af-table td:nth-of-type(2)::before { content: "Afterimage, 2026"; margin-top: 6px; }
+  body.af-page .af-table td:nth-of-type(1)::before { content: "In the photographs"; }
+  body.af-page .af-table td:nth-of-type(2)::before { content: "In the field"; margin-top: 6px; }
+  body.af-page .af-credit { text-align: left; }
 }
 
 /* Typography polish: avoid stranded one-word last lines in prose.
