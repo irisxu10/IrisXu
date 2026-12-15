@@ -3,3 +3,8 @@
 
 # Participant data exported from One Object Researcher Mode — never commit real study data
 research-session-*.json
+
+# Adaptive Surfaces (confidential): the readable source stays on this computer only.
+# GitHub gets the encrypted copy in adaptive-surfaces/ (built by
+# other works/adaptive-surfaces/tools/build-locked.mjs).
+other works/adaptive-surfaces/
