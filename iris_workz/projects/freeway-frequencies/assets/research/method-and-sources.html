@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../../../site-lock.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freeway Frequencies — Method and sources</title>
+<style>body{margin:0;background:#F3EEE4;color:#1E1C18;font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:860px;margin:0 auto;padding:48px 24px 96px;overflow-wrap:break-word}
+.top{font:13px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;margin-bottom:40px}
+h1{font-weight:400;font-size:40px;line-height:1.1;margin:0 0 8px}
+h2{font-weight:400;font-size:30px;margin:64px 0 12px;padding-top:24px;border-top:1px solid #1E1C18}
+h3{font-size:21px;font-weight:400;margin:36px 0 8px}
+h4{font:600 14px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;margin:28px 0 8px}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:2px solid #2446C7;outline-offset:2px}
+code{font:14px ui-monospace,Menlo,monospace;background:rgba(30,28,24,.06);padding:1px 4px}
+pre{overflow-x:auto;background:rgba(30,28,24,.06);padding:14px}pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:15px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid rgba(30,28,24,.25);padding:8px 10px 8px 0}
+th{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+blockquote{margin:0 0 16px;font-style:italic;font-size:22px}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../../">&larr; Freeway Frequencies</a> &nbsp;·&nbsp; <a href="../interactive/index.html">Open the interactive</a></p>
+<h1>Freeway Frequencies: method, sources and research</h1>
+<section id="methodology">
+<h2 id="freeway-frequencies-method">Freeway Frequencies — Method</h2>
+<p>Six freeway routes (<strong>5, 405, 605, 110, 10, 210</strong>), each drawn as its <strong>Los Angeles County segment</strong> only. Each route is drawn twice by the same system: once as a map, and once unrolled into a score.</p>
+<h3 id="1-route-geometry">1. Route geometry</h3>
+<p>Built by <code>scripts/build_routes.py</code> from Caltrans SHN Postmiles:</p>
+<ol><li><strong>Selection.</strong> Mainline records only: no route suffix, alignment code Right or Right Independent, so each route is counted once.<ul><li>Suffixed supplemental alignments (5S, 10S, 210U) are excluded and listed in <code>data/routes.json → excluded_records</code>.</li></ul></li><li><strong>Chaining.</strong> Parts are sorted by Caltrans odometer and oriented end to end. Consecutive parts are joined only when their ends are 25 m apart or less. Larger gaps are kept as gaps, never bridged by an invented line:<ul><li><strong>Route 10:</strong> a 2.1 km gap at the East Los Angeles Interchange.</li><li><strong>Route 605:</strong> a 1.15 km gap between its first short piece and the main alignment.</li><li><strong>Route 5:</strong> a 51 m gap.</li></ul></li><li><strong>Designations.</strong> Each record's RouteType gives the official designation of every stretch:<ul><li>Route 110 is <strong>I-110</strong> from PM 0.744 to 21.444 (20.64 mi) and <strong>SR-110</strong> from PM 21.444 to 31.913 (10.41 mi). The change is at the I-10 junction.</li><li>Route 210 is <strong>I-210</strong> for 44.38 mi and <strong>SR-210</strong> for its last 8.05 mi in the county, east of PM R44.096.</li><li>Routes 5, 10, 405 and 605 are Interstates throughout.</li></ul></li><li><strong>Lengths</strong> are geodesic on WGS84, not taken from the service's <code>Shape__Length</code> field (see SOURCES.md). Each route's length agrees with its own odometer span within 0.05 mi.</li></ol>
+<div class="tw"><table><thead><tr><th>Route</th><th>LA County length</th><th>Designation(s)</th></tr></thead><tbody><tr><td>5</td><td>88.48 mi</td><td>I-5</td></tr><tr><td>405</td><td>48.47 mi</td><td>I-405</td></tr><tr><td>10</td><td>46.73 mi</td><td>I-10</td></tr><tr><td>210</td><td>52.43 mi</td><td>I-210 / SR-210</td></tr><tr><td>110</td><td>31.06 mi</td><td>I-110 / SR-110</td></tr><tr><td>605</td><td>25.99 mi</td><td>I-605</td></tr></tbody></table></div>
+<ol><li><strong>Projection and resampling.</strong><ul><li>Coordinates are projected to <strong>EPSG:3310 California Albers</strong> (NAD83, computed on GRS80).</li><li>Routes are resampled every 100 m along their length.</li><li>At each sample: position, distance along the route, designation and heading.</li></ul></li><li><strong>Junctions</strong> between the six routes are found where two routes come within 120 m. The I-405/I-605 interchange lies just outside the county segment, so it is not shown.</li></ol>
+<h3 id="2-traffic">2. Traffic</h3>
+<ul><li>Count locations come from the Caltrans 2024 AADT layer and are snapped to the nearest route sample within 300 m. None were dropped.</li><li>Each count location publishes a <em>back</em> AADT (before the point) and an <em>ahead</em> AADT (after it). Between two count locations, the drawing uses the ahead value of the first.</li><li>The result is a step profile of annual average daily traffic along the route.</li></ul>
+<div class="tw"><table><thead><tr><th>Route</th><th>Count locations</th><th>AADT range</th><th>Busiest location</th></tr></thead><tbody><tr><td>5</td><td>136</td><td>65k–289k</td><td>Osborne St</td></tr><tr><td>10</td><td>140</td><td>86k–345k</td><td>Vermont Ave</td></tr><tr><td>110</td><td>98</td><td>44k–317k</td><td>Century Blvd</td></tr><tr><td>210</td><td>100</td><td>74k–324k</td><td>Pasadena, Lake Ave</td></tr><tr><td>405</td><td>100</td><td>147k–329k</td><td>Culver City, Jct. Rte 187</td></tr><tr><td>605</td><td>56</td><td>137k–284k</td><td>Norwalk, Alondra Blvd</td></tr></tbody></table></div>
+<h3 id="3-encodings">3. Encodings</h3>
+<div class="tw"><table><thead><tr><th>Visual</th><th>Rule</th><th>Kind</th></tr></thead><tbody><tr><td>Number of strands</td><td>1 strand per 25,000 vehicles/day (rounded, minimum 1), added symmetrically from the centre outward</td><td>Data (2024 AADT)</td></tr><tr><td>Dotted single line</td><td>Stretch with no published count, which is not the same as zero traffic</td><td>Data (absence)</td></tr><tr><td>Score length</td><td>Distance along the route at <strong>one scale shared by all six</strong> (88.6 mi fills the full width)</td><td>Data (geometry)</td></tr><tr><td>Score height</td><td>How far the heading turns away from the route's overall bearing (start to end), smoothed over ±1.5 km; ±45° marked on posters</td><td>Derived</td></tr><tr><td>Colour family</td><td>The route's dominant axis: N–S blues (110, 605), NW–SE reds/oranges (5, 405), E–W greens (10, 210)</td><td>Derived from orientation histogram</td></tr><tr><td>Designation break</td><td>Tick where I- becomes SR- (110, 210)</td><td>Data</td></tr><tr><td>Map ↔ score morph</td><td>Smoothstep interpolation of each sample from its map position to its score position. Strand offsets blend from map normals to vertical, so bundles never loop</td><td>Interpretation (transition only)</td></tr><tr><td>Flowing dashes and tempo</td><td>CSS dash animation; tempo is chosen by the visitor</td><td><strong>Artistic. Not speed, not flow</strong></td></tr></tbody></table></div>
+<p>All rendering is in <code>interactive/poster.js</code>. The same code runs in the browser and in Node (<code>scripts/env.mjs</code>), so posters, portfolio images and visitor exports match. Text is drawn as outlines from the OFL fonts.</p>
+<h3 id="4-accessibility-and-motion">4. Accessibility and motion</h3>
+<ul><li>Visitors who request reduced motion start with the animation paused.</li><li>A pause/play button is always available.</li><li>The morph slider and route choices work from the keyboard.</li><li>Each encoding is explained in words beside the drawing ("Reading the drawing"), tagged Data / Derived / Interpretation.</li></ul>
+<h3 id="5-reproducing">5. Reproducing</h3>
+<pre><code>cd projects/freeway-frequencies/assets/scripts
+python3 -I build_routes.py --cache ../data/raw-cache --tiger ../../../la-footprints/assets/data/raw-cache   # add --offline to reuse the cache
+python3 -I ttf_glyphs.py ../interactive/glyphs.js FF_GLYPHS cond=../fonts/BarlowCondensed-SemiBold.ttf condM=../fonts/BarlowCondensed-Medium.ttf sans=../fonts/Barlow-Regular.ttf sansM=../fonts/Barlow-Medium.ttf mono=../fonts/IBMPlexMono-Regular.ttf
+node make-artwork.mjs   # posters, contact sheet, portfolio JPGs (headless Chrome + macOS sips)
+python3 -I build_docs.py &quot;Freeway Frequencies&quot; ../research/method-and-sources.html ../research/METHODOLOGY.md ../research/SOURCES.md ../research/RESEARCH.md</code></pre>
+<h3 id="6-limitations">6. Limitations</h3>
+<ul><li>The geometry dates from Caltrans' October 2022 network extraction. Later realignments would not appear.</li><li>AADT is a yearly average at count locations. It says nothing about hourly patterns, direction or congestion.</li><li>The posters show only the LA County part of each route. Route 5, for example, continues far beyond.</li><li>The 25,000-vehicle step was chosen for legibility. A different step would change the look but not the order of busy and quiet stretches.</li></ul>
+<p><em>Development note: data processing, rendering and interface code were written with AI-assisted coding (Claude Code), directed and reviewed by the designer.</em></p>
+</section>
+<section id="sources">
+<h2 id="freeway-frequencies-sources">Freeway Frequencies — Sources</h2>
+<p>All sources are public and were read with ordinary read-only requests. No accounts, API keys or paid services were used.</p>
+<h3 id="data-used">Data used</h3>
+<div class="tw"><table><thead><tr><th>Source</th><th>Use</th><th>Access</th><th>Vintage</th><th>Licence / terms</th></tr></thead><tbody><tr><td><strong>Caltrans, State Highway Network — Postmiles</strong> (CHhighway/SHN_Postmiles, FeatureServer layer 0) — <a href="https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/SHN_Postmiles/FeatureServer/0">https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/SHN_Postmiles/FeatureServer/0</a></td><td>Route geometry. Query: <code>County='LA' AND Route IN (5,10,110,210,405,605)</code>. Fields used: Route, RteSuffix, RouteType (Interstate / State), PMPrefix, bPM/ePM, bOdometer/eOdometer, AlignCode</td><td>ArcGIS REST query (GeoJSON), cached in <code>data/raw-cache/shn_postmiles_la_six.geojson</code> (git-ignored)</td><td>Service description: "geometry is based upon the extraction from TSN on 10 October 2022"</td><td>Caltrans open data; attributed "© State of California, Caltrans"</td></tr><tr><td><strong>Caltrans Traffic Census Program — Annual Average Daily Traffic</strong> (CHhighway/Traffic_AADT, FeatureServer layer 0) — <a href="https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0">https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0</a></td><td>Count locations and back/ahead AADT. Query: <code>CNTY='LA' AND RTE IN ('005','010','110','210','405','605')</code></td><td>ArcGIS REST query, cached in <code>data/raw-cache/aadt_la_six.geojson</code></td><td>Item titled "2024 Traffic Volumes". 2024 is the latest year published by the Caltrans Traffic Census at the time of building (December 2026)</td><td>Caltrans open data (CC-BY on data.ca.gov); attributed</td></tr><tr><td><strong>US Census Bureau, TIGER/Line 2026 Counties</strong> (<code>tl_2026_us_county.zip</code>)</td><td>LA County outline on the maps</td><td>Direct download (shared cache with LA Footprints)</td><td>2026</td><td>Public domain</td></tr></tbody></table></div>
+<h3 id="fonts-embedded-as-outlines">Fonts (embedded as outlines)</h3>
+<div class="tw"><table><thead><tr><th>Font</th><th>Use</th><th>Licence</th></tr></thead><tbody><tr><td>Barlow Condensed (SemiBold, Medium)</td><td>Route numbers, headings</td><td>SIL OFL 1.1 — <code>fonts/Barlow-OFL.txt</code></td></tr><tr><td>Barlow (Regular, Medium)</td><td>Body labels</td><td>SIL OFL 1.1</td></tr><tr><td>IBM Plex Mono (Regular)</td><td>Data captions</td><td>SIL OFL 1.1 — <code>fonts/IBMPlexMono-OFL.txt</code></td></tr></tbody></table></div>
+<p>Highway shields are <strong>not</strong> used; route numbers are set in plain type.</p>
+<h3 id="sources-tried-and-not-used">Sources tried and not used</h3>
+<div class="tw"><table><thead><tr><th>Source</th><th>Result</th><th>Consequence</th></tr></thead><tbody><tr><td>data.ca.gov "State Highway Network Lines" package</td><td>Package no longer exists (Not found)</td><td>Replaced by the Caltrans CHhighway services above</td></tr><tr><td>Caltrans SHN_Odometer layer</td><td>Inspected; <code>Shape__Length</code> is in Web Mercator units (about 1.25× too long at LA's latitude)</td><td>All lengths are computed geodesically instead</td></tr><tr><td>Caltrans PeMS (speed and flow detectors)</td><td>Requires an account</td><td>Not used. <strong>No speed, congestion or time-of-day data appears anywhere in the project</strong></td></tr><tr><td>City of LA civic and cultural pages; US DOT pages on freeway history and reconnecting communities</td><td>HTTP 403, timeouts or 404 to automated requests</td><td>The civic note is written as a perspective and makes <strong>no specific historical claims</strong></td></tr></tbody></table></div>
+<h3 id="what-is-not-data">What is <em>not</em> data</h3>
+<ul><li>The motion in the interactive (strand flow, tempo slider) is artistic. It is not speed, flow or congestion.</li><li>"The routes that shaped my commute in 2025" is the designer's personal framing. No trip logs, GPS traces or travel times were recorded or used.</li></ul>
+</section>
+<section id="research">
+<h2 id="freeway-frequencies-research-directions-and-design-system">Freeway Frequencies — Research, Directions and Design System</h2>
+<blockquote>Six freeways. Six rhythms. One city.</blockquote>
+<h3 id="1-question">1. Question</h3>
+<p>In 2025, six freeways became the designer's everyday picture of Los Angeles: as distance, as time, as a sequence of curves and interchanges. The project asks whether each route has a recognisable <strong>rhythm</strong> that can be read from public data alone, and what a family of drawings looks like when those rhythms are set side by side at one scale.</p>
+<p>Two rules followed from that:</p>
+<ul><li><strong>No personal trip data.</strong> The commute is the reason for choosing these six routes, not a dataset. Nothing records when, how often or how fast anyone drove.</li><li><strong>No invented traffic.</strong> Thickness comes only from published 2024 counts. Gaps in the counts are shown as gaps.</li></ul>
+<h3 id="2-reference-points">2. Reference points</h3>
+<ul><li><strong>Graphic scores</strong>: music notation that uses drawn shape rather than standard notes. The idea is that a line along time (here, distance) can be read as a rhythm.</li><li><strong>Strip maps and route diagrams</strong> (from historic road-trip strip maps to transit line diagrams): a route can be straightened and still be read as itself, if distance is kept.</li><li><strong>Traffic-flow maps</strong>, where line width shows volume, from 19th-century flow maps onward. Here each step in width is a separate strand, so the count can be read by eye.</li></ul>
+<h3 id="3-development-path">3. Development path</h3>
+<p>The concept was fixed early. These were the main decisions made by reviewing renders (<code>qa/studies/posters.png</code> and the export history):</p>
+<div class="tw"><table><thead><tr><th>Step</th><th>What was tried</th><th>Problem</th><th>Change</th></tr></thead><tbody><tr><td>1</td><td>Score as a straight bar whose width followed AADT</td><td>Every route looked the same apart from length, so there was no rhythm</td><td>Added height from heading deviation, which shows where each road turns</td></tr><tr><td>2</td><td>Strands offset along the map normals during the morph</td><td>Bundles looped and knotted on tight curves of the waveform</td><td>Normals blend toward vertical as the route unrolls; smoothing widened from ±0.5 km to ±1.5 km</td></tr><tr><td>3</td><td>Shared route map labels</td><td>"10" sat on the 210 line; "110" and "405" overlapped</td><td>Hand-placed label positions</td></tr><tr><td>4</td><td>Colour by route number (arbitrary)</td><td>Colour said nothing</td><td>Colour family by dominant direction, which is computed from the data</td></tr></tbody></table></div>
+<h3 id="4-design-system">4. Design system</h3>
+<p><strong>Paper and colour</strong></p>
+<ul><li>Paper #ECEBE6.</li><li>Route colours by axis:</li></ul>
+<div class="tw"><table><thead><tr><th>Axis</th><th>Route</th><th>Colour</th></tr></thead><tbody><tr><td>N–S</td><td>110</td><td>#1D4ED8</td></tr><tr><td>N–S</td><td>605</td><td>#3E93C0</td></tr><tr><td>NW–SE</td><td>5</td><td>#E2412B</td></tr><tr><td>NW–SE</td><td>405</td><td>#EE8A1E</td></tr><tr><td>E–W</td><td>10</td><td>#15805A</td></tr><tr><td>E–W</td><td>210</td><td>#8FA21C</td></tr></tbody></table></div>
+<p><strong>Strand</strong></p>
+<ul><li>1 strand = 25,000 vehicles/day, up to 14 strands.</li><li>On posters, strands are 4 units wide with an 8.5-unit gap.</li></ul>
+<p><strong>Poster (1800 × 2400, i.e. 18 × 24 in at 100 units/in; PNG 2700 × 3600)</strong></p>
+<ul><li>Large route number and its designations.</li><li>Map box with a 5-mile scale bar.</li><li>Score with mile ticks, ±45° guides and the designation break.</li><li>Busiest-location line, legend and credits.</li></ul>
+<p><strong>Contact sheet:</strong> 3000 × 2600, order 5 · 405 · 10 · 210 · 110 · 605.</p>
+<p><strong>Type:</strong> Barlow Condensed for route numbers and headings; Barlow for labels; IBM Plex Mono for data. All type is outlined.</p>
+<p><strong>Rules</strong></p>
+<ul><li>Never stretch one score relative to another; the shared mile scale is the point of the series.</li><li>No highway shields, agency logos or seals.</li></ul>
+<p>The tokens live in <code>interactive/poster.js</code> (<code>ROUTE_STYLE</code>, <code>PAPER</code>, <code>VPS</code>, <code>MAX_SLOTS</code>), which is the single source of truth.</p>
+<h3 id="5-civic-perspective">5. Civic perspective</h3>
+<p>Freeways in Los Angeles connected the region and also divided neighbourhoods. The project does not tell that history: the sources that would support specific claims could not be reached reliably while building (see SOURCES.md). Instead, the work says plainly that it reads only the <em>form</em> of the roads, and leaves room for people who know them from the sidewalk, the bus or the houses beside them. A future version could add a properly sourced historical layer, ideally made with communities along these routes.</p>
+<h3 id="6-possible-next-steps-not-done">6. Possible next steps (not done)</h3>
+<ul><li>Print the six posters, and check how the strand count reads at arm's length.</li><li>Add an audio rendering of the score. This must be clearly marked as interpretation.</li><li>Ask a few people who drive, ride or live beside these routes whether the rhythms match their experience. No such conversations have happened yet.</li></ul>
+</section>
+<p class="top" style="margin-top:64px">Generated from the Markdown files in this folder by scripts/build_docs.py.</p>
+</main>
+</body>
+</html>

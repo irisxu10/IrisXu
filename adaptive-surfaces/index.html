@@ -1,94 +1,15 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Adaptive Surfaces · Private</title>
-<style>
-  html, body { margin: 0; height: 100%; background: #0C1117; color: #D8D6CC; }
-  body { display: grid; place-items: center; font: 15px/1.5 Georgia, 'Iowan Old Style', serif; -webkit-font-smoothing: antialiased; }
-  main { width: min(340px, calc(100% - 48px)); }
-  h1 { margin: 0 0 6px; font-weight: 400; font-size: 26px; letter-spacing: 0.16em; }
-  .k { margin: 0 0 36px; font: 11px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #9EA3A3; }
-  label { display: block; margin-bottom: 8px; font: 11px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #9EA3A3; }
-  .row { display: flex; border-bottom: 1px solid rgba(216, 214, 204, 0.35); }
-  .row:focus-within { border-color: #D8D6CC; }
-  input { flex: 1; min-width: 0; padding: 10px 0; background: none; border: 0; outline: none; color: #EDEAE0; font: 18px/1.2 Georgia, serif; letter-spacing: 0.1em; }
-  button { padding: 0 0 0 16px; background: none; border: 0; color: #D8D6CC; font: 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
-  button:focus-visible { outline: 1px solid #D8D6CC; outline-offset: 4px; }
-  button[disabled] { opacity: 0.4; cursor: default; }
-  .msg { min-height: 1.5em; margin: 14px 0 0; font-size: 14px; font-style: italic; color: #9EA3A3; }
-</style>
+  <meta charset="utf-8">
+  <!-- Moved: this route is a redirect only. See docs/REPOSITORY-CLEANUP.md. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://irisxu10.github.io/IrisXu/iris_workz/projects/adaptive-surfaces/">
+  <meta http-equiv="refresh" content="0; url=../iris_workz/projects/adaptive-surfaces/">
+  <script>location.replace("../iris_workz/projects/adaptive-surfaces/" + location.search + location.hash);</script>
+  <title>Moved</title>
 </head>
 <body>
-<main>
-  <h1>ADAPTIVE SURFACES</h1>
-  <p class="k">Private</p>
-  <form id="f" autocomplete="off">
-    <label for="pw">Password</label>
-    <div class="row"><input id="pw" type="password" required autofocus><button id="go" type="submit">Enter</button></div>
-    <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  </form>
-</main>
-<script>
-(function () {
-  var HOURS = 12;   // how long this browser stays unlocked
-  var msg = document.getElementById('msg'), btn = document.getElementById('go'), pw = document.getElementById('pw');
-  function say(t) { msg.textContent = t; }
-  if (!('serviceWorker' in navigator) || !window.crypto || !crypto.subtle || !window.indexedDB) {
-    say('This browser cannot open the private copy.'); btn.disabled = true; return;
-  }
-  function idb() {
-    return new Promise(function (res, rej) {
-      var r = indexedDB.open('adaptive-surfaces-lock', 1);
-      r.onupgradeneeded = function () { r.result.createObjectStore('k'); };
-      r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
-    });
-  }
-  function store(op, val) {
-    return idb().then(function (db) {
-      return new Promise(function (res) {
-        var t = db.transaction('k', 'readwrite'), s = t.objectStore('k');
-        var q = op === 'get' ? s.get('key') : op === 'put' ? s.put(val, 'key') : s.delete('key');
-        q.onsuccess = function () { res(q.result); }; q.onerror = function () { res(null); };
-        t.oncomplete = function () { db.close(); };
-      });
-    });
-  }
-  var hex = function (b) { return Array.from(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); };
-  var bytes = function (h) { return new Uint8Array(h.match(/../g).map(function (x) { return parseInt(x, 16); })); };
-  var ready = navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; });
-  var enter = function () { ready.then(function () { location.replace('app/' + location.hash); }); };
-
-  if (/[?&]lock\b/.test(location.search)) store('del').then(function () { say('Locked.'); });
-  else store('get').then(function (v) { if (v && v.exp > Date.now()) { say('Opening…'); enter(); } });
-
-  document.getElementById('f').addEventListener('submit', function (e) {
-    e.preventDefault();
-    btn.disabled = true; say('Checking…');
-    var meta;
-    fetch('lock.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
-      meta = m;
-      return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey']);
-    }).then(function (base) {
-      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(meta.salt), iterations: meta.iter, hash: 'SHA-256' },
-        base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    }).then(function (key) {
-      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(meta.salt + '/index.html')).then(function (d) {
-        return fetch('x/' + hex(d).slice(0, 32)).then(function (r) { return r.arrayBuffer(); });
-      }).then(function (buf) {
-        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
-      }).then(function () { return key; });
-    }).then(function (key) {
-      return store('put', { key: key, exp: Date.now() + HOURS * 3600e3 });
-    }).then(function () {
-      say('Opening…'); enter();
-    }).catch(function () {
-      btn.disabled = false; say('Wrong password.'); pw.select();
-    });
-  });
-})();
-</script>
+  <p><a href="../iris_workz/projects/adaptive-surfaces/">This page has moved.</a></p>
 </body>
 </html>

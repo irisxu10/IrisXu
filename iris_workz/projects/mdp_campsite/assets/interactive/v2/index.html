@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="../../../../../site-lock.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Night Campsite, reimagined (2026) — Iris Xu</title>
+  <meta name="description" content="Night Campsite, reimagined in 2026: a clearing at night where a fire's light reveals the keepsakes you set around it. Drawn in Canvas 2D with sound made in the browser.">
+  <meta name="theme-color" content="#07080D">
+  <link rel="stylesheet" href="campsite-v2.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #07080D; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <main id="camp" aria-label="Night Campsite, reimagined"></main>
+  <noscript><p style="color:#F2E9DC;font-family:sans-serif;padding:24px">The campsite needs JavaScript.</p></noscript>
+  <script src="keepsakes.js"></script>
+  <script src="core.js"></script>
+  <script src="sound.js"></script>
+  <script src="campsite-v2.js"></script>
+  <script>NightCampsite.mount(document.getElementById("camp"), { mode: "full", aboutHref: "../../../" });</script>
+</body>
+</html>

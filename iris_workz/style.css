@@ -9,14 +9,14 @@
   --site-max-width: 1366px;               /* matches the existing desktop content width */
   --site-gutter: clamp(16px, 4vw, 60px);   /* 16px matches the header's existing side padding; 60px matches .about-modern's existing side padding */
   --inner-header-height: 80px;             /* matches the existing header .content height */
-  --inner-header-height-mobile: 100px;     /* matches the top clearance mdp/*.html detail pages already hardcode inline, so their un-editable inline padding stays sufficient */
+  --inner-header-height-mobile: 100px;     /* matches the top clearance project detail pages already hardcode inline, so their un-editable inline padding stays sufficient */
   --archive-surface-color: #f6f1e8;        /* H2.8: homepage-only warm neutral for the rising Archive surface; no existing token was this close to white while still reading as warm */
 }
 
 /* Baseline safety net so no inner-page image or video can force page-wide
    overflow. Existing rules that already set width/height explicitly
    (.works-preview img, .about-portrait img, .tech-video video, and the
-   mdp/*.html inline classes) take precedence over this via specificity
+   project-page inline classes) take precedence over this via specificity
    or source order — this only protects anything left unstyled. */
 img,
 video {
@@ -2456,7 +2456,7 @@ body {
   letter-spacing: -0.015em;
 }
 
-/* Project template support (mdp/_template.html) --------------------------
+/* Project template support (projects/_template/) --------------------------
    New, opt-in classes only; existing project pages are unaffected. */
 .project-detail-lede {
   max-width: 42rem;

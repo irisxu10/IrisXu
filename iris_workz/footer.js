@@ -17,8 +17,8 @@ function getFooterPathPrefix() {
   if (/footer\.js$/.test(FOOTER_SCRIPT_SRC)) {
     return FOOTER_SCRIPT_SRC.replace(/footer\.js$/, '');
   }
-  // Fallback: the original one-level subfolder check.
-  return /\/(mdp|other-work)\//.test(window.location.pathname) ? '../' : '';
+  // Fallback: pages in projects/<slug>/ sit two levels down.
+  return /\/projects\/[^/]+\//.test(window.location.pathname) ? '../../' : '';
 }
 
 // Single source of contact details for the footer. Verified against the

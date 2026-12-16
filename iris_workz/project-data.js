@@ -59,15 +59,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "Coffee moments—volume, flavor, time, and mood—translated into generative visual patterns and printed onto acrylic and coffee-stained canvas.",
     preview: {
       type: "image",
-      src: "assets/projects/coffee/thumb.jpg",
+      src: "projects/mdp_coffee/assets/thumb.jpg",
       alt: "Acrylic pieces on wooden bases, each holding a printed coffee visualization over a real coffee splatter"
     },
     thumbnail: {
-      src: "assets/projects/coffee/archive/homepage-hero.jpg",
+      src: "projects/mdp_coffee/assets/archive/homepage-hero.jpg",
       alt: "The finished series installed on a corrugated exhibition wall: sixteen acrylic coffee records on wooden ledges beside the project title card"
     },
     destination: {
-      href: "mdp/coffee.html",
+      href: "projects/mdp_coffee/",
       external: false
     },
     secondaryLinks: [
@@ -97,15 +97,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A journaling app that gives coffee lovers and professionals a quiet space to log brews, reflect, and connect with a like-minded community.",
     preview: {
       type: "image",
-      src: "assets/CONO.png",
+      src: "projects/mdp_cono/assets/legacy/CONO.png",
       alt: "CONO coffee journaling app case study poster with phone mockup screens"
     },
     thumbnail: {
-      src: "assets/projects/cono/archive/homepage-hero-support.jpg",
+      src: "projects/mdp_cono/assets/archive/homepage-hero-support.jpg",
       alt: "Two CONO app screens on plum: the home dashboard with its Log Your Brew button, and a saved record whose brew has become a field of soft pink marks"
     },
     destination: {
-      href: "mdp/cono.html",
+      href: "projects/mdp_cono/",
       external: false
     },
     secondaryLinks: [],
@@ -129,15 +129,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A playful, card-based wayfinding system that turns a Getty Museum visit into spontaneous exploration and discovery.",
     preview: {
       type: "image",
-      src: "assets/G1.jpg",
+      src: "projects/mdp_artquest/assets/legacy/G1.jpg",
       alt: "ArtQuest at Getty task and artwork cards arranged for gameplay on a table"
     },
     thumbnail: {
-      src: "assets/projects/artquest/archive/homepage-hero.jpg",
+      src: "projects/mdp_artquest/assets/archive/homepage-hero.jpg",
       alt: "The redesigned ArtQuest deck laid out: card box, card backs, artwork cards and colour-coded task cards"
     },
     destination: {
-      href: "mdp/artquest.html",
+      href: "projects/mdp_artquest/",
       external: false
     },
     secondaryLinks: [],
@@ -149,9 +149,8 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     order: 4,
     id: "afterimage",
     // One project: The Sofa and I (2025 long-exposure self-portraits) is the
-    // origin chapter of Afterimage, inside mdp/exposure.html#origin. Sofa is
+    // origin chapter of Afterimage, inside projects/mdp_afterimage/#origin. Sofa is
     // not a separate public project; don't give it a record of its own.
-    // Its old card image stays at assets/projects/sofa-and-i/archive/.
     archiveOrder: 5,
     archiveSize: "support",
     archiveSpan: 5,
@@ -168,15 +167,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A long-exposure self-portrait study that became an interactive field: movement, stillness and repetition accumulate as exposure, and fade into an afterimage.",
     preview: {
       type: "image",
-      src: "assets/projects/afterimage/archive/homepage-hero.jpg",
+      src: "projects/mdp_afterimage/assets/archive/homepage-hero.jpg",
       alt: "Long-exposure photograph from The Sofa and I: two translucent overlapping figures against a wall, bright light trails looping across the sofa"
     },
     thumbnail: {
-      src: "assets/projects/afterimage/archive/homepage-hero.jpg",
+      src: "projects/mdp_afterimage/assets/archive/homepage-hero.jpg",
       alt: "Long-exposure photograph from The Sofa and I: two translucent overlapping figures against a wall, bright light trails looping across the sofa"
     },
     destination: {
-      href: "mdp/exposure.html",
+      href: "projects/mdp_afterimage/",
       external: false
     },
     secondaryLinks: [],
@@ -200,15 +199,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A fictional writing system based on cat claw marks, imagined as a language feline elders created to reconnect with humans.",
     preview: {
       type: "image",
-      src: "assets/Cat.png",
+      src: "projects/mdp_letter-from-your-cat/assets/legacy/Cat.png",
       alt: "A Letter from Your Cat"
     },
     thumbnail: {
-      src: "assets/projects/letter-from-your-cat/archive/homepage-hero.jpg",
+      src: "projects/mdp_letter-from-your-cat/assets/archive/homepage-hero.jpg",
       alt: "“A letter from your cat” written in the cat-claw script, five blue vertical columns of glyphs, beside a traced claw scratch"
     },
     destination: {
-      href: "mdp/catletter.html",
+      href: "projects/mdp_letter-from-your-cat/",
       external: false
     },
     secondaryLinks: [],
@@ -235,11 +234,11 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A growing archive of creative-technology experiments spanning HTML/CSS, p5.js, Arduino, Blender, Unity, and TouchDesigner.",
     preview: {
       type: "video",
-      src: "assets/handpose.mp4",
+      src: "projects/mdp_creative-tech-playground/assets/legacy/handpose.mp4",
       alt: "Video demo of a hand-pose creative-technology experiment from the playground archive"
     },
     thumbnail: {
-      src: "assets/projects/creative-tech-playground/archive/homepage-hero.jpg",
+      src: "projects/mdp_creative-tech-playground/assets/archive/homepage-hero.jpg",
       alt: "TouchDesigner particle mandala beside purple ring studies and the retro grid of a hand-controlled browser game"
     },
     destination: {
@@ -268,15 +267,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A participatory badge system that turns meaningful places in Los Angeles County into collectible marks drawn from their real streets.",
     preview: {
       type: "image",
-      src: "assets/projects/la-footprints/thumb.jpg",
+      src: "projects/la-footprints/assets/thumb.jpg",
       alt: "Four circular badges drawn from the real streets around places in Los Angeles County"
     },
     thumbnail: {
-      src: "assets/projects/la-footprints/archive/homepage-hero.jpg",
+      src: "projects/la-footprints/assets/archive/homepage-hero.jpg",
       alt: "LA Footprints title above four circular badges drawn from the real streets around places in Los Angeles County"
     },
     destination: {
-      href: "other-work/la-footprints.html",
+      href: "projects/la-footprints/",
       external: false
     },
     secondaryLinks: [],
@@ -301,15 +300,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "Six Los Angeles County freeway segments drawn from Caltrans geometry and 2024 traffic counts, unrolled into graphic scores.",
     preview: {
       type: "image",
-      src: "assets/projects/freeway-frequencies/thumb.jpg",
+      src: "projects/freeway-frequencies/assets/thumb.jpg",
       alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
     },
     thumbnail: {
-      src: "assets/projects/freeway-frequencies/archive/homepage-hero-support.jpg",
+      src: "projects/freeway-frequencies/assets/archive/homepage-hero-support.jpg",
       alt: "Six freeway routes drawn as bundles of colored strands across Los Angeles County"
     },
     destination: {
-      href: "other-work/freeway-frequencies.html",
+      href: "projects/freeway-frequencies/",
       external: false
     },
     secondaryLinks: [],
@@ -335,15 +334,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "Five physical specimens, each linked to a computational material: an ongoing study of how people form interpretations and expectations of materials they cannot yet name.",
     preview: {
       type: "image",
-      src: "assets/projects/unknown-materials/archive/homepage-hero-flagship.jpg",
+      src: "projects/mdp_unknown-materials/assets/archive/homepage-hero-flagship.jpg",
       alt: "Five numbered digital materials, each inside a clear sphere on the installation's black screen, above the five clear glass specimen vessels resting on silver mesh beside the laptop and reader"
     },
     thumbnail: {
-      src: "assets/projects/unknown-materials/archive/homepage-hero-flagship.jpg",
+      src: "projects/mdp_unknown-materials/assets/archive/homepage-hero-flagship.jpg",
       alt: "Five numbered digital materials, each inside a clear sphere on the installation's black screen, above the five clear glass specimen vessels resting on silver mesh beside the laptop and reader"
     },
     destination: {
-      href: "mdp/thesis.html",
+      href: "projects/mdp_unknown-materials/",
       external: false
     },
     secondaryLinks: [],
@@ -368,15 +367,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A 2026 reimagining of a December 2025 ArtCenter campsite: the fire is a field of light, and seventeen keepsakes show only as much of themselves as the firelight reaches.",
     preview: {
       type: "image",
-      src: "assets/projects/campsite/archive/homepage-hero-2026.jpg",
+      src: "projects/mdp_campsite/assets/archive/homepage-hero-2026.jpg",
       alt: "A campfire burning in a dark clearing at night, its light fading across the grass to a teddy bear, a camera, a folded map and a book; keepsakes further out sit in moonlight"
     },
     thumbnail: {
-      src: "assets/projects/campsite/archive/homepage-hero-2026.jpg",
+      src: "projects/mdp_campsite/assets/archive/homepage-hero-2026.jpg",
       alt: "A campfire burning in a dark clearing at night, its light fading across the grass to a teddy bear, a camera, a folded map and a book; keepsakes further out sit in moonlight"
     },
     destination: {
-      href: "mdp/campsite.html",
+      href: "projects/mdp_campsite/",
       external: false
     },
     secondaryLinks: [],
@@ -401,17 +400,17 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "Eight paintings of the same subject, installed together in April 2024, and The Mountain Field, a 2026 interactive surface built from their photographs: approach the paint, move the light, press into it, and watch it recover.",
     preview: {
       type: "image",
-      src: "assets/projects/the-mountain-is-you/archive/homepage-hero.jpg",
+      src: "projects/the-mountain-is-you/assets/archive/homepage-hero.jpg",
       alt: "Eight mountain paintings hung in a row on a warm wall, at their own sizes: a blue and ochre portrait, a three-panel triptych, a large landscape, a white and gold relief above a black night painting, river rocks, a scraped navy work and a red form"
     },
     thumbnail: {
-      src: "assets/projects/the-mountain-is-you/archive/homepage-hero.jpg",
-      mobileSrc: "assets/projects/the-mountain-is-you/archive/homepage-hero-mobile.jpg",
+      src: "projects/the-mountain-is-you/assets/archive/homepage-hero.jpg",
+      mobileSrc: "projects/the-mountain-is-you/assets/archive/homepage-hero-mobile.jpg",
       mobileRatio: "2/1",
       alt: "Eight mountain paintings hung in a row on a warm wall, at their own sizes: a blue and ochre portrait, a three-panel triptych, a large landscape, a white and gold relief above a black night painting, river rocks, a scraped navy work and a red form"
     },
     destination: {
-      href: "other-work/the-mountain-is-you.html",
+      href: "projects/the-mountain-is-you/",
       external: false
     },
     secondaryLinks: [],
@@ -437,15 +436,15 @@ window.PORTFOLIO_PROJECTS = Object.freeze([
     description: "A VR installation about what happens to our digital lives: one hand gesture changes two views at once, scanned life scenes inside the headset and real-world architecture drawn as lines on the wall.",
     preview: {
       type: "image",
-      src: "assets/projects/digital-heritage/archive/homepage-hero.jpg",
+      src: "projects/mdp_digital-heritage/assets/archive/homepage-hero.jpg",
       alt: "The installation room: a large projection of red line architecture on the wall, and beside it a VR headset and a hand sensor on a white plinth"
     },
     thumbnail: {
-      src: "assets/projects/digital-heritage/archive/homepage-hero.jpg",
+      src: "projects/mdp_digital-heritage/assets/archive/homepage-hero.jpg",
       alt: "The installation room: a large projection of red line architecture on the wall, and beside it a VR headset and a hand sensor on a white plinth"
     },
     destination: {
-      href: "mdp/digital-heritage.html",
+      href: "projects/mdp_digital-heritage/",
       external: false
     },
     secondaryLinks: [],

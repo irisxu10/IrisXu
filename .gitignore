@@ -3,8 +3,10 @@
 
 # Participant data exported from One Object Researcher Mode — never commit real study data
 research-session-*.json
+# …except the synthetic example shipped with One Object (tracked on purpose)
+!iris_workz/projects/mdp_one-object/examples/research-session-export-example.json
 
 # Adaptive Surfaces (confidential): the readable source stays on this computer only.
-# GitHub gets the encrypted copy in adaptive-surfaces/ (built by
+# GitHub gets the encrypted copy in iris_workz/projects/adaptive-surfaces/ (built by
 # other works/adaptive-surfaces/tools/build-locked.mjs).
 other works/adaptive-surfaces/

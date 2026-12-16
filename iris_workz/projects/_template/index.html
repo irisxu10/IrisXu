@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+  PROJECT PAGE TEMPLATE — not a public project.
+
+  To make a new project page:
+  1. Copy this folder to projects/<project-slug>/ (MDP projects:
+     projects/mdp_<project-slug>/), keeping the page as index.html, so the
+     shared ../../ header/footer links keep working.
+  2. Remove the robots noindex line below.
+  3. Replace every [BRACKETED] text. Delete any block you don't need —
+     every metadata row, section, figure and link is optional except the
+     hero and the ending.
+  4. Put images in the project's own assets/ folder and replace each
+     placeholder src (the data:image/svg… values) with the real path,
+     e.g. assets/hero.jpg. Update width/height
+     to the real image size and write a real alt text.
+  5. Add one entry to ../../project-data.js (see the tier notes at its top).
+-->
+
+<head>
+  <script src="../../site-lock.js"></script>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Project Title] — Iris Xiaomeng Xu</title>
+  <meta name="description" content="[One-line description of the project.]">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+
+<!-- Optional accent: add data-project-accent="…" only if a matching rule
+     exists in style.css. Without it, the default warm brown is used. -->
+<body class="project-detail-page">
+  <header></header>
+
+  <main class="project-detail-main">
+
+    <a class="project-detail-back" href="../../index.html#floating-archive">&larr; Back to Archive</a>
+
+    <!-- 1. HERO -->
+    <section class="project-detail-hero">
+      <p class="project-detail-kicker">[Year] · [Category]</p>
+      <h1 class="project-detail-title">[Project Title]</h1>
+      <p class="project-detail-lede">[One-line description: what it is and why it matters.]</p>
+
+      <!-- 2. METADATA — delete any row that doesn't apply -->
+      <dl class="project-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>[e.g. Interaction design, creative coding]</dd>
+        </div>
+        <div>
+          <dt>Context</dt>
+          <dd>[e.g. Course / studio / client, ArtCenter]</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>[e.g. p5.js, Figma, TouchDesigner]</dd>
+        </div>
+        <div>
+          <dt>Team</dt>
+          <dd>[Names, or delete this row for solo work]</dd>
+        </div>
+      </dl>
+
+      <figure class="project-detail-figure project-detail-figure--hero">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23ece6dd'/%3E%3C/svg%3E" width="1600" height="900" alt="[Describe the hero image]">
+      </figure>
+    </section>
+
+    <!-- 3. OVERVIEW -->
+    <section class="project-detail-chapter" aria-labelledby="chapter-overview">
+      <h2 id="chapter-overview">Overview</h2>
+      <div class="project-detail-summary">
+        <p>[Context: where the project came from.]</p>
+        <p>[Question or challenge, and what you did about it.]</p>
+      </div>
+    </section>
+
+    <!-- 4. FLEXIBLE SECTION — repeat as needed. Suggested titles: Process,
+         Research, Interaction, Making, Visual System. Use only what helps. -->
+    <section class="project-detail-chapter" aria-labelledby="chapter-process">
+      <h2 id="chapter-process">[Process]</h2>
+      <div class="project-detail-summary">
+        <p>[Short paragraph about this stage.]</p>
+      </div>
+
+      <!-- Standard image (text-column width) with caption -->
+      <figure class="project-detail-figure">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23ece6dd'/%3E%3C/svg%3E" width="1600" height="1200" alt="[Describe the image]" loading="lazy">
+        <figcaption>[Optional caption.]</figcaption>
+      </figure>
+
+      <!-- Wide image (breaks out of the text column, up to 72rem) -->
+      <figure class="project-detail-figure project-detail-figure--breakout">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 9'%3E%3Crect width='21' height='9' fill='%23ece6dd'/%3E%3C/svg%3E" width="2100" height="900" alt="[Describe the image]" loading="lazy">
+        <figcaption>[Optional caption.]</figcaption>
+      </figure>
+
+      <!-- Image pair (stacks to one column at 1024px and below) -->
+      <div class="project-detail-media-grid project-detail-media-grid--pair">
+        <figure class="project-detail-figure">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Crect width='4' height='5' fill='%23ece6dd'/%3E%3C/svg%3E" width="1200" height="1500" alt="[Describe the image]" loading="lazy">
+          <figcaption>[Optional caption.]</figcaption>
+        </figure>
+        <figure class="project-detail-figure">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Crect width='4' height='5' fill='%23ece6dd'/%3E%3C/svg%3E" width="1200" height="1500" alt="[Describe the image]" loading="lazy">
+          <figcaption>[Optional caption.]</figcaption>
+        </figure>
+      </div>
+
+      <!-- Video (muted demo loops: add muted loop playsinline; keep controls) -->
+      <figure class="project-detail-figure project-detail-figure--video">
+        <video controls playsinline preload="metadata" poster="">
+          <source src="assets/video/[demo].mp4" type="video/mp4">
+        </video>
+        <figcaption>[What the video shows.]</figcaption>
+      </figure>
+    </section>
+
+    <!-- 5. OUTCOME / NOTE — optional -->
+    <section class="project-detail-chapter" aria-labelledby="chapter-outcome">
+      <h2 id="chapter-outcome">Outcome</h2>
+      <div class="project-detail-summary">
+        <p>[What resulted: shown, tested, exhibited, learned.]</p>
+      </div>
+      <!-- Optional note, e.g. for restricted or sponsored work -->
+      <p class="project-detail-note">[Optional note, e.g. "Final work is withheld in line with the project's sharing terms."]</p>
+    </section>
+
+    <!-- 6. ENDING — keep the Back link; the live link is optional -->
+    <p class="project-detail-ending project-detail-ending--links">
+      <a href="[https://live-project-url]" target="_blank" rel="noopener noreferrer">View live project<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a href="../../index.html#floating-archive">&larr; Back to the Floating Archive</a>
+    </p>
+
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="../../nav-data.js"></script>
+  <script src="../../footer.js"></script>
+  <script src="../../header.js"></script>
+</body>
+
+</html>

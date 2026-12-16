@@ -1,14 +1,14 @@
 // Path back to the site root (iris_workz/), taken from how the page loads
 // this script: "header.js" → "", "../header.js" → "../". Works for any
-// folder (mdp/, other-work/, …) without listing folder names.
+// folder depth (projects/<slug>/, …) without listing folder names.
 const HEADER_SCRIPT_SRC = document.currentScript ? document.currentScript.getAttribute('src') || '' : '';
 
 function getPathPrefix() {
   if (/header\.js$/.test(HEADER_SCRIPT_SRC)) {
     return HEADER_SCRIPT_SRC.replace(/header\.js$/, '');
   }
-  // Fallback: the original one-level subfolder check.
-  return /\/(mdp|other-work)\//.test(window.location.pathname) ? '../' : '';
+  // Fallback: pages in projects/<slug>/ sit two levels down.
+  return /\/projects\/[^/]+\//.test(window.location.pathname) ? '../../' : '';
 }
 
 // Restrained per-item color identity. Not navigation content, so it
@@ -23,7 +23,7 @@ const NAV_ITEM_COLOR_CLASS = {
 
 // Which primary nav item (if any) matches the current page, and whether
 // that match is the exact linked page ("page") or just the current
-// section ("section"). mdp.html and pages under mdp/ are not literally
+// section ("section"). mdp.html and pages under projects/ are not literally
 // index.html#floating-archive, so they get the Archive item marked as
 // the current *section* only — aria-current="page" would be inaccurate
 // there. Pages that are no longer primary navigation destinations
@@ -32,7 +32,7 @@ function getCurrentNav() {
   const path = window.location.pathname;
   if (/\/about\.html$/.test(path)) return { id: 'about', kind: 'page' };
   if (/\/writings\.html$/.test(path)) return { id: 'writings', kind: 'page' };
-  if (path.includes('/mdp/') || path.includes('/other-work/') || /\/mdp\.html$/.test(path)) return { id: 'archive', kind: 'section' };
+  if (path.includes('/projects/') || /\/mdp\.html$/.test(path)) return { id: 'archive', kind: 'section' };
   return null;
 }
 
